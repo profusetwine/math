@@ -50,7 +50,8 @@ for name, unit in units.items():
         cells.append(f"{r['mean']:.{prec}f} $\\pm$ {r['sample_sd']:.{prec}f}" if r['n'] else '---')
     tex.append(' & '.join(cells) + r' \\')
 tex += [r'\hline', r'\end{tabular}', r'\par\smallskip',
-        r'\footnotesize Dashes indicate no observations. Pulse rate: '
-        + f"$n={by_key['PulseRate','mod']['n']}$ modulated and $n={by_key['PulseRate','tv']['n']}$ two-voice calls.",
+        r'\footnotesize Dashes indicate no observations. F02 was recorded only for two-voice calls. '
+        f"PulseRate was available for {by_key['PulseRate','mod']['n']} of {sizes['mod']} modulated calls "
+        f"and {by_key['PulseRate','tv']['n']} of {sizes['tv']} two-voice calls.",
         r'\end{table}']
 (TEX/'q1_descriptive.tex').write_text('\n'.join(tex)+'\n', encoding='utf-8')
