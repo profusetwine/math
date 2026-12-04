@@ -36,7 +36,7 @@ frozen.write_text(json.dumps(dict(source=SRC.name, sha256=sha256(SRC.read_bytes(
 rows=json.loads(frozen.read_text(encoding='utf-8'))['stats']
 by_key = {(r['feature'], r['call_type']): r for r in rows}
 sizes = {t: by_key['Duration', t]['total'] for t in labels}
-tex = [r'\subsection{Descriptive Statistics of Sea-Surface Calls}', r'\label{sec:q1-descriptive}', '',
+tex = [r'\subsubsection{Descriptive Statistics and Visualisation}', r'\label{sec:q1-descriptive}', '',
        r'Table~\ref{tab:q1-descriptive} shows that flat calls had the highest mean peak frequency and the smallest standard deviation in peak frequency. '
        'Mean call duration differed by less than 0.05 s across the three types.', '',
        r'\begin{table}[!htbp]', r'\centering', r'\caption{Acoustic features by call type (mean $\pm$ sample SD).}',
