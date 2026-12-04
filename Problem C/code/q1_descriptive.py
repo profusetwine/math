@@ -34,15 +34,23 @@ frozen.write_text(json.dumps(dict(source=SRC.name, sha256=sha256(SRC.read_bytes(
     method='Available cases per feature; sample SD (n-1); linear quantiles; IQR=Q3-Q1.',
     stats=stats), indent=2, allow_nan=False)+'\n', encoding='utf-8')
 rows=json.loads(frozen.read_text(encoding='utf-8'))['stats']
-tex=[r'\subsection{Descriptive Statistics of Sea-Surface Calls}',r'\label{sec:q1-descriptive}', '',
-     r'Table~\ref{tab:q1-descriptive} summarises each acoustic feature using all available observations within each call type. Missing measurements were not replaced with zero.', '',
-     r'\begin{table}[htbp]',r'\centering',r'\caption{Acoustic features by call type.}',r'\label{tab:q1-descriptive}',r'\small',r'\setlength{\tabcolsep}{3pt}',r'\begin{tabular}{@{}llrrrrrr@{}}',r'\hline',r'Feature & Call type & $n$ & Missing & Mean $\pm$ SD & Median & [Q1, Q3] & IQR \\',r'\hline']
-for row in rows:
-    name=row['feature']; prec=3 if name=='Duration' else 1
-    def fmt(k): return '--' if row[k] is None else f'{row[k]:.{prec}f}'
-    first=row['call_type']=='flat'; label=(name+' ('+row['unit']+')') if first else ''
-    avg=fmt('mean')+r' $\pm$ '+fmt('sample_sd') if row['n'] else '--'
-    interval=f"[{fmt('q1')}, {fmt('q3')}]" if row['n'] else '--'
-    tex.append(' & '.join([label,labels[row['call_type']],str(row['n']),str(row['missing']),avg,fmt('median'),interval,fmt('iqr')])+r' \\')
-tex += [r'\hline',r'\end{tabular}',r'\par\smallskip',r'\begin{minipage}{0.97\linewidth}\footnotesize',r'$n$ counts nonmissing calls for each feature. SD is the sample standard deviation; Q1 and Q3 are within-group quartiles (linear interpolation), and IQR is their difference. Dashes denote no observations. The acoustic features Q25, Q50 and Q75 are frequency measurements, not the summary quartiles in the last two columns.',r'\end{minipage}',r'\end{table}', '', 'Flat calls had the highest median peak frequency, whereas the interquartile intervals for call duration overlapped across all three groups. The second fundamental frequency (F02) was recorded only for two-voice calls. Pulse rate was not recorded for flat calls; its summaries therefore describe only the available modulated and two-voice calls.']
+by_key = {(r['feature'], r['call_type']): r for r in rows}
+sizes = {t: by_key['Duration', t]['total'] for t in labels}
+tex = [r'\subsection{Descriptive Statistics of Sea-Surface Calls}', r'\label{sec:q1-descriptive}', '',
+       r'\begin{table}[htbp]', r'\centering', r'\caption{Acoustic features by call type (mean $\pm$ sample SD).}',
+       r'\label{tab:q1-descriptive}', r'\small', r'\begin{tabular}{@{}lccc@{}}', r'\hline',
+       'Feature & ' + ' & '.join(f'{labels[t]} ($n={sizes[t]}$)' for t in labels) + r' \\', r'\hline']
+for name, unit in units.items():
+    prec = 3 if name == 'Duration' else 1
+    cells = [name + ' (' + unit + ')']
+    for t in labels:
+        r = by_key[name, t]
+        cells.append(f"{r['mean']:.{prec}f} $\\pm$ {r['sample_sd']:.{prec}f}" if r['n'] else '---')
+    tex.append(' & '.join(cells) + r' \\')
+tex += [r'\hline', r'\end{tabular}', r'\par\smallskip',
+        r'\footnotesize Dashes indicate no observations. Pulse rate: '
+        + f"$n={by_key['PulseRate','mod']['n']}$ modulated and $n={by_key['PulseRate','tv']['n']}$ two-voice calls.",
+        r'\end{table}', '',
+        'Flat calls had the highest mean peak frequency and the least variation in peak frequency. '
+        'Mean duration differed little across the three call types.']
 (TEX/'q1_descriptive.tex').write_text('\n'.join(tex)+'\n', encoding='utf-8')
