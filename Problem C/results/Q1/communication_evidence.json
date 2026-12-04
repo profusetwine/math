@@ -331,6 +331,8 @@
       },
       "call_only": 23,
       "control_only": 0,
+      "head_and_vocal_no_approach": 15,
+      "vocal_only": 8,
       "median_call_distance_m": 80.0
     },
     "mod": {
@@ -349,6 +351,8 @@
       },
       "call_only": 18,
       "control_only": 1,
+      "head_and_vocal_no_approach": 6,
+      "vocal_only": 3,
       "median_call_distance_m": 60.0
     },
     "tv": {
@@ -367,6 +371,8 @@
       },
       "call_only": 33,
       "control_only": 1,
+      "head_and_vocal_no_approach": 7,
+      "vocal_only": 18,
       "median_call_distance_m": 80.0
     }
   },

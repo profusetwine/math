@@ -43,6 +43,8 @@ for t, g in calls.groupby('CallType'):
         'n_pairs': len(g), 'call_counts': g[cols].sum().astype(int).to_dict(),
         'control_counts': paired[cols].sum().astype(int).to_dict(),
         'call_only': int((delta == 1).sum()), 'control_only': int((delta == -1).sum()),
+        'head_and_vocal_no_approach': int(((g.HeadsUpYesNo == 1) & (g.VocalYesNo == 1) & (g.ApproachYesNo == 0)).sum()),
+        'vocal_only': int(((g.HeadsUpYesNo == 0) & (g.VocalYesNo == 1) & (g.ApproachYesNo == 0)).sum()),
         'median_call_distance_m': float(g.Distance.median()),
     }
 
