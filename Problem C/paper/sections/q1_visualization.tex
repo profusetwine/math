@@ -1,0 +1,21 @@
+% Requires graphicx in the main preamble. Paths are relative to the paper root.
+\subsection{Visual Comparison of Call Types}
+\label{sec:q1-visual}
+
+Figure~\ref{fig:q1-shared} shows substantial overlap in call duration across types. Peak frequency shows a different pattern: flat calls cluster more tightly around their median, whereas modulated and two-voice calls also include a group of low-frequency peaks. Peak frequency alone does not separate the three types.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/q1_shared.pdf}
+    \caption{Features measured in all calls (flat: 44; modulated: 40; two-voice: 24). Each point is one call. Boxes span the interquartile range; the line is the median. Whiskers reach the outermost observations within 1.5 interquartile ranges of the box. Points beyond the whiskers are retained.}
+    \label{fig:q1-shared}
+\end{figure}
+
+Figure~\ref{fig:q1-partial} separates missing measurements from measured values. The second fundamental frequency was recorded only for two-voice calls. Where pulse rate was recorded, the distributions for modulated and two-voice calls overlap.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.87\linewidth]{figures/q1_partial.pdf}
+    \caption{Partially observed features. Counts below the axis give the available observations for each feature and type. ``No data'' denotes missing measurements, not a value of zero. Boxes and points are defined as in Figure~\ref{fig:q1-shared}.}
+    \label{fig:q1-partial}
+\end{figure}
