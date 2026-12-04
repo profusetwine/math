@@ -37,7 +37,9 @@ rows=json.loads(frozen.read_text(encoding='utf-8'))['stats']
 by_key = {(r['feature'], r['call_type']): r for r in rows}
 sizes = {t: by_key['Duration', t]['total'] for t in labels}
 tex = [r'\subsection{Descriptive Statistics of Sea-Surface Calls}', r'\label{sec:q1-descriptive}', '',
-       r'\begin{table}[htbp]', r'\centering', r'\caption{Acoustic features by call type (mean $\pm$ sample SD).}',
+       r'Table~\ref{tab:q1-descriptive} shows that flat calls had the highest mean peak frequency and the smallest standard deviation in peak frequency. '
+       'Mean call duration differed by less than 0.05 s across the three types.', '',
+       r'\begin{table}[!htbp]', r'\centering', r'\caption{Acoustic features by call type (mean $\pm$ sample SD).}',
        r'\label{tab:q1-descriptive}', r'\small', r'\begin{tabular}{@{}lccc@{}}', r'\hline',
        'Feature & ' + ' & '.join(f'{labels[t]} ($n={sizes[t]}$)' for t in labels) + r' \\', r'\hline']
 for name, unit in units.items():
@@ -50,7 +52,5 @@ for name, unit in units.items():
 tex += [r'\hline', r'\end{tabular}', r'\par\smallskip',
         r'\footnotesize Dashes indicate no observations. Pulse rate: '
         + f"$n={by_key['PulseRate','mod']['n']}$ modulated and $n={by_key['PulseRate','tv']['n']}$ two-voice calls.",
-        r'\end{table}', '',
-        'Flat calls had the highest mean peak frequency and the least variation in peak frequency. '
-        'Mean duration differed little across the three call types.']
+        r'\end{table}']
 (TEX/'q1_descriptive.tex').write_text('\n'.join(tex)+'\n', encoding='utf-8')

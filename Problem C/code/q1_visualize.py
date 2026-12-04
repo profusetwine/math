@@ -30,20 +30,20 @@ def panels(keys, names, name, shape, size):
         for j,(typ,label,color,marker) in enumerate(zip(types,labels,colors,marks)):
             v=d.loc[d.CallType.eq(typ),key].dropna().to_numpy(); st=expected[key,typ]; assert len(v)==st['n']; xt.append(f'{label}\n(n={len(v)})' if len(keys)==2 else label)
             if not len(v):
-                ax.text(j,.46,'No data',ha='center',va='center',color='#555555',fontsize=8,transform=ax.get_xaxis_transform()); continue
+                continue  # The x-axis reports n=0; there is no measurement to plot.
             assert np.isclose(np.median(v),st['median'])
             ax.boxplot(v, positions=[j], widths=.5, showfliers=False, patch_artist=True,
                        manage_ticks=False, boxprops={'facecolor':color+'26', 'edgecolor':color},
                        medianprops={'color':'#202020', 'linewidth':1.4, 'zorder':4},
                        whiskerprops={'color':'#444444'}, capprops={'color':'#444444'})
-            ax.scatter(j+rng.uniform(-.16,.16,len(v)), v, s=10, c=color, marker=marker,
-                       alpha=.68, linewidths=0, zorder=3)
+            ax.scatter(j+rng.uniform(-.16,.16,len(v)), v, s=9, c=color, marker=marker,
+                       alpha=.43, linewidths=0, zorder=3)
         ax.set(ylabel=title, xlim=(-.50,2.50), xticks=range(3), xticklabels=xt)
         ax.set_title(f'({chr(97+i)})', loc='left', fontsize=8)
         ax.grid(axis='y',alpha=.13); ax.set_axisbelow(True); ax.tick_params(axis='x',length=0,labelsize=8)
     save(fig,name)
-panels(shared,titles[:6],'q1_shared',(2,3),(7.6,4.6))
-panels(['F02','PulseRate'],titles[6:],'q1_partial',(1,2),(6.4,2.65))
+panels(shared,titles[:6],'q1_shared',(2,3),(7.4,3.8))
+panels(['F02','PulseRate'],titles[6:],'q1_partial',(1,2),(7.4,1.95))
 x=d[shared]; assert x.notna().all().all(); rho=x.corr(method='spearman').to_numpy(); fig,ax=plt.subplots(figsize=(4.8,3.65),layout='constrained'); im=ax.imshow(rho,vmin=-1,vmax=1,cmap='RdBu_r'); ax.set(xticks=range(6),yticks=range(6),xticklabels=shared,yticklabels=shared);ax.tick_params(length=0,labelsize=8);fig.colorbar(im,ax=ax,label='Spearman correlation',shrink=.87)
 for (i,j),v in np.ndenumerate(rho): ax.text(j,i,f'{v:.2f}',color='white' if abs(v)>.60 else 'black',ha='center',va='center',fontsize=8)
 save(fig,'q1_correlation')
