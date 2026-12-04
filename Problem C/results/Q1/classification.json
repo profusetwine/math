@@ -96,6 +96,72 @@
           24
         ]
       ]
+    },
+    "rf_shared": {
+      "correct": 43,
+      "accuracy": 0.39814814814814814,
+      "macro_f1": 0.3616072305727478,
+      "confusion": [
+        [
+          22,
+          16,
+          6
+        ],
+        [
+          18,
+          17,
+          5
+        ],
+        [
+          6,
+          14,
+          4
+        ]
+      ]
+    },
+    "rf_derived": {
+      "correct": 48,
+      "accuracy": 0.4444444444444444,
+      "macro_f1": 0.38921888921888925,
+      "confusion": [
+        [
+          22,
+          15,
+          7
+        ],
+        [
+          14,
+          23,
+          3
+        ],
+        [
+          8,
+          13,
+          3
+        ]
+      ]
+    },
+    "record_rule": {
+      "correct": 102,
+      "accuracy": 0.9444444444444444,
+      "macro_f1": 0.9516963772282921,
+      "confusion": [
+        [
+          44,
+          0,
+          0
+        ],
+        [
+          6,
+          34,
+          0
+        ],
+        [
+          0,
+          0,
+          24
+        ]
+      ]
     }
   },
   "stratified5": {
@@ -368,27 +434,11 @@
       ]
     }
   },
-  "shared_rbf_check": {
-    "correct": 44,
-    "accuracy": 0.4074074074074074,
-    "macro_f1": 0.3141434032202015,
-    "confusion": [
-      [
-        25,
-        16,
-        3
-      ],
-      [
-        18,
-        19,
-        3
-      ],
-      [
-        10,
-        14,
-        0
-      ]
-    ]
+  "forest_params": {
+    "n_estimators": 200,
+    "min_samples_leaf": 3,
+    "random_state": 42,
+    "n_jobs": 1
   },
   "flag_counts": {
     "flat": {

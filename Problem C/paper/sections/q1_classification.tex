@@ -2,7 +2,7 @@
 \label{sec:q1-classification}
 
 \subsubsection{Classifier and validation}
-We asked whether a call could be identified on a recording date not used for training. With 108 calls and three classes, we chose ridge-regularised multinomial logistic regression: it estimates three probabilities using one linear score per class. For a standardised feature vector $\mathbf{z}$, the probability and decision rule are
+We asked whether a call could be identified on a recording date not used for training. With 108 calls and three classes, we chose multinomial logistic regression: it estimates three probabilities using one linear score per class. For a standardised feature vector $\mathbf{z}$, the probability and decision rule are
 \begin{equation}
  P(Y=k\mid\mathbf{z})=\frac{\exp(s_k)}{\sum_j\exp(s_j)},\qquad
  s_k=b_k+\boldsymbol{\beta}_k^{\mathsf T}\mathbf{z},\qquad
@@ -11,27 +11,31 @@ We asked whether a call could be identified on a recording date not used for tra
 \end{equation}
 Here $k$ indexes flat, modulated and two-voice calls. We fitted the coefficients by minimising multinomial log loss with an $L_2$ penalty on the slopes (inverse penalty strength $C=1$; no class weights).
 
-The acoustic model used Duration, F01, Fpeak, Q25, Q50 and Q75. The augmented model added two indicators: whether F02 and PulseRate were recorded, not their measured values. We also fitted an indicators-only model to isolate the information in the recording pattern. Each of the 16 recording dates was held out in turn; scaling and fitting used only the other dates. Each call therefore contributed one held-out prediction. We report pooled accuracy and macro-F1, which gives each class equal weight. Holding out dates does not guarantee that penguin identities are independent across folds.
+The acoustic model used Duration, F01, Fpeak, Q25, Q50 and Q75. As a nonlinear comparison, we fitted a random forest first to these six features and then with two additional predictors: the harmonic ratio $F_{\mathrm{peak}}/F_{01}$ and the spectral bandwidth $Q_{75}-Q_{25}$. Both forests used 200 trees, at least three calls per leaf and the same fixed seed (42). Separately, we evaluated the information in the recording pattern. The fixed rule predicts two-voice if F02 is recorded; otherwise it predicts modulated if PulseRate is recorded and flat if neither is recorded. An augmented logistic model used the six measurements and both recording indicators. These are parallel comparisons, not stages of a single classifier.
+
+Each of the 16 recording dates was held out in turn. All fitted models used only the other dates for training, including standardisation for logistic regression. Each call contributed once to pooled accuracy and macro-F1, which weights the three classes equally. Holding out dates does not rule out repeated penguin identities across folds.
 
 \begin{table}[!htbp]
 \centering\small
-\caption{\textbf{Performance on held-out recording dates.} All models were evaluated on the same 108 calls; the reference rule always predicts flat.}
+\caption{\textbf{Performance on held-out recording dates.} All rows use the same 108 calls. The fixed rules require no training.}
 \label{tab:q1-class-performance}
 \begin{tabular}{@{}lrrr@{}}\hline
-Predictors or rule & Correct & Accuracy & Macro-F1 \\ \hline
+Classifier and input & Correct & Accuracy & Macro-F1 \\ \hline
 Always flat & 44 & 40.7\% & 0.193 \\
-Six acoustic features & 37 & 34.3\% & 0.296 \\
-Six features + two indicators & 99 & 91.7\% & 0.928 \\
-Two indicators only & 102 & 94.4\% & 0.952 \\ \hline
+Logistic: six features & 37 & 34.3\% & 0.296 \\
+Forest: six features & 43 & 39.8\% & 0.362 \\
+Forest: six + ratio and bandwidth & 48 & 44.4\% & 0.389 \\
+Logistic: six + indicators & 99 & 91.7\% & 0.928 \\
+Recording-pattern rule & 102 & 94.4\% & 0.952 \\ \hline
 \end{tabular}
 \end{table}
 
 \subsubsection{What drives the predictions?}
-The acoustic model improved macro-F1 over the reference rule but not accuracy (Table~\ref{tab:q1-class-performance}). It identified only 2 of 24 two-voice calls; the other 22 split evenly between flat and modulated predictions (Table~\ref{tab:q1-class-confusion}). The acoustic model remained weak when the inverse penalty strength varied from 0.1 to 10 (macro-F1, 0.296--0.304 at the three tested settings). Allowing a nonlinear boundary did not resolve the classification errors: a radial-basis support vector classifier on the same six features attained macro-F1 of 0.314 and identified no two-voice calls ($C=1$, training-variance kernel scaling, same date folds).
+The six-feature logistic model identified only 2 of 24 two-voice calls; the other 22 split evenly between flat and modulated predictions (Table~\ref{tab:q1-class-confusion}). The forest with the same inputs identified 4 of 24. Adding the ratio and bandwidth raised its overall accuracy from 39.8\% to 44.4\% (43 to 48 correct; Table~\ref{tab:q1-class-performance}), but two-voice recall fell to 3 of 24. Thus the best overall acoustic-only result did not give the best recognition of two-voice calls.
 
 \begin{table}[!htbp]
 \centering\small
-\caption{\textbf{Where the classifiers made mistakes.} Rows are observed call types; columns are predictions.}
+\caption{\textbf{Where the two logistic models made mistakes.} Rows are observed call types; columns are predictions.}
 \label{tab:q1-class-confusion}
 \begin{tabular}{@{}lrrr@{\hspace{1.5em}}rrr@{}}\hline
  & \multicolumn{3}{c}{Six acoustic features} & \multicolumn{3}{c}{Six features + indicators} \\ \cline{2-4}\cline{5-7}
@@ -44,4 +48,4 @@ Two-voice & 11 & 11 & 2 & 0 & 0 & 24 \\ \hline
 
 To measure predictive contribution, we removed one predictor at a time, refitted on the same date folds and measured the drop in macro-F1. Among the six acoustic features, Fpeak (0.021) and F01 (0.019) produced the largest drops, followed by Duration (0.008). These small changes do not establish a causal effect or a reliable ordering of the two frequencies. In the augmented model, removing the F02 or PulseRate indicator reduced macro-F1 by 0.400 or 0.257, respectively.
 
-The indicators reveal how the dataset was annotated: F02 was recorded in all 24 two-voice calls and in no flat or modulated calls; PulseRate was recorded in 34 of 40 modulated calls and in no flat calls. The six modulated calls lacking PulseRate accounted for all errors of the indicators-only model. Its 94.4\% accuracy therefore describes recognition of the recording pattern, not a waveform-only classifier. For new recordings, the indicators are valid inputs only if they can be obtained without knowing the call label. Otherwise the acoustic-only result is the relevant benchmark.
+The indicators reveal how the dataset was annotated: F02 was recorded in all 24 two-voice calls and in no flat or modulated calls; PulseRate was recorded in 34 of 40 modulated calls and in no flat calls. The recording-pattern rule made exactly six errors, all modulated calls with no PulseRate record that it labelled flat. Its 94.4\% accuracy reflects annotation availability, not waveform-only recognition. An absent measurement does not establish the absence of pulses. For new recordings, use the rule only if both indicators can be obtained independently of the class label; otherwise the acoustic-only results are the relevant benchmark.

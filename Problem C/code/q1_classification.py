@@ -10,7 +10,7 @@ from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 from sklearn.model_selection import LeaveOneGroupOut, StratifiedKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.svm import SVC
+from sklearn.ensemble import RandomForestClassifier
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'results/Q1'
@@ -32,11 +32,13 @@ assert len(logo)==16 and all(not set(dates[i]) & set(dates[j]) for i,j in logo)
 def estimator(C):
     return make_pipeline(StandardScaler(),LogisticRegression(C=C,solver='lbfgs',max_iter=2000,tol=1e-8))
 
-def predict_oof(cols,folds,C=1.,rbf=False):
+forest_params = dict(n_estimators=200,min_samples_leaf=3,random_state=42,n_jobs=1)
+
+def predict_oof(cols,folds,C=1.,forest=False):
     pred = np.empty_like(y); seen = np.zeros(len(y),dtype=int)
     for train,test in folds:
         assert set(y[train])==set(labels)
-        m = make_pipeline(StandardScaler(),SVC(C=C,kernel='rbf',gamma='scale')) if rbf else estimator(C)
+        m = RandomForestClassifier(**forest_params) if forest else estimator(C)
         m.fit(X.iloc[train][cols],y[train]); pred[test]=m.predict(X.iloc[test][cols]);seen[test]+=1
     assert (seen==1).all()
     return pred
@@ -56,7 +58,16 @@ for name,cols in specs.items():
     scale,reg=estimator(1.).fit(X[cols],y).steps; scale,reg=scale[1],reg[1]
     pars=dict(features=cols,mean=scale.mean_.tolist(),scale=scale.scale_.tolist(),classes=reg.classes_.tolist(),intercepts=reg.intercept_.tolist(),coefficients=reg.coef_.tolist());res['full_data_parameters'][name]=pars
     z=(X[cols].to_numpy()-scale.mean_)/scale.scale_;assert np.array_equal(reg.classes_[(z@reg.coef_.T+reg.intercept_).argmax(axis=1)],reg.predict(z))
-oof['shared_rbf_check']=predict_oof(shared,logo,rbf=True)
-res['shared_rbf_check']=metrics(oof['shared_rbf_check'])
+# These two derived features use only measurements in the same call.
+assert (X.F01>0).all() and (X.Q75>=X.Q25).all()
+X['peak_ratio']=X.Fpeak/X.F01
+X['bandwidth']=X.Q75-X.Q25
+res['forest_params']=forest_params
+for name,cols in [('rf_shared',shared),('rf_derived',shared+['peak_ratio','bandwidth'])]:
+    oof[name]=predict_oof(cols,logo,forest=True)
+    res['primary'][name]=metrics(oof[name])
+oof['record_rule']=np.select([X.F02_recorded.eq(1),X.PulseRate_recorded.eq(1)],['tv','mod'],default='flat')
+res['primary']['record_rule']=metrics(oof.record_rule)
+assert (oof.record_rule==oof.flags_only).all()
 res['flag_counts']={t:{'total':int((y==t).sum()),**{k:int(X.loc[y==t,k].sum()) for k in flags}} for t in labels}
 (OUT/'classification.json').write_text(json.dumps(res,indent=2,allow_nan=False)+'\n',encoding='utf-8');oof.to_csv(OUT/'classification_oof.csv',index=False,lineterminator='\n');print(json.dumps({k:v for k,v in res.items() if k not in ['full_data_parameters','stratified5']},indent=2));print('stratified5:',[(k,v['macro_f1']) for k,v in res['stratified5'].items()])

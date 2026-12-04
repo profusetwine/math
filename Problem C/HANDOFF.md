@@ -26,7 +26,7 @@
 
 ## 4.2 分类器及复核入口
 
-主模型为 L2 正则多项逻辑回归；按 16 个录音日期逐日留出验证，逐条预测都来自未见过该日期的模型。六项共有指标的准确率 34.3%、宏 F1 0.296；加入 F02/PulseRate 记录标记后为 91.7%、0.928，仅标记即为 94.4%、0.952。不要把记录模式解释成纯声音分类能力。影响因素由逐项删除并重拟合后的宏 F1 降幅衡量，不作因果解释。脚本 `code/q1_classification.py`，冻结参数和结果 `results/Q1/classification.json`，逐条预测 `results/Q1/classification_oof.csv`，论文 `paper/sections/q1_classification.tex`。
+主模型为 L2 正则多项逻辑回归；按 16 个录音日期逐日留出验证，逐条预测都来自未见过该日期的模型。六项共有指标的准确率 34.3%、宏 F1 0.296；加入 F02/PulseRate 记录标记后为 91.7%、0.928，显式记录规则（有 F02 → tv，否则有 PulseRate → mod，否则 → flat）为 94.4%、0.952。按同一日期折训练的随机森林替代了正文中的 SVM：六项 43/108，加入 Fpeak/F01 和 Q75−Q25 后 48/108，宏 F1 从 0.362 到 0.389，但 tv 正确数从 4/24 降至 3/24。不要把记录模式解释成纯声音分类能力。影响因素由逐项删除并重拟合后的宏 F1 降幅衡量，不作因果解释。脚本 `code/q1_classification.py`，冻结参数和结果 `results/Q1/classification.json`，逐条预测 `results/Q1/classification_oof.csv`，论文 `paper/sections/q1_classification.tex`。
 
 ## 续做前的检查
 
