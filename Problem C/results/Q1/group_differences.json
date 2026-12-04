@@ -1,0 +1,102 @@
+{
+  "sha256": "9275230f1b90453193d5d5f731e55a229ea49cc8b259318ce2bf0ee754ae1d5b",
+  "unit": "one recorded call; no individual IDs",
+  "primary": [
+    {
+      "feature": "Duration",
+      "test": "Kruskal-Wallis H",
+      "statistic": 2.513176686986521,
+      "p": 0.2846234092651982,
+      "p_holm_7": 1.0
+    },
+    {
+      "feature": "F01",
+      "test": "Kruskal-Wallis H",
+      "statistic": 9.144366317797287,
+      "p": 0.0103353713116958,
+      "p_holm_7": 0.0620122278701748
+    },
+    {
+      "feature": "Fpeak",
+      "test": "Kruskal-Wallis H",
+      "statistic": 12.275732947950091,
+      "p": 0.0021595261119431745,
+      "p_holm_7": 0.01511668278360222
+    },
+    {
+      "feature": "Q25",
+      "test": "Kruskal-Wallis H",
+      "statistic": 2.1573629578299287,
+      "p": 0.3400435848287139,
+      "p_holm_7": 1.0
+    },
+    {
+      "feature": "Q50",
+      "test": "Kruskal-Wallis H",
+      "statistic": 6.425413219694999,
+      "p": 0.040247531352827805,
+      "p_holm_7": 0.20123765676413902
+    },
+    {
+      "feature": "Q75",
+      "test": "Kruskal-Wallis H",
+      "statistic": 0.519679832783024,
+      "p": 0.771175028404057,
+      "p_holm_7": 1.0
+    },
+    {
+      "feature": "PulseRate",
+      "test": "Mann-Whitney U (mod vs tv)",
+      "statistic": 279.0,
+      "p": 0.2784965925308338,
+      "p_holm_7": 1.0
+    }
+  ],
+  "dunn": [
+    {
+      "feature": "Fpeak",
+      "left": "flat",
+      "right": "mod",
+      "z": 3.1919201946370026,
+      "p": 0.0014133037573555924,
+      "cliffs_delta": 0.4090909090909091,
+      "median_difference": 85.0,
+      "p_holm_3": 0.004239911272066777
+    },
+    {
+      "feature": "Fpeak",
+      "left": "flat",
+      "right": "tv",
+      "z": 2.626345160719042,
+      "p": 0.00863072496435919,
+      "cliffs_delta": 0.3787878787878788,
+      "median_difference": 86.5,
+      "p_holm_3": 0.01726144992871838
+    },
+    {
+      "feature": "Fpeak",
+      "left": "mod",
+      "right": "tv",
+      "z": -0.11953899262867843,
+      "p": 0.904848349841992,
+      "cliffs_delta": -0.009375,
+      "median_difference": 1.5,
+      "p_holm_3": 0.904848349841992
+    }
+  ],
+  "peak_medians": {
+    "flat": 916.0,
+    "mod": 831.0,
+    "tv": 829.5
+  },
+  "peak_iqrs": {
+    "flat": 138.75,
+    "mod": 621.75,
+    "tv": 616.75
+  },
+  "beat": {
+    "n": 20,
+    "within_5": 12,
+    "median_absolute_difference": 3.876999999999999
+  }
+}
