@@ -32,8 +32,15 @@ def panels(keys, names, name, shape, size):
             if not len(v):
                 ax.text(j,.46,'No data',ha='center',va='center',color='#555555',fontsize=8,transform=ax.get_xaxis_transform()); continue
             assert np.isclose(np.median(v),st['median'])
-            ax.boxplot(v,positions=[j],widths=.40,showfliers=False,patch_artist=True,manage_ticks=False,boxprops={'facecolor':'#FFFFFF','edgecolor':color},medianprops={'color':'#181818','linewidth':1.5},whiskerprops={'color':color},capprops={'color':color});ax.scatter(j+.29+rng.uniform(-.105,.105,len(v)),v,s=12,c=color,marker=marker,alpha=.65,linewidths=0,zorder=3)
-        ax.set(title=f'({chr(97+i)})  {title}',xlim=(-.48,2.60),xticks=range(3),xticklabels=xt); ax.title.set_fontsize(9);ax.grid(axis='y',alpha=.16);ax.set_axisbelow(True);ax.tick_params(axis='x',length=0,labelsize=8)
+            ax.boxplot(v, positions=[j], widths=.5, showfliers=False, patch_artist=True,
+                       manage_ticks=False, boxprops={'facecolor':color+'26', 'edgecolor':color},
+                       medianprops={'color':'#202020', 'linewidth':1.4, 'zorder':4},
+                       whiskerprops={'color':'#444444'}, capprops={'color':'#444444'})
+            ax.scatter(j+rng.uniform(-.16,.16,len(v)), v, s=10, c=color, marker=marker,
+                       alpha=.68, linewidths=0, zorder=3)
+        ax.set(ylabel=title, xlim=(-.50,2.50), xticks=range(3), xticklabels=xt)
+        ax.set_title(f'({chr(97+i)})', loc='left', fontsize=8)
+        ax.grid(axis='y',alpha=.13); ax.set_axisbelow(True); ax.tick_params(axis='x',length=0,labelsize=8)
     save(fig,name)
 panels(shared,titles[:6],'q1_shared',(2,3),(7.6,4.6))
 panels(['F02','PulseRate'],titles[6:],'q1_partial',(1,2),(6.4,2.65))
