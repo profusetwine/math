@@ -1,6 +1,6 @@
 ﻿# Problem C｜非洲企鹅叫声建模论文交接
 
-更新：2026-12-04。当前节点：问题一已完成 4.1.1 描述统计和可视化、4.1.2 差异检验；**4.1.1 可视化段的四分位距改写只是建议，未获采用、未写入。** 下文路径相对于 `Problem C/`。
+更新：2026-12-05。当前节点：问题一已完成 4.1.1 描述统计和可视化、4.1.2 差异检验；4.1.1 用表 1 和图 1(c) 对照描述时长与峰值频率；四分位距只在 4.1.2 报告。 下文路径相对于 `Problem C/`。
 
 ## 从哪里接手
 
@@ -22,19 +22,7 @@
 
 本地 `paper/sections/q1_outline.tex` 对应在线标题结构。4.1 汇合任务 1、2、3、6；4.1.1 描述统计和可视化已有表图，4.1.2 已完成三组秩检验、脉冲率两组比较和探索性图。下一步是 4.2 分类与关键判别因素。4.2 分类与关键判别因素（4、5）、4.3 通信功能与传播稳健性（7）、4.4 后续模型指标选择（8）目前仅有标题。
 
-4.1.2 可复现文件：`code/q1_group_differences.py`、`results/Q1/group_differences.json`、`paper/sections/q1_group_differences.tex`、`paper/figures/q1_frequency_structure.pdf`。7 个指标经 Holm 校正后，仅 Fpeak 达到 0.05；Dunn 比较支持 flat 与另外两组的差异。表 2 和图 3 已写入 Overleaf 并核实图在 4.2 之前。4.1.2 中列出的 Fpeak 四分位距不等于替换了 4.1.1 的原句。
-
-## 待定：4.1.1 可视化段哪一句要改？
-
-定位 `\label{sec:q1-visual}` 后第一段，以 `Call durations overlap across all three types, but peak frequencies ...` 开头。用户上次问的是**哪一句**，没有要求执行替换。若用户确认采用，只替换这第一句；后面以 `Only two-voice calls ...` 开头的图 2 解读、两条图题和表格均不动。
-
-建议稿（**尚未写入**）：
-
-```latex
-Call durations overlap across all three types. Peak frequency varied less among flat calls: the interquartile range was 139~Hz for flat calls, compared with 622~Hz for modulated calls and 617~Hz for two-voice calls (Figure~\ref{fig:q1-shared}c).
-```
-
-依据：冻结结果中 `Fpeak` 的 IQR 按 flat、mod、tv 排列为 138.75、621.75、616.75 Hz。不要从 IQR 大直接推出双峰，也不要把范本里的谐波比例或显著性检验当作本论文已经验证的结果。
+4.1.2 可复现文件：`code/q1_group_differences.py`、`results/Q1/group_differences.json`、`paper/sections/q1_group_differences.tex`、`paper/figures/q1_frequency_structure.pdf`。7 个指标经 Holm 校正后，仅 Fpeak 达到 0.05；Dunn 比较支持 flat 与另外两组的差异。表 2 和图 3 已写入 Overleaf 并核实图在 4.2 之前。表 1、表 2 均为加粗短标题加常规说明。4.1.2 先列峰值频率中位数差和 IQR，再报告 Dunn 与 Cliff’s δ；公式标签为 `eq:q1-cliffs-delta`。δ=0.41 指跨组配对的两种方向相差 41 个百分点，不是频率高 41%。未加入 PERMANOVA。
 
 ## 续做前的检查
 

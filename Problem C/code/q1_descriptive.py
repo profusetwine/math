@@ -37,9 +37,8 @@ rows=json.loads(frozen.read_text(encoding='utf-8'))['stats']
 by_key = {(r['feature'], r['call_type']): r for r in rows}
 sizes = {t: by_key['Duration', t]['total'] for t in labels}
 tex = [r'\subsubsection{Descriptive Statistics and Visualisation}', r'\label{sec:q1-descriptive}', '',
-       r'Table~\ref{tab:q1-descriptive} shows that flat calls had the highest mean peak frequency and the smallest standard deviation in peak frequency. '
-       'Mean call duration differed by less than 0.05 s across the three types.', '',
-       r'\begin{table}[!htbp]', r'\centering', r'\caption{Acoustic features by call type (mean $\pm$ sample SD).}',
+       r'Mean call duration differed by less than 0.05~s across the three types (Table~\ref{tab:q1-descriptive}). Flat calls had the highest mean peak frequency and the smallest standard deviation, while low-frequency peaks were more common among modulated and two-voice calls (Figure~\ref{fig:q1-shared}c).', '',
+       r'\begin{table}[!htbp]', r'\centering', r'\caption{\textbf{Acoustic features by call type.} Values are means $\pm$ sample standard deviations.}',
        r'\label{tab:q1-descriptive}', r'\small', r'\begin{tabular}{@{}lccc@{}}', r'\hline',
        'Feature & ' + ' & '.join(f'{labels[t]} ($n={sizes[t]}$)' for t in labels) + r' \\', r'\hline']
 for name, unit in units.items():

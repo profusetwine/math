@@ -1,7 +1,12 @@
 \subsubsection{Group Differences and Nonparametric Tests}
 \label{sec:q1-differences}
 
-We compared the six shared features across call types using Kruskal--Wallis tests. For PulseRate, a two-sided Mann--Whitney test compared the two types with measurements (34 modulated and 20 two-voice calls). F02 was not tested because it was recorded in only one type. We applied Holm's correction across all seven tests. The unit of analysis was the recorded call; without individual identifiers, we could not account for repeated calls from the same penguin.
+We compared the six shared features across call types using Kruskal--Wallis tests. For PulseRate, a two-sided Mann--Whitney test compared the two types with measurements (34 modulated and 20 two-voice calls). F02 was not tested because it was recorded in only one type. We applied Holm's correction across all seven tests. To quantify the direction and size of each pairwise difference, we used Cliff's delta:
+\begin{equation}
+    \widehat{\delta}_{AB} = \frac{N_{A>B}-N_{A<B}}{n_A n_B},
+    \label{eq:q1-cliffs-delta}
+\end{equation}
+where $n_A$ and $n_B$ are the sample sizes and $N_{A>B}$ and $N_{A<B}$ count cross-group pairs in which the observation from group~A is higher or lower, respectively. Ties contribute zero to the numerator. The unit of analysis was the recorded call; without individual identifiers, we could not account for repeated calls from the same penguin.
 
 \begin{table}[!htbp]
 \centering
@@ -23,7 +28,9 @@ PulseRate & $U=279$   & 0.278 & 1.000 \\
 \end{tabular}
 \end{table}
 
-Only Fpeak met the adjusted 0.05 threshold (Table~\ref{tab:q1-rank-tests}). Flat calls had a higher median peak frequency (916~Hz) than modulated (831~Hz) or two-voice calls (829.5~Hz), and a narrower interquartile range (139, 622 and 617~Hz, respectively). Dunn's tests, Holm-adjusted across the three pairs, supported both flat--modulated ($p=0.004$, Cliff's $\delta=0.41$) and flat--two-voice differences ($p=0.017$, $\delta=0.38$), but not a modulated--two-voice difference ($p=0.905$, $\delta=-0.01$). These are differences in distributions, not tests of the medians alone.
+Only peak frequency differed among call types after Holm correction (Table~\ref{tab:q1-rank-tests}). The median for flat calls was 85~Hz higher than for modulated calls and 86.5~Hz higher than for two-voice calls; the latter two medians differed by only 1.5~Hz. Flat calls also had the narrowest interquartile range: 139~Hz, compared with 622~Hz for modulated and 617~Hz for two-voice calls.
+
+Dunn's rank tests, Holm-adjusted across the three pairs, supported both the flat--modulated ($p=0.004$) and flat--two-voice ($p=0.017$) contrasts. For flat versus modulated calls, $\widehat{\delta}=0.41$: the proportion of pairs in which the flat call had the higher peak frequency exceeded the reverse proportion by 41 percentage points (Equation~\ref{eq:q1-cliffs-delta}). The corresponding effect was $0.38$ for flat versus two-voice calls, but nearly zero for modulated versus two-voice calls ($\widehat{\delta}=-0.01$, $p=0.905$).
 
 Figure~\ref{fig:q1-frequency-structure}a helps explain the peak-frequency contrast: flat calls clustered near three times their first fundamental frequency, whereas modulated and two-voice calls also showed peaks near the fundamental itself. Within two-voice calls, 12 of 20 measured pulse rates were within 5 pulses/s of the predicted beat rate (Figure~\ref{fig:q1-frequency-structure}b). This agreement is consistent with beating in some calls, but the departures from equality caution against attributing every pulse to this mechanism.
 
