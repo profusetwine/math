@@ -1,0 +1,48 @@
+\subsection{Descriptive Statistics of Sea-Surface Calls}
+\label{sec:q1-descriptive}
+
+Table~\ref{tab:q1-descriptive} summarises each acoustic feature using all available observations within each call type. Missing measurements were not replaced with zero.
+
+\begin{table}[htbp]
+\centering
+\caption{Acoustic features by call type.}
+\label{tab:q1-descriptive}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\hline
+Feature & Call type & $n$ & Missing & Mean $\pm$ SD & Median & [Q1, Q3] & IQR \\
+\hline
+Duration (s) & Flat & 44 & 0 & 0.371 $\pm$ 0.087 & 0.367 & [0.315, 0.431] & 0.116 \\
+ & Modulated & 40 & 0 & 0.398 $\pm$ 0.080 & 0.394 & [0.349, 0.446] & 0.097 \\
+ & Two-voice & 24 & 0 & 0.415 $\pm$ 0.118 & 0.383 & [0.344, 0.462] & 0.118 \\
+F01 (Hz) & Flat & 44 & 0 & 289.5 $\pm$ 26.6 & 298.0 & [266.8, 310.0] & 43.2 \\
+ & Modulated & 40 & 0 & 284.0 $\pm$ 21.7 & 287.0 & [271.5, 298.5] & 27.0 \\
+ & Two-voice & 24 & 0 & 271.0 $\pm$ 18.4 & 274.5 & [263.8, 282.0] & 18.2 \\
+F02 (Hz) & Flat & 0 & 44 & -- & -- & -- & -- \\
+ & Modulated & 0 & 40 & -- & -- & -- & -- \\
+ & Two-voice & 24 & 0 & 304.0 $\pm$ 18.2 & 303.5 & [299.8, 315.8] & 16.0 \\
+Fpeak (Hz) & Flat & 44 & 0 & 868.9 $\pm$ 206.4 & 916.0 & [825.5, 964.2] & 138.8 \\
+ & Modulated & 40 & 0 & 667.4 $\pm$ 316.0 & 831.0 & [285.0, 906.8] & 621.8 \\
+ & Two-voice & 24 & 0 & 676.2 $\pm$ 321.2 & 829.5 & [296.0, 912.8] & 616.8 \\
+Q25 (Hz) & Flat & 44 & 0 & 557.3 $\pm$ 149.9 & 537.5 & [468.0, 622.2] & 154.2 \\
+ & Modulated & 40 & 0 & 530.7 $\pm$ 127.2 & 501.0 & [460.2, 557.2] & 97.0 \\
+ & Two-voice & 24 & 0 & 510.7 $\pm$ 140.6 & 495.0 & [407.0, 587.2] & 180.2 \\
+Q50 (Hz) & Flat & 44 & 0 & 889.4 $\pm$ 103.1 & 908.0 & [825.5, 937.0] & 111.5 \\
+ & Modulated & 40 & 0 & 865.7 $\pm$ 69.6 & 864.5 & [821.5, 900.0] & 78.5 \\
+ & Two-voice & 24 & 0 & 846.0 $\pm$ 79.3 & 844.5 & [826.8, 891.5] & 64.8 \\
+Q75 (Hz) & Flat & 44 & 0 & 1088.7 $\pm$ 126.0 & 1099.0 & [986.0, 1195.8] & 209.8 \\
+ & Modulated & 40 & 0 & 1089.0 $\pm$ 84.8 & 1097.5 & [1030.2, 1151.0] & 120.8 \\
+ & Two-voice & 24 & 0 & 1075.1 $\pm$ 92.0 & 1083.0 & [1018.2, 1118.8] & 100.5 \\
+PulseRate (pulses/s) & Flat & 0 & 44 & -- & -- & -- & -- \\
+ & Modulated & 34 & 6 & 28.9 $\pm$ 11.8 & 28.4 & [21.7, 35.7] & 14.0 \\
+ & Two-voice & 20 & 4 & 32.5 $\pm$ 9.4 & 31.1 & [27.5, 35.3] & 7.8 \\
+\hline
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.97\linewidth}\footnotesize
+$n$ counts nonmissing calls for each feature. SD is the sample standard deviation; Q1 and Q3 are within-group quartiles (linear interpolation), and IQR is their difference. Dashes denote no observations. The acoustic features Q25, Q50 and Q75 are frequency measurements, not the summary quartiles in the last two columns.
+\end{minipage}
+\end{table}
+
+Flat calls had the highest median peak frequency, whereas the interquartile intervals for call duration overlapped across all three groups. The second fundamental frequency (F02) was recorded only for two-voice calls. Pulse rate was not recorded for flat calls; its summaries therefore describe only the available modulated and two-voice calls.
