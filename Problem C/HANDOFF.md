@@ -2,6 +2,8 @@
 
 更新：2026-12-05。问题一八项任务已完成并压缩；以下路径相对于 `Problem C/`。
 
+**第 9 节（2026-12-05）**：`paper/sections/conclusions.tex` 已同步到 Overleaf 的 `mcmthesis.tex`。四段依次总结声学分类、传播范围、群体回放反应以及接触半径与保护试点。正文完整位于印刷页 22（PDF 第 23 页）。整稿 26 个物理页，4 个编译警告，无未解析引用。
+
 **第 8 节（2026-12-05）**：`paper/sections/strengths_limitations.tex` 已同步到 Overleaf `mcmthesis.tex`。独立稿 `432e4c8`，参考 YS03 第 34 页、YL02 物理页 24–25 的初次修订 `269a335`。当前版按数字列出 4 项优点（配对对照、录音复用、权重敏感性、行为分项验证）及 5 项局限（标注依赖、远距离数据、个体参与、行为权重、识别与噪声校准）。第 8 节位于印刷页 21–22（PDF 第 22–23 页），条目间换页。整稿 25 个物理页，4 个编译警告，无未解析引用。
 
 **引言研究框架图（当前在线稿）**：Overleaf `mcmthesis.tex` 的 1.2 四项列举结束后，已插入 `paper/sections/introduction_workflow.tex` 的英文引句、图及图题；图片为 `figures/introduction_workflow.pdf`，标签 `fig:intro-workflow`。示例图 `analysis_workflow.pdf` 未入稿。新图为 Figure 1，位于 PDF 第 5 个物理页（页眉 Page 4），在第 2 节之前；原图 1–7 顺延为 2–8，表号不变。在线编译共 25 个物理页，4 个警告（与插图前相同），未发现未解析引用。下文图号、页码仅对应各历史版本。
