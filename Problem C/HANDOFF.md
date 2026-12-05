@@ -2,6 +2,8 @@
 
 更新：2026-12-05。问题一八项任务已完成并压缩；以下路径相对于 `Problem C/`。
 
+**第 8 节（2026-12-05）**：`paper/sections/strengths_limitations.tex` 已写入 Overleaf `mcmthesis.tex`。独立稿提交 `432e4c8`。参考 YS03 第 34 页、YL02 物理页 24–25 后，终稿以配对回放、声学权重敏感性、标注依赖和 168 m 接触半径的测点空档评价模型，区分行为验证和噪声情景。8.1 和 8.2 同在印刷页 21（PDF 第 22 页）。整稿 25 个物理页，4 个编译警告，引用编号已解析。
+
 **引言研究框架图（当前在线稿）**：Overleaf `mcmthesis.tex` 的 1.2 四项列举结束后，已插入 `paper/sections/introduction_workflow.tex` 的英文引句、图及图题；图片为 `figures/introduction_workflow.pdf`，标签 `fig:intro-workflow`。示例图 `analysis_workflow.pdf` 未入稿。新图为 Figure 1，位于 PDF 第 5 个物理页（页眉 Page 4），在第 2 节之前；原图 1–7 顺延为 2–8，表号不变。在线编译共 25 个物理页，4 个警告（与插图前相同），未发现未解析引用。下文图号、页码仅对应各历史版本。
 
 **4.1.1 当前分页**：六面板 Figure 2 在印刷页 6，与第一处图文解读同页。印刷页 7 依次是 Table 1、Figure 3、4.1.2 和 Table 2。`paper/sections/q1_descriptive.tex` 收录正文、Figure 2 与 Table 1；`paper/sections/q1_visualization.tex` 接续 Figure 3。在线整稿 25 个物理页。
