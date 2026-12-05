@@ -1,0 +1,928 @@
+{
+  "source": "Data02_clean.csv",
+  "sha256": "c8b8a20313ee973854066381de89938b3c1b74fa47fc6846947cffe8c43a035a",
+  "n_pairs": 139,
+  "size_median": 8.0,
+  "context_weights": {
+    "after": 0.2589928057553957,
+    "commuting": 0.4676258992805755,
+    "searching": 0.2733812949640288
+  },
+  "kernel": {
+    "distance_m": 35.0,
+    "log2_size": 1.5,
+    "other_context": 0.4
+  },
+  "score": "Mean Brier loss over four outcomes by 2, 5, 10 s and by end of recording; 5 outer experiment folds, leave-one-experiment-out inner tuning.",
+  "held_out_loss": {
+    "kernel": 0.12244565289008148,
+    "type_only": 0.12296026680679675
+  },
+  "observed": {
+    "natural": {
+      "n": 139,
+      "first": 90,
+      "by_10s": 89,
+      "responder_median_s": {
+        "First": 2.05,
+        "HeadsUp": 2.0,
+        "Vocal": 2.9000000000000004,
+        "Approach": 8.0
+      }
+    },
+    "control": {
+      "n": 139,
+      "first": 18,
+      "by_10s": 17,
+      "responder_median_s": {
+        "First": 2.0,
+        "HeadsUp": 1.0,
+        "Vocal": 4.8,
+        "Approach": null
+      }
+    }
+  },
+  "flagged_zero_onsets": {
+    "First": 9,
+    "HeadsUp": 9,
+    "Vocal": 0,
+    "Approach": 0
+  },
+  "mod_100_dates": {
+    "2022-06-22": 5
+  },
+  "median_definition": "Context-standardised joint subdistribution divided by its endpoint probability, then inverted at 0.5. NR suppresses the time if no events at that exact type and distance, regardless of group size.",
+  "bootstrap": "2000 whole-pair percentile resamples, fixed smoothness, median size and target context mix; latency intervals exclude resamples with no weighted event.",
+  "predictions": [
+    {
+      "stimulus": "control",
+      "distance": 50,
+      "behaviour": "First",
+      "n": 19,
+      "events": 1,
+      "p": 0.12150458284201643,
+      "p_ci": [
+        0.06009638120281889,
+        0.1930001997341411
+      ],
+      "median_s": 2.0,
+      "median_ci": [
+        1.0,
+        4.8
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "control",
+      "distance": 50,
+      "behaviour": "HeadsUp",
+      "n": 19,
+      "events": 0,
+      "p": 0.08118766315733814,
+      "p_ci": [
+        0.036011098483057294,
+        0.13585224527374076
+      ],
+      "median_s": null,
+      "median_ci": null,
+      "valid_median_resamples": 2000,
+      "report": "NR"
+    },
+    {
+      "stimulus": "control",
+      "distance": 50,
+      "behaviour": "Vocal",
+      "n": 19,
+      "events": 1,
+      "p": 0.04031691968467829,
+      "p_ci": [
+        0.004153584253528884,
+        0.09117706021449795
+      ],
+      "median_s": 4.8,
+      "median_ci": [
+        1.4,
+        47.8
+      ],
+      "valid_median_resamples": 1994,
+      "report": "latency"
+    },
+    {
+      "stimulus": "control",
+      "distance": 50,
+      "behaviour": "Approach",
+      "n": 19,
+      "events": 0,
+      "p": 0.0,
+      "p_ci": [
+        0.0,
+        0.0
+      ],
+      "median_s": null,
+      "median_ci": null,
+      "valid_median_resamples": 0,
+      "report": "NR"
+    },
+    {
+      "stimulus": "control",
+      "distance": 100,
+      "behaviour": "First",
+      "n": 22,
+      "events": 4,
+      "p": 0.1207242157985603,
+      "p_ci": [
+        0.05454146420909114,
+        0.1903918345936289
+      ],
+      "median_s": 2.0,
+      "median_ci": [
+        1.0,
+        3.0
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "control",
+      "distance": 100,
+      "behaviour": "HeadsUp",
+      "n": 22,
+      "events": 3,
+      "p": 0.0885368169675427,
+      "p_ci": [
+        0.03238695483593659,
+        0.15214803078321215
+      ],
+      "median_s": 2.0,
+      "median_ci": [
+        0.0,
+        2.0
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "control",
+      "distance": 100,
+      "behaviour": "Vocal",
+      "n": 22,
+      "events": 1,
+      "p": 0.032187398831017566,
+      "p_ci": [
+        0.004260762038238723,
+        0.06896114078902257
+      ],
+      "median_s": 4.8,
+      "median_ci": [
+        1.4,
+        47.8
+      ],
+      "valid_median_resamples": 1994,
+      "report": "latency"
+    },
+    {
+      "stimulus": "control",
+      "distance": 100,
+      "behaviour": "Approach",
+      "n": 22,
+      "events": 0,
+      "p": 0.0,
+      "p_ci": [
+        0.0,
+        0.0
+      ],
+      "median_s": null,
+      "median_ci": null,
+      "valid_median_resamples": 0,
+      "report": "NR"
+    },
+    {
+      "stimulus": "control",
+      "distance": 150,
+      "behaviour": "First",
+      "n": 8,
+      "events": 1,
+      "p": 0.13603275217606403,
+      "p_ci": [
+        0.04373116656403605,
+        0.24666318773193213
+      ],
+      "median_s": 1.0,
+      "median_ci": [
+        1.0,
+        2.0
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "control",
+      "distance": 150,
+      "behaviour": "HeadsUp",
+      "n": 8,
+      "events": 1,
+      "p": 0.11780578354445485,
+      "p_ci": [
+        0.031518424078062775,
+        0.22746589179842358
+      ],
+      "median_s": 1.0,
+      "median_ci": [
+        1.0,
+        2.0
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "control",
+      "distance": 150,
+      "behaviour": "Vocal",
+      "n": 8,
+      "events": 0,
+      "p": 0.018226968631609185,
+      "p_ci": [
+        0.0018695825483399338,
+        0.04793928343896479
+      ],
+      "median_s": null,
+      "median_ci": null,
+      "valid_median_resamples": 1994,
+      "report": "NR"
+    },
+    {
+      "stimulus": "control",
+      "distance": 150,
+      "behaviour": "Approach",
+      "n": 8,
+      "events": 0,
+      "p": 0.0,
+      "p_ci": [
+        0.0,
+        0.0
+      ],
+      "median_s": null,
+      "median_ci": null,
+      "valid_median_resamples": 0,
+      "report": "NR"
+    },
+    {
+      "stimulus": "flat",
+      "distance": 50,
+      "behaviour": "First",
+      "n": 4,
+      "events": 3,
+      "p": 0.5161173307161464,
+      "p_ci": [
+        0.34946362423975225,
+        0.6885437794840548
+      ],
+      "median_s": 1.5,
+      "median_ci": [
+        1.0,
+        3.0
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "flat",
+      "distance": 50,
+      "behaviour": "HeadsUp",
+      "n": 4,
+      "events": 3,
+      "p": 0.4482272232948429,
+      "p_ci": [
+        0.28611241967815165,
+        0.6268074887504284
+      ],
+      "median_s": 2.0,
+      "median_ci": [
+        1.0,
+        3.0
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "flat",
+      "distance": 50,
+      "behaviour": "Vocal",
+      "n": 4,
+      "events": 3,
+      "p": 0.4338641690652222,
+      "p_ci": [
+        0.2792152023444374,
+        0.60636047716694
+      ],
+      "median_s": 3.5,
+      "median_ci": [
+        2.2,
+        4.7
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "flat",
+      "distance": 50,
+      "behaviour": "Approach",
+      "n": 4,
+      "events": 3,
+      "p": 0.08845873588157893,
+      "p_ci": [
+        0.006962255978754245,
+        0.20342216275695388
+      ],
+      "median_s": 9.0,
+      "median_ci": [
+        5.0,
+        14.0
+      ],
+      "valid_median_resamples": 1969,
+      "report": "latency"
+    },
+    {
+      "stimulus": "flat",
+      "distance": 100,
+      "behaviour": "First",
+      "n": 14,
+      "events": 9,
+      "p": 0.5643391854989619,
+      "p_ci": [
+        0.3857038849490425,
+        0.7340615108672197
+      ],
+      "median_s": 2.0,
+      "median_ci": [
+        1.5,
+        3.0
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "flat",
+      "distance": 100,
+      "behaviour": "HeadsUp",
+      "n": 14,
+      "events": 5,
+      "p": 0.41381454247810934,
+      "p_ci": [
+        0.24741295981331055,
+        0.5897390222631844
+      ],
+      "median_s": 2.0,
+      "median_ci": [
+        1.0,
+        3.0
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "flat",
+      "distance": 100,
+      "behaviour": "Vocal",
+      "n": 14,
+      "events": 9,
+      "p": 0.5470472987919035,
+      "p_ci": [
+        0.3644471975201587,
+        0.7172335171763234
+      ],
+      "median_s": 4.2,
+      "median_ci": [
+        2.5,
+        6.5
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "flat",
+      "distance": 100,
+      "behaviour": "Approach",
+      "n": 14,
+      "events": 0,
+      "p": 0.02407071255054488,
+      "p_ci": [
+        0.0011728573593775074,
+        0.06667534100127893
+      ],
+      "median_s": null,
+      "median_ci": null,
+      "valid_median_resamples": 1969,
+      "report": "NR"
+    },
+    {
+      "stimulus": "flat",
+      "distance": 150,
+      "behaviour": "First",
+      "n": 3,
+      "events": 2,
+      "p": 0.6890387538089916,
+      "p_ci": [
+        0.46244248718630776,
+        0.8597306493280525
+      ],
+      "median_s": 4.0,
+      "median_ci": [
+        1.9875000000000007,
+        8.5
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "flat",
+      "distance": 150,
+      "behaviour": "HeadsUp",
+      "n": 3,
+      "events": 0,
+      "p": 0.2831628315727047,
+      "p_ci": [
+        0.12627988226374937,
+        0.5013066398006593
+      ],
+      "median_s": null,
+      "median_ci": null,
+      "valid_median_resamples": 2000,
+      "report": "NR"
+    },
+    {
+      "stimulus": "flat",
+      "distance": 150,
+      "behaviour": "Vocal",
+      "n": 3,
+      "events": 2,
+      "p": 0.6865302483437935,
+      "p_ci": [
+        0.45706150093695913,
+        0.8561872631911768
+      ],
+      "median_s": 6.5,
+      "median_ci": [
+        4.2,
+        8.5
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "flat",
+      "distance": 150,
+      "behaviour": "Approach",
+      "n": 3,
+      "events": 0,
+      "p": 0.003345269473581394,
+      "p_ci": [
+        2.7544437654866387e-05,
+        0.010831918815420003
+      ],
+      "median_s": null,
+      "median_ci": null,
+      "valid_median_resamples": 1969,
+      "report": "NR"
+    },
+    {
+      "stimulus": "mod",
+      "distance": 50,
+      "behaviour": "First",
+      "n": 8,
+      "events": 6,
+      "p": 0.6572074937897336,
+      "p_ci": [
+        0.45103707336019433,
+        0.8347945210332546
+      ],
+      "median_s": 1.4,
+      "median_ci": [
+        1.0,
+        3.0
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "mod",
+      "distance": 50,
+      "behaviour": "HeadsUp",
+      "n": 8,
+      "events": 6,
+      "p": 0.5512908550896267,
+      "p_ci": [
+        0.343413248436539,
+        0.739273273865925
+      ],
+      "median_s": 2.0,
+      "median_ci": [
+        1.0,
+        3.0
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "mod",
+      "distance": 50,
+      "behaviour": "Vocal",
+      "n": 8,
+      "events": 5,
+      "p": 0.4776695262739006,
+      "p_ci": [
+        0.2654662760711337,
+        0.6751268227986869
+      ],
+      "median_s": 1.9,
+      "median_ci": [
+        1.4,
+        6.2
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "mod",
+      "distance": 50,
+      "behaviour": "Approach",
+      "n": 8,
+      "events": 3,
+      "p": 0.2961051807284041,
+      "p_ci": [
+        0.10158414616281816,
+        0.49254861597258826
+      ],
+      "median_s": 4.0,
+      "median_ci": [
+        3.0,
+        13.0
+      ],
+      "valid_median_resamples": 1999,
+      "report": "latency"
+    },
+    {
+      "stimulus": "mod",
+      "distance": 100,
+      "behaviour": "First",
+      "n": 5,
+      "events": 0,
+      "p": 0.4707320867800694,
+      "p_ci": [
+        0.2656165860885025,
+        0.6903381385079436
+      ],
+      "median_s": null,
+      "median_ci": null,
+      "valid_median_resamples": 2000,
+      "report": "NR"
+    },
+    {
+      "stimulus": "mod",
+      "distance": 100,
+      "behaviour": "HeadsUp",
+      "n": 5,
+      "events": 0,
+      "p": 0.38141682367851387,
+      "p_ci": [
+        0.18655864395703486,
+        0.5915674458378896
+      ],
+      "median_s": null,
+      "median_ci": null,
+      "valid_median_resamples": 2000,
+      "report": "NR"
+    },
+    {
+      "stimulus": "mod",
+      "distance": 100,
+      "behaviour": "Vocal",
+      "n": 5,
+      "events": 0,
+      "p": 0.3037500986327486,
+      "p_ci": [
+        0.1481203304659991,
+        0.49856412248488363
+      ],
+      "median_s": null,
+      "median_ci": null,
+      "valid_median_resamples": 2000,
+      "report": "NR"
+    },
+    {
+      "stimulus": "mod",
+      "distance": 100,
+      "behaviour": "Approach",
+      "n": 5,
+      "events": 0,
+      "p": 0.12962278992008242,
+      "p_ci": [
+        0.04480776591606565,
+        0.25674084614997095
+      ],
+      "median_s": null,
+      "median_ci": null,
+      "valid_median_resamples": 1999,
+      "report": "NR"
+    },
+    {
+      "stimulus": "mod",
+      "distance": 150,
+      "behaviour": "First",
+      "n": 3,
+      "events": 2,
+      "p": 0.4360344000236783,
+      "p_ci": [
+        0.10343607750904532,
+        0.7597807632472346
+      ],
+      "median_s": 2.1,
+      "median_ci": [
+        1.0,
+        2.1
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "mod",
+      "distance": 150,
+      "behaviour": "HeadsUp",
+      "n": 3,
+      "events": 0,
+      "p": 0.19933015206089727,
+      "p_ci": [
+        0.02849941760808646,
+        0.4599525617296347
+      ],
+      "median_s": null,
+      "median_ci": null,
+      "valid_median_resamples": 2000,
+      "report": "NR"
+    },
+    {
+      "stimulus": "mod",
+      "distance": 150,
+      "behaviour": "Vocal",
+      "n": 3,
+      "events": 2,
+      "p": 0.2821591605768329,
+      "p_ci": [
+        0.03673923841119384,
+        0.6205962112029519
+      ],
+      "median_s": 2.1,
+      "median_ci": [
+        1.9,
+        2.3
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "mod",
+      "distance": 150,
+      "behaviour": "Approach",
+      "n": 3,
+      "events": 1,
+      "p": 0.045094556559580126,
+      "p_ci": [
+        0.006866485574334044,
+        0.14104942677636917
+      ],
+      "median_s": 17.0,
+      "median_ci": [
+        4.0,
+        17.0
+      ],
+      "valid_median_resamples": 1999,
+      "report": "latency"
+    },
+    {
+      "stimulus": "tv",
+      "distance": 50,
+      "behaviour": "First",
+      "n": 9,
+      "events": 6,
+      "p": 0.6331984251537595,
+      "p_ci": [
+        0.4844905080696729,
+        0.7714229911649928
+      ],
+      "median_s": 3.7,
+      "median_ci": [
+        1.7,
+        4.2
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "tv",
+      "distance": 50,
+      "behaviour": "HeadsUp",
+      "n": 9,
+      "events": 3,
+      "p": 0.31573917140156427,
+      "p_ci": [
+        0.1859972864163069,
+        0.46257021214787997
+      ],
+      "median_s": 2.0,
+      "median_ci": [
+        1.0,
+        4.0
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "tv",
+      "distance": 50,
+      "behaviour": "Vocal",
+      "n": 9,
+      "events": 4,
+      "p": 0.5036497398196031,
+      "p_ci": [
+        0.34977391870595814,
+        0.65667962781032
+      ],
+      "median_s": 3.7,
+      "median_ci": [
+        2.1,
+        5.0
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "tv",
+      "distance": 50,
+      "behaviour": "Approach",
+      "n": 9,
+      "events": 2,
+      "p": 0.19227805305020343,
+      "p_ci": [
+        0.0824991537050505,
+        0.3197887163271593
+      ],
+      "median_s": 7.0,
+      "median_ci": [
+        5.0,
+        13.0
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "tv",
+      "distance": 100,
+      "behaviour": "First",
+      "n": 11,
+      "events": 7,
+      "p": 0.6061403069742183,
+      "p_ci": [
+        0.442670015496182,
+        0.7639084401421629
+      ],
+      "median_s": 3.0,
+      "median_ci": [
+        2.0,
+        4.0
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "tv",
+      "distance": 100,
+      "behaviour": "HeadsUp",
+      "n": 11,
+      "events": 4,
+      "p": 0.33912219159680534,
+      "p_ci": [
+        0.18664320200276027,
+        0.5003387227627331
+      ],
+      "median_s": 4.0,
+      "median_ci": [
+        2.0,
+        7.0
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "tv",
+      "distance": 100,
+      "behaviour": "Vocal",
+      "n": 11,
+      "events": 7,
+      "p": 0.5097451168554794,
+      "p_ci": [
+        0.360752957615762,
+        0.6744302951846942
+      ],
+      "median_s": 3.1,
+      "median_ci": [
+        2.1,
+        5.0
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "tv",
+      "distance": 100,
+      "behaviour": "Approach",
+      "n": 11,
+      "events": 1,
+      "p": 0.15804444013257288,
+      "p_ci": [
+        0.058456740053181695,
+        0.2808577541221804
+      ],
+      "median_s": 7.0,
+      "median_ci": [
+        2.0,
+        23.0
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "tv",
+      "distance": 150,
+      "behaviour": "First",
+      "n": 2,
+      "events": 2,
+      "p": 0.7427186333421074,
+      "p_ci": [
+        0.5399276358429975,
+        0.8865384971278519
+      ],
+      "median_s": 3.0,
+      "median_ci": [
+        2.1,
+        4.0
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "tv",
+      "distance": 150,
+      "behaviour": "HeadsUp",
+      "n": 2,
+      "events": 1,
+      "p": 0.3720708352089729,
+      "p_ci": [
+        0.16276462502915634,
+        0.6067391651858152
+      ],
+      "median_s": 3.0,
+      "median_ci": [
+        2.0,
+        7.0
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "tv",
+      "distance": 150,
+      "behaviour": "Vocal",
+      "n": 2,
+      "events": 2,
+      "p": 0.7016670929829856,
+      "p_ci": [
+        0.48371587886983924,
+        0.8553643777689898
+      ],
+      "median_s": 3.2,
+      "median_ci": [
+        2.1,
+        8.9
+      ],
+      "valid_median_resamples": 2000,
+      "report": "latency"
+    },
+    {
+      "stimulus": "tv",
+      "distance": 150,
+      "behaviour": "Approach",
+      "n": 2,
+      "events": 0,
+      "p": 0.12325820406582114,
+      "p_ci": [
+        0.025541069933753026,
+        0.2636539821079381
+      ],
+      "median_s": null,
+      "median_ci": null,
+      "valid_median_resamples": 2000,
+      "report": "NR"
+    }
+  ]
+}
