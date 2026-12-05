@@ -4,6 +4,8 @@
 
 **引言研究框架图（当前在线稿）**：Overleaf `mcmthesis.tex` 的 1.2 四项列举结束后，已插入 `paper/sections/introduction_workflow.tex` 的英文引句、图及图题；图片为 `figures/introduction_workflow.pdf`，标签 `fig:intro-workflow`。示例图 `analysis_workflow.pdf` 未入稿。新图为 Figure 1，位于 PDF 第 5 个物理页（页眉 Page 4），在第 2 节之前；原图 1–7 顺延为 2–8，表号不变。在线编译共 25 个物理页，4 个警告（与插图前相同），未发现未解析引用。下文图号、页码仅对应各历史版本。
 
+**4.1.1 当前分页**：六面板 Figure 2 在印刷页 6，与第一处图文解读同页。印刷页 7 依次是 Table 1、Figure 3、4.1.2 和 Table 2。`paper/sections/q1_descriptive.tex` 收录正文、Figure 2 与 Table 1；`paper/sections/q1_visualization.tex` 接续 Figure 3。在线整稿 25 个物理页。
+
 **此前排版（四问完成后、插图前）**：Overleaf `mcmthesis.tex` 在 `Introduction` 前直接插入 `paper/body_spacing.tex` 的设置，封面、目录不套用。正文字号与首行缩进未改，实测正文基线距约 15.5 pt；密集的表 7、9 行距约 15.6 pt，表 7 A/B 之间另留 8 pt。第一问把强制换页从图 2 之后移到之前，保证图 2 和 4.1.2 起始段同页且图在前。7.4 的调查设计、暴露与个体测量、抽样和保护试点各用加粗段首。当前整稿 24 个物理页，0 错误、4 个警告，无未解析引用；表 7、表 9、7.4 开头在印刷页 14、17、20。下文页数为旧版快照。
 
 ## 问题三：逐块确认
