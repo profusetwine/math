@@ -16,7 +16,7 @@ OUT.mkdir(exist_ok=True)
 D = np.array([4, 8, 16, 32, 64, 128, 256])
 TYPES = ['flat', 'mod', 'tv']
 METRICS = ['spectrogram', 'spectrum', 'envelope']
-MODELS = ['exponential', 'stretched', 'hill']
+MODELS = ['exponential', 'stretched', 'hill', 'snr']
 THRESHOLDS = [.5, .7]
 
 
@@ -24,6 +24,8 @@ def predict(name, d, params):
     a, scale = params[:2]
     shape = params[2] if len(params) == 3 else 1.
     z = (np.asarray(d) / scale) ** shape
+    if name == 'snr':
+        return a / np.sqrt(1 + z**2)
     return a / (1 + z) if name == 'hill' else a * np.exp(-z)
 
 
@@ -40,6 +42,8 @@ def inverse(name, params, threshold):
     if threshold >= a:
         return 0.  # below the measurement domain
     shape = params[2] if len(params) == 3 else 1.
+    if name == 'snr':
+        return float(scale * ((a/threshold)**2 - 1)**(1/(2*shape)))
     z = a/threshold - 1 if name == 'hill' else np.log(a/threshold)
     return float(scale * z ** (1/shape))
 
@@ -76,8 +80,9 @@ for j, kind in enumerate(TYPES):
 # Compare interpolation independently of extrapolation beyond either endpoint.
 scores = {name: float(np.mean([np.square(validation[k][name]['heldout_errors'][1:-1])
                                for k in TYPES])**.5) for name in MODELS}
-best = min(scores, key=scores.get)
-print('Interior CV RMSE:', scores, 'selected:', best)
+# Retain the original Hill estimand for intervals, weights and playback predictions.
+best = 'hill'
+print('Interior CV RMSE:', scores, 'primary curve:', best)
 
 # Seven distance-level residuals per type: shared sign flips preserve same-distance
 # co-movement across types. This is conditional on independent distance errors.
@@ -107,12 +112,19 @@ for j, kind in enumerate(TYPES):
             w = np.array([s,a,10-s-a])/10; p = fit(best,D,w@curves)
             result['weight_sweep'].append(dict(weights=w.tolist(),ranges=[inverse(best,p,t) for t in THRESHOLDS]))
 
-play = load(2); natural = play[play.Type=='call']; playback_context = {}
+play = load(2); natural = play[play.Type=='call'].copy(); playback_context = {}
 for kind, trials in natural.groupby('CallType'):
     yhat = predict(best,trials.Distance.to_numpy(),validation[kind][best]['params'])
     assert trials.Distance.between(D.min(),D.max()).all()
+    natural.loc[trials.index, 'fitted_fidelity'] = yhat
     playback_context[kind] = dict(n=len(trials),distance_span=[int(trials.Distance.min()),int(trials.Distance.max())],
                                   at_or_above=[int((yhat>=t).sum()) for t in THRESHOLDS])
+assert natural.fitted_fidelity.notna().all()
+groups = {'below_0.50': natural.fitted_fidelity < THRESHOLDS[0],
+          'at_or_above_0.50': natural.fitted_fidelity >= THRESHOLDS[0],
+          'at_200m': natural.Distance == 200}
+behaviour = {key: dict(n=int(mask.sum()), vocal=int(natural.loc[mask,'VocalYesNo'].sum()),
+                       approach=int(natural.loc[mask,'ApproachYesNo'].sum())) for key, mask in groups.items()}
 # 0 and crossings outside [4,256] are computational diagnostics only.
 ranking = np.all((boot>=4)&(boot<=256),axis=1)
 order_fraction = []
@@ -132,7 +144,7 @@ for i, t in enumerate(THRESHOLDS):
     weight_leaders[str(t)] = leaders.tolist()
 frozen = dict(weight_sweep_leaders=weight_leaders, distances_m=D.tolist(),reference_m=1,metric_order=METRICS,source_sha256=hashes,
               thresholds=THRESHOLDS,selected_model=best,interior_cv_rmse=scores,model_fits=validation,
-              summaries=summary,playback=playback_context,conditional_order=order_fraction,
+              summaries=summary,playback=playback_context,playback_behaviour=behaviour,conditional_order=order_fraction,
               domain_note='A computed range below 4 or above 256 m is outside the measurement domain; zero encodes threshold above fitted intercept.')
 (OUT/'frozen_numbers.json').write_text(json.dumps(frozen,indent=2,allow_nan=False)+'\n',encoding='utf8')
 
