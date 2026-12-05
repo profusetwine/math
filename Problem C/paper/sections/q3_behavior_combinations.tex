@@ -1,4 +1,5 @@
 \subsection{Which Behaviours Occurred Together?}
+\label{sec:q3-combinations}
 Of the 90 natural-call trials with a response, 50 combined two or more behaviours. All 18 control responses involved just one: 13 groups raised their heads and five vocalised. Of 23 approaches, 22 accompanied head raising or vocalisation. Co-occurrence refers to one group during one playback, not necessarily to the same bird or a sequence of actions.
 
 Across all eight outcomes, including nonresponse (Table~\ref{tab:q3-combinations}A), the total variation distance between natural calls and controls was $\tfrac12\sum_k |\hat p_{\mathrm{natural},k}-\hat p_{\mathrm{control},k}|=0.540$ ($p<0.001$, 100,000 within-experiment label permutations).
@@ -7,17 +8,17 @@ Across all eight outcomes, including nonresponse (Table~\ref{tab:q3-combinations
 \centering\small
 \caption{\textbf{Group responses to a single playback.} H = head raising, V = vocalisation, A = approach. Letters denote exactly the listed behaviours, except in the ``Any A'' column.}
 \label{tab:q3-combinations}
-\begin{tabular*}{0.82\linewidth}{@{}l@{\extracolsep{\fill}}rrrrrrrrr@{}}\hline
-\multicolumn{10}{@{}l}{\textbf{A. Observed counts} (divide by $n$ for probabilities)}\\
+{\setlength{\tabcolsep}{2pt}\begin{tabular*}{0.98\linewidth}{@{}l@{\extracolsep{\fill}}rrrrrrrrr@{}}\hline
+\multicolumn{10}{@{}l}{\textbf{A. Observed trials} (count and rounded row percentage)}\\
 Stimulus & $n$ & None & H & V & A & HV & HA & VA & HVA \\ \hline
-Control & 139 & 121 & 13 & 5 & 0 & 0 & 0 & 0 & 0 \\
-All natural & 139 & 49 & 10 & 29 & 1 & 28 & 3 & 5 & 14 \\
-\quad Flat & 48 & 19 & 2 & 8 & 0 & 15 & 1 & 0 & 3 \\
-\quad Modulated & 33 & 12 & 4 & 3 & 0 & 6 & 1 & 3 & 4 \\
-\quad Two-voice & 58 & 18 & 4 & 18 & 1 & 7 & 1 & 2 & 7 \\ \hline
-\end{tabular*}\\[4pt]
-\begin{tabular*}{0.82\linewidth}{@{}l@{\extracolsep{\fill}}rrrrr@{}}\hline
-\multicolumn{6}{@{}l}{\textbf{B. Fitted probabilities} (\% per trial; commuting, 8 penguins, 80~m)}\\
+Control & 139 & 121 (87) & 13 (9) & 5 (4) & 0 (0) & 0 (0) & 0 (0) & 0 (0) & 0 (0) \\
+All natural & 139 & 49 (35) & 10 (7) & 29 (21) & 1 (1) & 28 (20) & 3 (2) & 5 (4) & 14 (10) \\
+\quad Flat & 48 & 19 (40) & 2 (4) & 8 (17) & 0 (0) & 15 (31) & 1 (2) & 0 (0) & 3 (6) \\
+\quad Modulated & 33 & 12 (36) & 4 (12) & 3 (9) & 0 (0) & 6 (18) & 1 (3) & 3 (9) & 4 (12) \\
+\quad Two-voice & 58 & 18 (31) & 4 (7) & 18 (31) & 1 (2) & 7 (12) & 1 (2) & 2 (3) & 7 (12) \\ \hline
+\end{tabular*}}\\[4pt]
+\begin{tabular*}{0.98\linewidth}{@{}l@{\extracolsep{\fill}}rrrrr@{}}\hline
+\multicolumn{6}{@{}l}{\makebox[0pt][l]{\textbf{B. Fitted probabilities} (\% per trial; commuting, 8 penguins, 80~m)}}\\
 Stimulus & None & H & V & HV & Any A \\ \hline
 Control & 87.4 & 7.1 & 2.7 & 1.6 & 1.3 \\
 Flat & 46.0 & 7.1 & 13.6 & 25.2 & 7.9 \\
@@ -29,3 +30,5 @@ Two-voice & 39.6 & 9.0 & 24.2 & 12.5 & 14.8 \\ \hline
 For adjusted comparisons we pooled the four approach outcomes and fitted a ridge-penalised multinomial logistic model with stimulus, context, distance and group size as main effects. Five-fold cross-validation kept each experiment intact. Nonzero estimates for unobserved control outcomes reflect smoothing.
 
 At the common conditions in Table~\ref{tab:q3-combinations}B, head raising with vocalisation but no approach was 23.7 percentage points more likely for flat calls than controls (95\% interval 11.8 to 36.0), and 12.7 points more likely for flat than two-voice calls (0.4 to 25.0). Vocalisation alone was 13.4 points more likely for two-voice than modulated calls (2.6 to 25.0). Both approach contrasts against flat calls included zero. Intervals are exploratory and pointwise (2,000 whole-experiment resamples, penalty fixed). Distinguishing natural types did not improve held-out log loss (1.002 versus 0.997 with types pooled; lower is better).
+
+Could acoustic fidelity replace call type and distance? On the 139 natural trials, we compared the same five outcomes, retaining context and group size in both models and tuning the ridge penalty within each training fold. With whole experiments held out, log loss was 1.397 for type and distance versus 1.414 for predicted fidelity (Equation~\ref{eq:q2-hill}); with whole playback tracks held out, it was 1.420 versus 1.417. Neither specification consistently predicted better. In separate adjusted binary models, only approach was associated with fidelity after Holm correction across the three behaviours: a 0.10 increase corresponded to an odds ratio of 1.98 (track-clustered 95\% interval 1.16--3.37; adjusted $p=0.035$). With only 23 approaches, this is not evidence of a hearing threshold.

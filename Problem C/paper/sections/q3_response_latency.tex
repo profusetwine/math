@@ -1,21 +1,35 @@
 \subsection{Response Latency}
-Of the 90 natural-call trials with a response, 89 had a first response within 10~s; the corresponding count was 17 of 18 for controls. Among natural-call trials exhibiting each behaviour, the observed median onset was 2.0~s for head raising, 2.9~s for vocalisation and 8.0~s for approach. These are times from playback to onset, not behaviour durations. First onset is the earliest of the three flagged behaviours. We kept nine immediate head raises at 0~s; a trial without the behaviour contributed no onset time.
+First onset was the earliest recorded head raise, vocalisation or approach, counting only behaviours flagged as present and retaining nine immediate head raises. By 10~s, 89 of 139 natural trials and 17 of 139 controls had elicited a response; only one further group responded in each arm (Figure~\ref{fig:q3-first-onset}). Searching groups responded in 36 of 38 natural trials, compared with 35 of 65 commuting and 19 of 36 after feeding. Among natural-call responders to each behaviour, median onset was 2.0~s for head raising, 2.9~s for vocalisation and 8.0~s for approach.
 
-\begin{samepage}
-For each stimulus and behaviour, let $w_i(x)$ be the normalised weight of trial $i$ at target condition $x$, and $R_i$ indicate an observed onset. The cumulative response curve and its responder median are
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/q3_first_onset.pdf}
+\caption{\textbf{Time to the first observed group response.} Each step counts new responses as a percentage of all trials in the group. Legend fractions give the final number responding over the number tested. Panel B includes natural calls only; neither panel is model-adjusted.}
+\label{fig:q3-first-onset}
+\end{figure}
+
+For a prediction at distance $d$, group size $N$ and stimulus $s$, the unnormalised weight for trial $i$ at target context $c$ is
 \begin{equation}
- \widehat F_x(t)=\sum_{i:R_i=1} w_i(x)\,\mathbf{1}(T_i\le t),\qquad
- \hat m_x=\inf\{t:\widehat F_x(t)\ge\hat p_x/2\}.
+ K_i(c)=\mathbf{1}(s_i=s)\,0.4^{\mathbf{1}(c_i\ne c)}
+ \exp\!\left[-\tfrac12\left\{\left(\frac{d_i-d}{35}\right)^2+
+ \left(\frac{\log_2(N_i/N)}{1.5}\right)^2\right\}\right].
+ \label{eq:q3-latency-weight}
+\end{equation}
+Distances are in metres. We normalise within each target context before averaging: $w_i=\sum_c \pi_c K_i(c)/\sum_j K_j(c)$, where $\pi_c$ is the observed context proportion. For each outcome, $R_i$ indicates an observed onset and $T_i$ is its time. The cumulative probability and median among responders are
+\begin{equation}
+ \widehat F(t)=\sum_{i:R_i=1} w_i\,\mathbf{1}(T_i\le t),\qquad
+ \hat m=\inf\{t:\widehat F(t)\ge\hat p/2\},\qquad \hat p=\sum_{i:R_i=1}w_i .
  \label{eq:q3-latency}
 \end{equation}
-\end{samepage}
-Here $\hat p_x=\sum_{i:R_i=1}w_i(x)$ is the probability of responding during observation; the median is defined only for $\hat p_x>0$. Only trials of the same stimulus contributed. We used Gaussian weights for distance and log-base-two group size (bandwidths 35~m and 1.5); a different context received 0.4 times the weight of a matching one. We averaged the context-specific curves using the observed context proportions. Nested cross-validation held out whole experiments. Averaged over the four outcomes at 2, 5 and 10~s and at the end of observation, the Brier score was 0.1224 versus 0.1230 using stimulus type alone. The small gain does not support a precise distance trend.
+Here $\hat p$ is the probability of a response during observation; the median is defined only for $\hat p>0$. Table~\ref{tab:q3-latency} reports the two quantities separately.
 
 \begin{table}[!htbp]
 \centering\small
-\caption{\textbf{Predicted latency at the median group size (eight penguins).} $r/n$: observed first responses at the stated stimulus and distance, all sizes; $\hat p$: fitted probability of any response. Times are medians among responders (seconds). Brackets: pointwise 95\% intervals from 2,000 whole-pair resamples, bandwidths fixed. NR: no such behaviour observed at that stimulus and distance.}
+\caption{\textbf{Observed responses and predicted onset at 50, 100 and 150~m.} Predictions are for eight penguins, standardised to the observed context mix.}
 \label{tab:q3-latency}
-\begin{tabular}{@{}lrrrrrrr@{}}\hline
+{\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrrrrrr@{}}\hline
+& & \multicolumn{1}{c}{Observed} & \multicolumn{1}{c}{Fitted} & \multicolumn{4}{c@{}}{Median onset among responders (s)} \\
+\cline{3-3}\cline{4-4}\cline{5-8}
 Stimulus & $d$ (m) & $r/n$ & $\hat p$ (\%) & First [95\% interval] & Head up & Vocal & Approach \\ \hline
 Control & 50  & 1/19 & 12 & 2.0 [1.0, 4.8] & NR & 4.8 & NR \\
         & 100 & 4/22 & 12 & 2.0 [1.0, 3.0] & 2.0 & 4.8 & NR \\
@@ -29,7 +43,14 @@ Modulated & 50  & 6/8 & 66 & 1.4 [1.0, 3.0] & 2.0 & 1.9 & 4.0 \\
 Two-voice & 50  & 6/9  & 63 & 3.7 [1.7, 4.2] & 2.0 & 3.7 & 7.0 \\
           & 100 & 7/11 & 61 & 3.0 [2.0, 4.0] & 4.0 & 3.1 & 7.0 \\
           & 150 & 2/2  & 74 & 3.0 [2.1, 4.0] & 3.0 & 3.2 & NR \\ \hline
-\end{tabular}
+\end{tabular}}\par\smallskip
+\begin{minipage}{0.96\linewidth}\footnotesize
+$r/n$: trials with any response / all trials at that stimulus and distance, across group sizes; $\hat p$: fitted probability of any response. NR: no observed onset for that outcome at that stimulus and distance. Intervals are pointwise percentiles from 2,000 whole-experiment resamples with fixed bandwidths.
+\end{minipage}
 \end{table}
+
+\begin{samepage}
+In nested validation holding out whole experiments, the mean Brier score across the four outcomes at 2, 5 and 10~s and at the end of observation was 0.1224, versus 0.1230 using stimulus alone. The added covariates gave little overall predictive gain; this comparison does not isolate a distance effect.\par
+\end{samepage}
 
 All five modulated trials at 100~m took place on the same day. None elicited a response, so Table~\ref{tab:q3-latency} reports NR, even though borrowing from nearby distances gives a fitted response probability of 47\% (95\% interval 27--69\%). NR does not mean the penguins failed to hear the sound. At 150~m there were only two or three trials per natural call type: the fitted first-response median for flat calls rose from 1.5~s at 50~m to 4.0~s at 150~m, but its interval at 150~m spans 2.0--8.5~s.
