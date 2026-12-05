@@ -234,5 +234,26 @@
         "stimulus_by_context": 0.1404467077264448
       }
     }
+  },
+  "recording_check": {
+    "n_natural": 139,
+    "tracks": 28,
+    "tracks_by_type": {
+      "flat": 11,
+      "mod": 7,
+      "tv": 10
+    },
+    "formula": "ResponseYesNo ~ C(CallType) + search + after + d + g",
+    "cluster": "PlaybackTrack",
+    "coefficients": {
+      "Intercept": 0.266059674768295,
+      "C(CallType)[T.mod]": 0.214435259473849,
+      "C(CallType)[T.tv]": 0.36293599497034956,
+      "search": 1.5575856709346811,
+      "after": -0.3655186933074702,
+      "d": -0.13782654717085707,
+      "g": -0.5235064219935595
+    },
+    "types_equal_wald_p": 0.7865315227461377
   }
 }

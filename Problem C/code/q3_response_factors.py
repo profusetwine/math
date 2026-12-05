@@ -51,6 +51,17 @@ result = dict(source=source.name, sha256=sha256(source.read_bytes()).hexdigest()
               reference='Control, commuting, 80 m, 8 penguins; d per 50 m, g per doubling of group size.',
               estimation='Binomial logit GEE; independence working correlation, robust sandwich covariance.',
               observed_context_counts=counts, fits=fits)
+calls = x.loc[x.natural.eq(1)]
+assert calls.PlaybackTrack.notna().all() and calls.groupby('PlaybackTrack').CallType.nunique().eq(1).all()
+track = smf.gee('ResponseYesNo ~ C(CallType) + search + after + d + g', 'PlaybackTrack', calls,
+                family=sm.families.Binomial(), cov_struct=sm.cov_struct.Independence()).fit(cov_type='robust')
+assert track.converged and int(track.nobs) == len(calls)
+for term in ['search', 'after', 'd', 'g']:
+    assert np.isclose(track.params[term], models['expID'].params[term] + models['expID'].params['natural:' + term])
+result['recording_check'] = dict(n_natural=len(calls), tracks=int(calls.PlaybackTrack.nunique()),
+    tracks_by_type=calls.groupby('CallType').PlaybackTrack.nunique().to_dict(),
+    formula=track.model.formula, cluster='PlaybackTrack', coefficients=track.params.to_dict(),
+    types_equal_wald_p=float(track.wald_test('C(CallType)[T.mod]=0, C(CallType)[T.tv]=0', scalar=True).pvalue))
 out = ROOT / 'results/Q3/response_factors.json'
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps(result, indent=2, allow_nan=False) + '\n', encoding='utf8')
