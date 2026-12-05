@@ -1,0 +1,538 @@
+{
+  "source": "Data02_clean.csv",
+  "sha256": "c8b8a20313ee973854066381de89938b3c1b74fa47fc6846947cffe8c43a035a",
+  "n_pairs": 139,
+  "per_trial": "Natural minus control, pointwise percentile intervals, 10000 resamples of whole experiments.",
+  "seed": 20261205,
+  "summaries": {
+    "VocalNcalls": {
+      "by_stimulus": {
+        "control": {
+          "trials": 139,
+          "responders": 5,
+          "median": 1.0,
+          "at_60": null
+        },
+        "flat": {
+          "trials": 48,
+          "responders": 26,
+          "median": 2.5,
+          "at_60": null
+        },
+        "mod": {
+          "trials": 33,
+          "responders": 16,
+          "median": 4.0,
+          "at_60": null
+        },
+        "tv": {
+          "trials": 58,
+          "responders": 34,
+          "median": 3.0,
+          "at_60": null
+        }
+      },
+      "all_trial_means": {
+        "call": 2.129496402877698,
+        "control": 0.17266187050359713
+      },
+      "paired_mean_difference": 1.9568345323741008,
+      "ci95": [
+        1.5035971223021583,
+        2.4388489208633093
+      ]
+    },
+    "VocalRelNCalls": {
+      "by_stimulus": {
+        "control": {
+          "trials": 139,
+          "responders": 5,
+          "median": 1.0,
+          "at_60": null
+        },
+        "flat": {
+          "trials": 48,
+          "responders": 26,
+          "median": 2.0,
+          "at_60": null
+        },
+        "mod": {
+          "trials": 33,
+          "responders": 16,
+          "median": 4.0,
+          "at_60": null
+        },
+        "tv": {
+          "trials": 58,
+          "responders": 34,
+          "median": 2.5,
+          "at_60": null
+        }
+      },
+      "all_trial_means": {
+        "call": 1.9640287769784173,
+        "control": 0.07194244604316546
+      },
+      "paired_mean_difference": 1.8920863309352518,
+      "ci95": [
+        1.4388489208633093,
+        2.381294964028777
+      ]
+    },
+    "HeadsUpDuration": {
+      "by_stimulus": {
+        "control": {
+          "trials": 139,
+          "responders": 13,
+          "median": 12.0,
+          "at_60": 0
+        },
+        "flat": {
+          "trials": 48,
+          "responders": 21,
+          "median": 17.0,
+          "at_60": 1
+        },
+        "mod": {
+          "trials": 33,
+          "responders": 15,
+          "median": 26.0,
+          "at_60": 2
+        },
+        "tv": {
+          "trials": 58,
+          "responders": 19,
+          "median": 27.0,
+          "at_60": 1
+        }
+      },
+      "all_trial_means": {
+        "call": 10.338129496402878,
+        "control": 1.3741007194244603
+      },
+      "paired_mean_difference": 8.964028776978417,
+      "ci95": [
+        6.309352517985611,
+        11.820143884892087
+      ]
+    },
+    "ApproachDuration": {
+      "by_stimulus": {
+        "control": {
+          "trials": 139,
+          "responders": 0,
+          "median": null,
+          "at_60": 0
+        },
+        "flat": {
+          "trials": 48,
+          "responders": 4,
+          "median": 27.5,
+          "at_60": 0
+        },
+        "mod": {
+          "trials": 33,
+          "responders": 8,
+          "median": 33.5,
+          "at_60": 2
+        },
+        "tv": {
+          "trials": 58,
+          "responders": 11,
+          "median": 44.0,
+          "at_60": 5
+        }
+      },
+      "all_trial_means": {
+        "call": 6.309352517985611,
+        "control": 0.0
+      },
+      "paired_mean_difference": 6.309352517985611,
+      "ci95": [
+        3.8992805755395685,
+        9.021762589928056
+      ]
+    }
+  },
+  "raw_positive_without_vocal_response": 4,
+  "conditional_design": "Responding natural trials: flat and after-feeding references; distance per 50 m, group size per doubling. Track-cluster t intervals and joint F tests, date clusters as sensitivity.",
+  "vocal_model": "Zero-truncated NB2 for positive excess calls; zero-truncated Poisson comparison.",
+  "head_model": "Log-linear model for recorded positive durations; refit excluding records at 60 s.",
+  "approach": "Observed durations only; no positive control and upper-tail lengths not identified.",
+  "conditional": {
+    "PlaybackTrack": {
+      "truncated_NB2": {
+        "n": 76,
+        "clusters": 26,
+        "coef": {
+          "Intercept": 0.8876158960283819,
+          "C(CallType)[T.mod]": 0.6194850850012472,
+          "C(CallType)[T.tv]": 0.192705281180077,
+          "C(Context)[T.commuting]": -0.30013661418720694,
+          "C(Context)[T.searching]": -0.07696085698064466,
+          "g": -0.104424751427463,
+          "d": 0.014576915783957863,
+          "alpha": 0.4666902730921751
+        },
+        "ci95": {
+          "Intercept": [
+            0.19023084689463132,
+            1.5850009451621325
+          ],
+          "C(CallType)[T.mod]": [
+            0.011664191478459096,
+            1.2273059785240354
+          ],
+          "C(CallType)[T.tv]": [
+            -0.26957881111313975,
+            0.6549893734732937
+          ],
+          "C(Context)[T.commuting]": [
+            -0.9861743664156539,
+            0.38590113804124004
+          ],
+          "C(Context)[T.searching]": [
+            -0.9005822352481866,
+            0.7466605212868972
+          ],
+          "g": [
+            -0.2639117305870449,
+            0.055062227732118926
+          ],
+          "d": [
+            -0.20902464097251958,
+            0.2381784725404353
+          ],
+          "alpha": [
+            0.1282069172572059,
+            0.8051736289271443
+          ]
+        },
+        "natural_type_joint_F_p": 0.12129771090040391,
+        "aic": 328.6759781165922
+      },
+      "truncated_Poisson": {
+        "n": 76,
+        "clusters": 26,
+        "coef": {
+          "Intercept": 1.0789334492231566,
+          "C(CallType)[T.mod]": 0.5559273611471873,
+          "C(CallType)[T.tv]": 0.17639006624950654,
+          "C(Context)[T.commuting]": -0.293837668619133,
+          "C(Context)[T.searching]": -0.15214512463795193,
+          "g": -0.10209225463654967,
+          "d": 0.013506305638808653
+        },
+        "ci95": {
+          "Intercept": [
+            0.5012947780525097,
+            1.6565721203938035
+          ],
+          "C(CallType)[T.mod]": [
+            0.02042649615416825,
+            1.0914282261402064
+          ],
+          "C(CallType)[T.tv]": [
+            -0.21117137354639853,
+            0.5639515060454117
+          ],
+          "C(Context)[T.commuting]": [
+            -0.8979255653328595,
+            0.3102502280945935
+          ],
+          "C(Context)[T.searching]": [
+            -0.9891763792211501,
+            0.6848861299452462
+          ],
+          "g": [
+            -0.25461360209878503,
+            0.05042909282568572
+          ],
+          "d": [
+            -0.1709484573469947,
+            0.197961068624612
+          ]
+        },
+        "natural_type_joint_F_p": 0.11666097088524885,
+        "aic": 354.8254337378318
+      },
+      "log_head_seconds": {
+        "n": 55,
+        "clusters": 22,
+        "coef": {
+          "Intercept": 2.85121599701164,
+          "C(CallType)[T.mod]": 0.3438321780064784,
+          "C(CallType)[T.tv]": 0.36454757173535196,
+          "C(Context)[T.commuting]": -0.18340366366403169,
+          "C(Context)[T.searching]": -0.23499129366370358,
+          "g": -0.2364714386416064,
+          "d": -0.008955550634607928
+        },
+        "ci95": {
+          "Intercept": [
+            2.516406963919481,
+            3.1860250301037993
+          ],
+          "C(CallType)[T.mod]": [
+            0.17154558448169502,
+            0.5161187715312618
+          ],
+          "C(CallType)[T.tv]": [
+            -0.037426392650222295,
+            0.7665215361209262
+          ],
+          "C(Context)[T.commuting]": [
+            -0.7278190207561651,
+            0.3610116934281017
+          ],
+          "C(Context)[T.searching]": [
+            -0.6294707070474054,
+            0.1594881197199982
+          ],
+          "g": [
+            -0.3524187921907588,
+            -0.12052408509245406
+          ],
+          "d": [
+            -0.17941946867386693,
+            0.16150836740465108
+          ]
+        },
+        "natural_type_joint_F_p": 0.001448236647617484,
+        "aic": 93.73417378910206
+      },
+      "log_head_seconds_below_60": {
+        "n": 51,
+        "clusters": 21,
+        "coef": {
+          "Intercept": 2.684499403322251,
+          "C(CallType)[T.mod]": 0.3001799809017744,
+          "C(CallType)[T.tv]": 0.3366008351836982,
+          "C(Context)[T.commuting]": 0.016763764446058427,
+          "C(Context)[T.searching]": 0.04728683034279654,
+          "g": -0.18152874075934336,
+          "d": 0.058816607960329406
+        },
+        "ci95": {
+          "Intercept": [
+            2.3467990720903313,
+            3.0221997345541705
+          ],
+          "C(CallType)[T.mod]": [
+            0.1132835180763063,
+            0.48707644372724246
+          ],
+          "C(CallType)[T.tv]": [
+            -0.08852653452958009,
+            0.7617282048969765
+          ],
+          "C(Context)[T.commuting]": [
+            -0.48160414643274957,
+            0.5151316753248665
+          ],
+          "C(Context)[T.searching]": [
+            -0.3434627100953951,
+            0.4380363707809881
+          ],
+          "g": [
+            -0.30180161648797843,
+            -0.06125586503070829
+          ],
+          "d": [
+            -0.12056624463135203,
+            0.23819946055201086
+          ]
+        },
+        "natural_type_joint_F_p": 0.007279947927120878,
+        "aic": 85.90817962601422
+      }
+    },
+    "Date": {
+      "truncated_NB2": {
+        "n": 76,
+        "clusters": 12,
+        "coef": {
+          "Intercept": 0.8876158960283819,
+          "C(CallType)[T.mod]": 0.6194850850012472,
+          "C(CallType)[T.tv]": 0.192705281180077,
+          "C(Context)[T.commuting]": -0.30013661418720694,
+          "C(Context)[T.searching]": -0.07696085698064466,
+          "g": -0.104424751427463,
+          "d": 0.014576915783957863,
+          "alpha": 0.4666902730921751
+        },
+        "ci95": {
+          "Intercept": [
+            0.2760433891673709,
+            1.4991884028893927
+          ],
+          "C(CallType)[T.mod]": [
+            0.08121434450497711,
+            1.1577558254975173
+          ],
+          "C(CallType)[T.tv]": [
+            -0.3021428908055971,
+            0.687553453165751
+          ],
+          "C(Context)[T.commuting]": [
+            -1.0189932493639835,
+            0.4187200209895696
+          ],
+          "C(Context)[T.searching]": [
+            -0.6727434743877465,
+            0.5188217604264571
+          ],
+          "g": [
+            -0.2871086679607334,
+            0.0782591651058074
+          ],
+          "d": [
+            -0.13790500237742698,
+            0.1670588339453427
+          ],
+          "alpha": [
+            0.0711485906354099,
+            0.8622319555489403
+          ]
+        },
+        "natural_type_joint_F_p": 0.07190822510955433,
+        "aic": 328.6759781165922
+      },
+      "truncated_Poisson": {
+        "n": 76,
+        "clusters": 12,
+        "coef": {
+          "Intercept": 1.0789334492231566,
+          "C(CallType)[T.mod]": 0.5559273611471873,
+          "C(CallType)[T.tv]": 0.17639006624950654,
+          "C(Context)[T.commuting]": -0.293837668619133,
+          "C(Context)[T.searching]": -0.15214512463795193,
+          "g": -0.10209225463654967,
+          "d": 0.013506305638808653
+        },
+        "ci95": {
+          "Intercept": [
+            0.6733792093090393,
+            1.484487689137274
+          ],
+          "C(CallType)[T.mod]": [
+            0.08389385015242384,
+            1.0279608721419509
+          ],
+          "C(CallType)[T.tv]": [
+            -0.24278787043973032,
+            0.5955680029387433
+          ],
+          "C(Context)[T.commuting]": [
+            -0.8522898319414929,
+            0.2646144947032269
+          ],
+          "C(Context)[T.searching]": [
+            -0.73495665060647,
+            0.4306664013305661
+          ],
+          "g": [
+            -0.2797124443206076,
+            0.07552793504750824
+          ],
+          "d": [
+            -0.10708579455963115,
+            0.13409840583724844
+          ]
+        },
+        "natural_type_joint_F_p": 0.06688037050708041,
+        "aic": 354.8254337378318
+      },
+      "log_head_seconds": {
+        "n": 55,
+        "clusters": 12,
+        "coef": {
+          "Intercept": 2.85121599701164,
+          "C(CallType)[T.mod]": 0.3438321780064784,
+          "C(CallType)[T.tv]": 0.36454757173535196,
+          "C(Context)[T.commuting]": -0.18340366366403169,
+          "C(Context)[T.searching]": -0.23499129366370358,
+          "g": -0.2364714386416064,
+          "d": -0.008955550634607928
+        },
+        "ci95": {
+          "Intercept": [
+            2.6136623416597704,
+            3.08876965236351
+          ],
+          "C(CallType)[T.mod]": [
+            0.07215290587522394,
+            0.6155114501377329
+          ],
+          "C(CallType)[T.tv]": [
+            -0.11180481277669663,
+            0.8408999562474005
+          ],
+          "C(Context)[T.commuting]": [
+            -0.5429920672966275,
+            0.17618473996856418
+          ],
+          "C(Context)[T.searching]": [
+            -0.4794038604058297,
+            0.009421273078422582
+          ],
+          "g": [
+            -0.34140608536789274,
+            -0.13153679191532008
+          ],
+          "d": [
+            -0.18995108121286994,
+            0.17203997994365408
+          ]
+        },
+        "natural_type_joint_F_p": 0.02965970598441644,
+        "aic": 93.73417378910206
+      },
+      "log_head_seconds_below_60": {
+        "n": 51,
+        "clusters": 12,
+        "coef": {
+          "Intercept": 2.684499403322251,
+          "C(CallType)[T.mod]": 0.3001799809017744,
+          "C(CallType)[T.tv]": 0.3366008351836982,
+          "C(Context)[T.commuting]": 0.016763764446058427,
+          "C(Context)[T.searching]": 0.04728683034279654,
+          "g": -0.18152874075934336,
+          "d": 0.058816607960329406
+        },
+        "ci95": {
+          "Intercept": [
+            2.4252142156549406,
+            2.9437845909895612
+          ],
+          "C(CallType)[T.mod]": [
+            -0.07729168269472358,
+            0.6776516444982723
+          ],
+          "C(CallType)[T.tv]": [
+            -0.162010450036634,
+            0.8352121204040304
+          ],
+          "C(Context)[T.commuting]": [
+            -0.3746207629644623,
+            0.40814829185657914
+          ],
+          "C(Context)[T.searching]": [
+            -0.2887032490845942,
+            0.38327690977018736
+          ],
+          "g": [
+            -0.29590434567041,
+            -0.06715313584827673
+          ],
+          "d": [
+            -0.16863416462991487,
+            0.2862673805505737
+          ]
+        },
+        "natural_type_joint_F_p": 0.15664264694765864,
+        "aic": 85.90817962601422
+      }
+    }
+  }
+}
