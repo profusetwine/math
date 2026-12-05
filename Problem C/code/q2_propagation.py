@@ -4,6 +4,7 @@ from itertools import product
 import json
 from pathlib import Path
 
+import matplotlib.patheffects as pe
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -93,7 +94,10 @@ for j, kind in enumerate(TYPES):
         boot[i,j] = [inverse(best, p, t) for t in THRESHOLDS]
     result['conditional_95'] = np.quantile(boot[:,j,:], [.025,.975], axis=0).T.tolist()
     result['unbracketed_boot_counts'] = ((boot[:,j,:]<D.min()) | (boot[:,j,:]>D.max())).sum(axis=0).tolist()
-    result['threshold_sweep'] = {str(t): inverse(best, params,t) for t in [.45,.5,.55,.6,.65,.7,.75]}
+    result['threshold_sweep'] = {str(t): inverse(best, params,t) for t in [.3,.45,.5,.55,.6,.65,.7,.75]}
+    if best == 'hill':
+        a, _, p = params
+        result['threshold_elasticity'] = {str(t): float(-a/(p*(a-t))) for t in THRESHOLDS if t < a}
     result['omit_distance'] = {}
     for d in D:
         keep = D!=d; p = fit(best,D[keep],y[keep]); result['omit_distance'][str(d)] = [inverse(best,p,t) for t in THRESHOLDS]
@@ -115,19 +119,67 @@ order_fraction = []
 for j in range(2):
     selected = boot[ranking[:,j],:,j]; order_fraction.append(dict(valid=len(selected),
        ordered=int(np.sum((selected[:,2]>selected[:,1]) & (selected[:,1]>selected[:,0])))))
-frozen = dict(distances_m=D.tolist(),reference_m=1,metric_order=METRICS,source_sha256=hashes,
+# Only rank a weight triple if every type has an in-domain crossing.
+weights = np.array([row['weights'] for row in summary[TYPES[0]]['weight_sweep']])
+weighted_ranges = np.array([[row['ranges'] for row in summary[k]['weight_sweep']] for k in TYPES])
+weight_leaders = {}
+for i, t in enumerate(THRESHOLDS):
+    ranges = weighted_ranges[:, :, i]
+    valid = ((ranges >= D.min()) & (ranges <= D.max())).all(axis=0)
+    leaders = np.asarray(TYPES)[ranges.argmax(axis=0)].astype(object)
+    leaders[(ranges == ranges.max(axis=0)).sum(axis=0) > 1] = 'tie'
+    leaders[~valid] = 'outside'
+    weight_leaders[str(t)] = leaders.tolist()
+frozen = dict(weight_sweep_leaders=weight_leaders, distances_m=D.tolist(),reference_m=1,metric_order=METRICS,source_sha256=hashes,
               thresholds=THRESHOLDS,selected_model=best,interior_cv_rmse=scores,model_fits=validation,
               summaries=summary,playback=playback_context,conditional_order=order_fraction,
               domain_note='A computed range below 4 or above 256 m is outside the measurement domain; zero encodes threshold above fitted intercept.')
 (OUT/'frozen_numbers.json').write_text(json.dumps(frozen,indent=2,allow_nan=False)+'\n',encoding='utf8')
 
-fig, axes = plt.subplots(1,3,figsize=(7.2,2.65),sharey=True,layout='constrained'); grid=np.geomspace(4,256,250)
+fig, axes = plt.subplots(1,3,figsize=(7.2,2.72),sharey=True,layout='constrained'); grid=np.geomspace(4,256,250)
 for ax,kind,title in zip(axes,TYPES,['Flat','Modulated','Two-voice']):
     for level in THRESHOLDS: ax.axhline(level,color='0.65',linestyle=':',linewidth=.8)
     for curve,style,color,label in zip(summary[kind]['component_means'],['--','-.',':'],['#326B93','#79552E','#46764F'],['Spectrogram','Spectrum','Envelope']):
         ax.plot(D,curve,style,color=color,lw=1.15,label=label)
     ax.plot(grid,predict(best,grid,validation[kind][best]['params']),color='#191919',lw=1.6,label='Fitted fidelity')
     ax.plot(D,summary[kind]['fidelity'],'o',color='#191919',ms=3,label='Observed mean')
+    for t, distance in zip(THRESHOLDS, validation[kind][best]['ranges']):
+        ax.plot(distance, t, 'D', ms=4.5, mfc='white', mec='#191919', zorder=5)
+        label = ax.annotate(f'{distance:.0f} m', (distance, t), xytext=(-4, 6 if t == .7 else -11),
+                            textcoords='offset points', ha='right', fontsize=8, zorder=6)
+        label.set_path_effects([pe.withStroke(linewidth=2.4, foreground='white')])
     ax.set(xscale='log',ylim=(0,1),title=title,xticks=[4,16,64,256],xticklabels=['4','16','64','256'],xlabel='Distance (m)'); ax.minorticks_off(); ax.spines[['right','top']].set_visible(False)
 axes[0].set_ylabel('Correlation / fidelity');fig.legend(*axes[0].get_legend_handles_labels(),loc='outside lower center',ncol=5,fontsize=8,frameon=False)
 fig.savefig(ROOT/'paper/figures/q2_decay.pdf',metadata={'CreationDate':None}); plt.close(fig)
+
+# Each horizontal row increases the envelope weight by 0.1 toward the apex.
+height = np.sqrt(3)/2
+vertices = np.array([[0, 0], [1, 0], [.5, height]])
+fig, ax = plt.subplots(figsize=(5.5, 1.88))
+ax.set_position([.08, .16, .46, .72])
+for i, vertex in enumerate(vertices):
+    others = np.delete(vertices, i, axis=0)
+    for fraction in [0, .2, .4, .6, .8]:
+        segment = fraction*vertex + (1-fraction)*others
+        ax.plot(*segment.T, lw=.55, color='0.82', zorder=0)
+xy = weights @ vertices
+leaders = np.array(weight_leaders['0.7'])
+styles = [('tv', 'Two-voice leads', 'o', '#216389'), ('mod', 'Modulated leads', '^', '#A34915'),
+          ('flat', 'Flat leads', 's', '#4D743D'), ('tie', 'Tied longest range', 'D', '#755487'),
+          ('outside', 'Crossing outside domain', 'o', '#6A6A6A')]
+for category, label, marker, color in styles:
+    subset = xy[leaders == category]
+    if len(subset):
+        ax.scatter(*subset.T, s=22, marker=marker, edgecolors=color, linewidths=.85,
+                   facecolors='white' if category == 'outside' else color,
+                   label=f'{label} ({len(subset)})')
+for (x, y), label, dy in zip(vertices, METRICS, [-9, -9, 7]):
+    ax.annotate(label.capitalize(), (x, y), xytext=(0, dy), textcoords='offset points',
+                ha='center', va='center', fontsize=9)
+ax.set_aspect('equal')
+ax.axis('off')
+ax.legend(loc='center left', bbox_to_anchor=(1.16, .50), fontsize=9, frameon=False,
+          title='Longest range at $t=0.70$', title_fontsize=10, labelspacing=.7, handletextpad=.25)
+fig.savefig(ROOT/'paper/figures/q2_weights.pdf', bbox_inches='tight', pad_inches=.04,
+            metadata={'CreationDate':None})
+plt.close(fig)

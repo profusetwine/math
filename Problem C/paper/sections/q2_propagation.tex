@@ -1,36 +1,36 @@
 \section{Problem 2: Propagation Decay and Effective Communication Range}
 \label{sec:q2}
 \subsection{Acoustic Fidelity and Propagation Decay}
-We define fidelity as the similarity of a call recorded above the sea surface to its 1~m reference. For call type $c$ at distance $d$, let $\bar r_{cj}(d)$ be the mean of the available correlations for representation $j$: spectrogram, amplitude spectrum or amplitude envelope. We use
+For call type $c$ at distance $d$, let $\bar r_{cj}(d)$ be the mean correlation with the 1~m reference for representation $j$ (spectrogram, amplitude spectrum or amplitude envelope). We combine these into acoustic fidelity,
 \begin{equation}
  F_c(d)=\sum_{j=1}^{3}w_j\bar r_{cj}(d),\qquad w_j\geq0,\quad\sum_jw_j=1.
  \label{eq:q2-index}
 \end{equation}
-The baseline gives each representation one third of the weight because perceptual weights are unknown. Unlike the descriptive medians in Problem~1, these are arithmetic means. Averaging each component separately avoids assuming that row numbers identify the same recordings across files. Each of the seven distances from 4 to 256~m contributes one point per type to the fit. The 1~m recording defines the reference and is not an eighth fitted observation.
+We give each component weight $1/3$ because perceptual weights are unknown. We average available correlations separately within each file because recording identifiers cannot be matched across files. This gives seven fitted means per type, one per distance from 4 to 256~m.
 
-We fitted three decreasing curves by least squares: an exponential, a stretched exponential and a Hill curve. To select a common form for interpolation, we held out each of the five interior distances in turn, separately by type. Pooled prediction RMSE was 0.067, 0.052 and 0.048, respectively. We use the Hill curve
+We fitted exponential, stretched-exponential and Hill curves by least squares. Holding out each interior distance in turn gave pooled prediction RMSEs of 0.067, 0.052 and 0.048, respectively. We use the Hill curve
 \begin{equation}
  \widehat F_c(d)=\frac{a_c}{1+(d/L_c)^{p_c}}.
  \label{eq:q2-hill}
 \end{equation}
-Here $a_c$ is the fitted upper level, $L_c$ the distance where fidelity reaches half that level, and $p_c$ controls the steepness of the transition. The alternative curves were $a\exp(-d/L)$ and $a\exp[-(d/L)^p]$. With only seven distances per type, Gaussian AICc favoured the simpler exponential for all three types; we therefore carry model choice into the range comparison below.
+Here $a_c$ is the fitted upper level, $L_c$ the distance at half that level, and $p_c$ controls steepness. With seven distances per type, Gaussian AICc favoured the simple exponential for all three types. We revisit that alternative in the sensitivity analysis.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/q2_decay.pdf}
-\caption{\textbf{Fidelity over propagation distance.} Points are equal-weight means; black curves are Hill fits. Coloured lines connect component means. Horizontal guides mark 0.50 and 0.70.}
+\caption{\textbf{Fidelity over propagation distance.} Dots show equal-weight means and coloured lines connect component means. Open diamonds mark where each Hill curve crosses 0.50 and 0.70.}
 \label{fig:q2-decay}
 \end{figure}
 
-Flat calls lost fidelity earliest. Two-voice calls had the lowest fitted upper level but sustained their plateau farther: at 128~m the observed composite means were 0.359 (flat), 0.553 (modulated) and 0.654 (two-voice). Individual distance means occasionally rose, particularly at short range; the fitted curves describe the overall decline (Figure~\ref{fig:q2-decay}).
+Flat calls lost fidelity earliest. Two-voice calls sustained their plateau farthest despite their lower fitted upper level. At 128~m, the observed means were 0.359, 0.553 and 0.654 for flat, modulated and two-voice calls, respectively (Figure~\ref{fig:q2-decay}).
 
 \subsection{Recognition Thresholds and Effective Range}
-We adopt the three correlation levels proposed as scenarios in Problem~4. Below 0.50 fidelity is insufficient under the model; $[0.50,0.60)$ denotes potential recognition, $[0.60,0.70)$ recognition, and $[0.70,1]$ reliable recognition. These are operational states. The playback records measure behaviour and do not establish perceptual thresholds. For threshold $t$, the fitted range is the farthest distance with $\widehat F_c(d)\geq t$. Within the measured domain, inverting Equation~\ref{eq:q2-hill} gives
+Using the example thresholds in Problem~4, we designate fidelity below 0.50 as insufficient, $[0.50,0.60)$ as potential recognition, $[0.60,0.70)$ as recognition and $[0.70,1]$ as reliable recognition. These levels describe mean signal similarity. Estimating an individual bird's recognition probability would require perceptual calibration. The farthest distance meeting threshold $t$ follows from Equation~\ref{eq:q2-hill},
 \begin{equation}
  D_c(t)=L_c(a_c/t-1)^{1/p_c},\qquad 0<t<a_c .
  \label{eq:q2-range}
 \end{equation}
-All six baseline crossings lie between 4 and 256~m. For the natural playback trials in Data02, the reported distances fall within this domain. At those distances the fitted curves exceed 0.50 in 30/48 flat, 30/33 modulated and 54/58 two-voice trials. These counts describe exposure to predicted fidelity; they do not count observed recognition events.
+All six baseline crossings lie between 4 and 256~m (Figure~\ref{fig:q2-decay}). All natural playback trials also fell within this domain. At their reported distances, the fitted mean met the 0.50 threshold in 30/48 flat, 30/33 modulated and 54/58 two-voice trials.
 
 \begin{table}[!htbp]
 \centering\small
@@ -44,11 +44,24 @@ Two-voice & 0.745 & 221.2 & 3.65 & 182 [173, 193] & 104 [84, 113] \\ \hline
 \end{tabular}
 \end{table}
 
-Repeated correlations share recordings, and the tables lack identifiers for resampling individual sound exemplars. We therefore varied residuals at the distance level. For each type we divided the seven residuals by $\sqrt{1-h_i}$, where $h_i$ is leverage from the fitted Jacobian. We applied all $2^7$ sign patterns to these residuals, using the same sign for all types at a given distance, added them to the fitted means, and refitted the curves. Table~\ref{tab:q2-ranges} reports the 2.5th and 97.5th percentiles. These intervals condition on the Hill form, weights and thresholds and assume independent, sign-symmetric distance errors. Shared reference recordings may violate that assumption; variation among birds or recording sites is not quantified.
+Shared recordings and missing exemplar identifiers limit resampling to the seven distances. We adjusted each residual by $1/\sqrt{1-h_i}$, where $h_i$ is leverage from the fitted Jacobian. We applied all $2^7$ sign patterns, using a common sign across types at each distance, then added the signed residuals to the fitted means and refitted. Table~\ref{tab:q2-ranges} gives the resulting 2.5th and 97.5th percentiles with model, weights, thresholds and distances fixed. This assumes independent, sign-symmetric distance errors. Shared references may weaken independence.
 
 \subsection{Sensitivity and Long-Distance Robustness}
-\textbf{Threshold choice.} Raising the potential-recognition threshold from 0.50 to 0.55 shortened the fitted ranges from 86 to 73~m (flat), 147 to 131~m (modulated) and 182 to 167~m (two-voice). The stricter threshold is particularly consequential for two-voice calls: raising it from 0.70 to 0.75 puts it above the fitted upper level. The Hill curve then gives no qualifying distance in the measured domain, although some short-range observations exceed 0.75.
+\textbf{Threshold choice.} Differentiating Equation~\ref{eq:q2-range} gives the local percentage change in range per 1\% change in threshold,
+\begin{equation}
+ E_c(t)=\frac{\partial\log D_c(t)}{\partial\log t}
+       =-\frac{a_c}{p_c(a_c-t)},\qquad 0<t<a_c .
+ \label{eq:q2-elasticity}
+\end{equation}
+At $t=0.50$, two-voice range was least sensitive ($E=-0.83$, compared with $-1.55$ for flat and $-1.13$ for modulated calls). At $t=0.70$ it was most sensitive ($-4.54$, compared with $-4.03$ and $-3.21$), because the threshold approaches its fitted upper level of 0.745. At 0.75 the fitted two-voice mean falls below threshold even at short range, where some observed means still exceed it. At a more permissive $t=0.30$, the crossings move out to 157, 227 and 246~m for flat, modulated and two-voice calls.
 
-\textbf{Weights.} We examined all 66 nonnegative weight triples in steps of 0.1 summing to one. Two-voice calls had the longest potential range in every case. At 0.70, all three crossings were inside the measured domain for 51 triples: two-voice led in 45 and modulated in six. For example, equal weighting of spectrum and envelope with zero spectrogram weight gave reliable ranges of 24, 64 and 43~m for flat, modulated and two-voice calls. The other 15 triples had at least one out-of-domain crossing.
+\textbf{Weights.} We tested all 66 weight triples on a grid with step 0.1. Two-voice calls had the longest potential range in all 66. At $t=0.70$, the ranking depended on the weight given to the amplitude envelope (Figure~\ref{fig:q2-weights}). Two-voice calls led for envelope weights up to 0.4, and modulated calls led at 0.5. At weights of 0.6 or higher, at least one type lacked a crossing within 4--256~m.
 
-\textbf{Model and distance coverage.} All 128 baseline residual refits preserved the order two-voice, modulated, flat at both thresholds. Model choice was more influential: under the simple exponential, reliable ranges were 33, 54 and 46~m, so modulated calls led. Omitting the 256~m distance and refitting the Hill model brought the potential ranges of modulated and two-voice calls to 146 and 145~m; both estimates then extend beyond the remaining 128~m endpoint. We conclude that \emph{two-voice calls are the strongest candidate for long-distance potential recognition with the full distance series}. Reliable recognition is more dependent on how spectral and envelope cues are weighted and on the assumed decay shape.
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.70\linewidth]{figures/q2_weights.pdf}
+\caption{\textbf{Which call travels farthest at the reliable-recognition threshold?} Each vertex gives one component full weight. Open circles mark weightings with an incomplete comparison within 4--256~m.}
+\label{fig:q2-weights}
+\end{figure}
+
+\textbf{Model and distance coverage.} All 128 baseline residual refits preserved the order two-voice, modulated, flat at both thresholds. Under the simple exponential, reliable ranges were 33, 54 and 46~m, giving modulated calls the lead. The two most distant measurements also mattered. At $t=0.50$, dropping 128~m shifted the two-voice estimate from 182 to 226~m. Dropping 256~m shifted it to 145~m, beyond the remaining 128~m endpoint and close to the modulated estimate of 146~m. The corresponding flat-call estimates were 86~m with all distances and 88 and 86~m after the two deletions. With the full series, the evidence favours two-voice calls for long-distance potential recognition. At the reliable threshold, the leading type depends on cue weights and curve shape.
