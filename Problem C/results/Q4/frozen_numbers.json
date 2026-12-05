@@ -1,0 +1,2072 @@
+{
+  "inputs": {
+    "results/Q2/frozen_numbers.json": "d6d739c87295151e2a4012c718f6282347b76990d946a817430f028949ae4910",
+    "results/Q3/behavior_combinations/frozen_numbers.json": "140506fd80ffefd9d51ab2a6ac0ba6badde2f801fdd36dcaa00c03b900be38e9",
+    "results/Q3/response_latency/frozen_numbers.json": "1260849cd1c82f3ad5f58b0a1f299e074b2b215a098da416d0926810e7deb65c"
+  },
+  "contexts": {
+    "commuting": 0.4676258992805755,
+    "searching": 0.2733812949640288,
+    "after": 0.2589928057553957
+  },
+  "group_size": 8,
+  "weights": {
+    "contact": [
+      0,
+      0.25,
+      0.75,
+      1,
+      0.75
+    ],
+    "orientation": [
+      0,
+      0.75,
+      0.5,
+      1,
+      0.5
+    ],
+    "recruitment": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ]
+  },
+  "ref_m": 80,
+  "criterion": 0.25,
+  "measured_domain": [
+    4,
+    256
+  ],
+  "example_distance_m": 100,
+  "response_width": 0.05,
+  "scenarios": [
+    {
+      "t": 0.5,
+      "loss": 0,
+      "call": "flat",
+      "utility": 0.44390233961950276,
+      "utility_by_context": {
+        "commuting": 0.4321347726494505,
+        "searching": 0.4875863607281509,
+        "after": 0.4190384243674129
+      },
+      "acoustic_radius_m": 86.0628669239318,
+      "index_radius_m": 70.15433307067829,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.4504676677027549,
+      "index_at_distance": 0.19996365161619364,
+      "response_baseline": 0.5480225610946009,
+      "control": 0.1283913322739314,
+      "retention": 1.0,
+      "scenario_p": 0.5480225610946009,
+      "change_pp": 0.0,
+      "expected_responders": {
+        "0.125": 0.5480225610946009,
+        "0.5": 2.1920902443784036,
+        "1.0": 4.384180488756807
+      }
+    },
+    {
+      "t": 0.5,
+      "loss": 0,
+      "call": "mod",
+      "utility": 0.40344263252430823,
+      "utility_by_context": {
+        "commuting": 0.3901820421950192,
+        "searching": 0.44745189360385873,
+        "after": 0.3809311450348878
+      },
+      "acoustic_radius_m": 146.94342182725862,
+      "index_radius_m": 108.43574058039978,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.6455169638681286,
+      "index_at_distance": 0.26042906324205656,
+      "response_baseline": 0.5482056024836998,
+      "control": 0.1283913322739314,
+      "retention": 1.0,
+      "scenario_p": 0.5482056024836998,
+      "change_pp": 0.0,
+      "expected_responders": {
+        "0.125": 0.5482056024836998,
+        "0.5": 2.192822409934799,
+        "1.0": 4.385644819869598
+      }
+    },
+    {
+      "t": 0.5,
+      "loss": 0,
+      "call": "tv",
+      "utility": 0.4571650159305505,
+      "utility_by_context": {
+        "commuting": 0.43974248732551235,
+        "searching": 0.5040203786431698,
+        "after": 0.43916392082632677
+      },
+      "acoustic_radius_m": 181.94879355819702,
+      "index_radius_m": 167.51214716584425,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.706078371312997,
+      "index_at_distance": 0.3227943298695234,
+      "response_baseline": 0.6245665590064187,
+      "control": 0.1283913322739314,
+      "retention": 1.0,
+      "scenario_p": 0.6245665590064187,
+      "change_pp": 0.0,
+      "expected_responders": {
+        "0.125": 0.6245665590064187,
+        "0.5": 2.4982662360256747,
+        "1.0": 4.996532472051349
+      }
+    },
+    {
+      "t": 0.5,
+      "loss": 0.05,
+      "call": "flat",
+      "utility": 0.44390233961950276,
+      "utility_by_context": {
+        "commuting": 0.4321347726494505,
+        "searching": 0.4875863607281509,
+        "after": 0.4190384243674129
+      },
+      "acoustic_radius_m": 79.2272302884842,
+      "index_radius_m": 63.19054497679056,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.4504676677027549,
+      "index_at_distance": 0.18996546903538394,
+      "response_baseline": 0.5480225610946009,
+      "control": 0.1283913322739314,
+      "retention": 0.6644004252046062,
+      "scenario_p": 0.4071944991315156,
+      "change_pp": -14.082806196308528,
+      "expected_responders": {
+        "0.125": 0.4071944991315156,
+        "0.5": 1.6287779965260625,
+        "1.0": 3.257555993052125
+      }
+    },
+    {
+      "t": 0.5,
+      "loss": 0.05,
+      "call": "mod",
+      "utility": 0.40344263252430823,
+      "utility_by_context": {
+        "commuting": 0.3901820421950192,
+        "searching": 0.44745189360385873,
+        "after": 0.3809311450348878
+      },
+      "acoustic_radius_m": 138.3141749651794,
+      "index_radius_m": 97.7521276345845,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.6455169638681286,
+      "index_at_distance": 0.24740761007995374,
+      "response_baseline": 0.5482056024836998,
+      "control": 0.1283913322739314,
+      "retention": 0.9654619795599776,
+      "scenario_p": 0.5337060486381817,
+      "change_pp": -1.4499553845518043,
+      "expected_responders": {
+        "0.125": 0.5337060486381817,
+        "0.5": 2.134824194552727,
+        "1.0": 4.269648389105454
+      }
+    },
+    {
+      "t": 0.5,
+      "loss": 0.05,
+      "call": "tv",
+      "utility": 0.4571650159305505,
+      "utility_by_context": {
+        "commuting": 0.43974248732551235,
+        "searching": 0.5040203786431698,
+        "after": 0.43916392082632677
+      },
+      "acoustic_radius_m": 173.91177054745623,
+      "index_radius_m": 158.22402415069112,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.706078371312997,
+      "index_at_distance": 0.3066546133760472,
+      "response_baseline": 0.6245665590064187,
+      "control": 0.1283913322739314,
+      "retention": 0.9890654918942189,
+      "scenario_p": 0.6191411269678244,
+      "change_pp": -0.5425432038594247,
+      "expected_responders": {
+        "0.125": 0.6191411269678244,
+        "0.5": 2.4765645078712977,
+        "1.0": 4.953129015742595
+      }
+    },
+    {
+      "t": 0.5,
+      "loss": 0.1,
+      "call": "flat",
+      "utility": 0.44390233961950276,
+      "utility_by_context": {
+        "commuting": 0.4321347726494505,
+        "searching": 0.4875863607281509,
+        "after": 0.4190384243674129
+      },
+      "acoustic_radius_m": 71.99059150299462,
+      "index_radius_m": 55.69524654186858,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.4504676677027549,
+      "index_at_distance": 0.17996728645457427,
+      "response_baseline": 0.5480225610946009,
+      "control": 0.1283913322739314,
+      "retention": 0.40226137538682033,
+      "scenario_p": 0.29719276753459545,
+      "change_pp": -25.082979356000546,
+      "expected_responders": {
+        "0.125": 0.29719276753459545,
+        "0.5": 1.1887710701383818,
+        "1.0": 2.3775421402767636
+      }
+    },
+    {
+      "t": 0.5,
+      "loss": 0.1,
+      "call": "mod",
+      "utility": 0.40344263252430823,
+      "utility_by_context": {
+        "commuting": 0.3901820421950192,
+        "searching": 0.44745189360385873,
+        "after": 0.3809311450348878
+      },
+      "acoustic_radius_m": 128.90864486104067,
+      "index_radius_m": 85.2492791097934,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.6455169638681286,
+      "index_at_distance": 0.23438615691785095,
+      "response_baseline": 0.5482056024836998,
+      "control": 0.1283913322739314,
+      "retention": 0.9047822680065039,
+      "scenario_p": 0.5082318398158209,
+      "change_pp": -3.9973762667878887,
+      "expected_responders": {
+        "0.125": 0.5082318398158209,
+        "0.5": 2.0329273592632835,
+        "1.0": 4.065854718526567
+      }
+    },
+    {
+      "t": 0.5,
+      "loss": 0.1,
+      "call": "tv",
+      "utility": 0.4571650159305505,
+      "utility_by_context": {
+        "commuting": 0.43974248732551235,
+        "searching": 0.5040203786431698,
+        "after": 0.43916392082632677
+      },
+      "acoustic_radius_m": 164.74834163518676,
+      "index_radius_m": 147.21244865276222,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.706078371312997,
+      "index_at_distance": 0.2905148968825711,
+      "response_baseline": 0.6245665590064187,
+      "control": 0.1283913322739314,
+      "retention": 0.9685017731234068,
+      "scenario_p": 0.6089379191442537,
+      "change_pp": -1.5628639862165006,
+      "expected_responders": {
+        "0.125": 0.6089379191442537,
+        "0.5": 2.4357516765770146,
+        "1.0": 4.871503353154029
+      }
+    },
+    {
+      "t": 0.5,
+      "loss": 0.15,
+      "call": "flat",
+      "utility": 0.44390233961950276,
+      "utility_by_context": {
+        "commuting": 0.4321347726494505,
+        "searching": 0.4875863607281509,
+        "after": 0.4190384243674129
+      },
+      "acoustic_radius_m": 64.25393792882947,
+      "index_radius_m": 47.48740664240078,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.4504676677027549,
+      "index_at_distance": 0.1699691038737646,
+      "response_baseline": 0.5480225610946009,
+      "control": 0.1283913322739314,
+      "retention": 0.22078478862499484,
+      "scenario_p": 0.22103952442954977,
+      "change_pp": -32.69830366650511,
+      "expected_responders": {
+        "0.125": 0.22103952442954977,
+        "0.5": 0.8841580977181991,
+        "1.0": 1.7683161954363982
+      }
+    },
+    {
+      "t": 0.5,
+      "loss": 0.15,
+      "call": "mod",
+      "utility": 0.40344263252430823,
+      "utility_by_context": {
+        "commuting": 0.3901820421950192,
+        "searching": 0.44745189360385873,
+        "after": 0.3809311450348878
+      },
+      "acoustic_radius_m": 118.49708255761746,
+      "index_radius_m": 69.68049675414659,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.6455169638681286,
+      "index_at_distance": 0.22136470375574807,
+      "response_baseline": 0.5482056024836998,
+      "control": 0.1283913322739314,
+      "retention": 0.8000298283898861,
+      "scenario_p": 0.4642552708254777,
+      "change_pp": -8.395033165822207,
+      "expected_responders": {
+        "0.125": 0.4642552708254777,
+        "0.5": 1.8570210833019107,
+        "1.0": 3.7140421666038215
+      }
+    },
+    {
+      "t": 0.5,
+      "loss": 0.15,
+      "call": "tv",
+      "utility": 0.4571650159305505,
+      "utility_by_context": {
+        "commuting": 0.43974248732551235,
+        "searching": 0.5040203786431698,
+        "after": 0.43916392082632677
+      },
+      "acoustic_radius_m": 153.9906123132451,
+      "index_radius_m": 133.44332678666652,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.706078371312997,
+      "index_at_distance": 0.2743751803890949,
+      "response_baseline": 0.6245665590064187,
+      "control": 0.1283913322739314,
+      "retention": 0.9282938435163687,
+      "scenario_p": 0.5889877405550377,
+      "change_pp": -3.5578818451381,
+      "expected_responders": {
+        "0.125": 0.5889877405550377,
+        "0.5": 2.3559509622201507,
+        "1.0": 4.711901924440301
+      }
+    },
+    {
+      "t": 0.5,
+      "loss": 0.2,
+      "call": "flat",
+      "utility": 0.44390233961950276,
+      "utility_by_context": {
+        "commuting": 0.4321347726494505,
+        "searching": 0.4875863607281509,
+        "after": 0.4190384243674129
+      },
+      "acoustic_radius_m": 55.86682988687338,
+      "index_radius_m": 38.24359228780681,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.4504676677027549,
+      "index_at_distance": 0.15997092129295493,
+      "response_baseline": 0.5480225610946009,
+      "control": 0.1283913322739314,
+      "retention": 0.10923649921057385,
+      "scenario_p": 0.1742303786697326,
+      "change_pp": -37.379218242486836,
+      "expected_responders": {
+        "0.125": 0.1742303786697326,
+        "0.5": 0.6969215146789304,
+        "1.0": 1.3938430293578608
+      }
+    },
+    {
+      "t": 0.5,
+      "loss": 0.2,
+      "call": "mod",
+      "utility": 0.40344263252430823,
+      "utility_by_context": {
+        "commuting": 0.3901820421950192,
+        "searching": 0.44745189360385873,
+        "after": 0.3809311450348878
+      },
+      "acoustic_radius_m": 106.711628263273,
+      "index_radius_m": 47.12408850934144,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.6455169638681286,
+      "index_at_distance": 0.20834325059364525,
+      "response_baseline": 0.5482056024836998,
+      "control": 0.1283913322739314,
+      "retention": 0.6339072517420976,
+      "scenario_p": 0.39451464254472,
+      "change_pp": -15.369095993897975,
+      "expected_responders": {
+        "0.125": 0.39451464254472,
+        "0.5": 1.57805857017888,
+        "1.0": 3.15611714035776
+      }
+    },
+    {
+      "t": 0.5,
+      "loss": 0.2,
+      "call": "tv",
+      "utility": 0.4571650159305505,
+      "utility_by_context": {
+        "commuting": 0.43974248732551235,
+        "searching": 0.5040203786431698,
+        "after": 0.43916392082632677
+      },
+      "acoustic_radius_m": 140.76215950585095,
+      "index_radius_m": 114.33501279046638,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.706078371312997,
+      "index_at_distance": 0.25823546389561874,
+      "response_baseline": 0.6245665590064187,
+      "control": 0.1283913322739314,
+      "retention": 0.8485542903893282,
+      "scenario_p": 0.5494229497026811,
+      "change_pp": -7.514360930373753,
+      "expected_responders": {
+        "0.125": 0.5494229497026811,
+        "0.5": 2.1976917988107245,
+        "1.0": 4.395383597621449
+      }
+    },
+    {
+      "t": 0.6,
+      "loss": 0,
+      "call": "flat",
+      "utility": 0.44390233961950276,
+      "utility_by_context": {
+        "commuting": 0.4321347726494505,
+        "searching": 0.4875863607281509,
+        "after": 0.4190384243674129
+      },
+      "acoustic_radius_m": 61.54011106645394,
+      "index_radius_m": 61.54011106645394,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.4504676677027549,
+      "index_at_distance": 0.19996365161619364,
+      "response_baseline": 0.5480225610946009,
+      "control": 0.1283913322739314,
+      "retention": 0.1767096798769015,
+      "scenario_p": 0.2025442323851827,
+      "change_pp": -34.54783287094182,
+      "expected_responders": {
+        "0.125": 0.2025442323851827,
+        "0.5": 0.8101769295407308,
+        "1.0": 1.6203538590814617
+      }
+    },
+    {
+      "t": 0.6,
+      "loss": 0,
+      "call": "mod",
+      "utility": 0.40344263252430823,
+      "utility_by_context": {
+        "commuting": 0.3901820421950192,
+        "searching": 0.44745189360385873,
+        "after": 0.3809311450348878
+      },
+      "acoustic_radius_m": 114.74547438708343,
+      "index_radius_m": 108.43574058039978,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.6455169638681286,
+      "index_at_distance": 0.26042906324205656,
+      "response_baseline": 0.5482056024836998,
+      "control": 0.1283913322739314,
+      "retention": 0.7519013934447463,
+      "scenario_p": 0.44405026703264544,
+      "change_pp": -10.415533545105433,
+      "expected_responders": {
+        "0.125": 0.44405026703264544,
+        "0.5": 1.7762010681305818,
+        "1.0": 3.5524021362611635
+      }
+    },
+    {
+      "t": 0.6,
+      "loss": 0,
+      "call": "tv",
+      "utility": 0.4571650159305505,
+      "utility_by_context": {
+        "commuting": 0.43974248732551235,
+        "searching": 0.5040203786431698,
+        "after": 0.43916392082632677
+      },
+      "acoustic_radius_m": 149.91916837641818,
+      "index_radius_m": 149.91916837641818,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.706078371312997,
+      "index_at_distance": 0.3227943298695234,
+      "response_baseline": 0.6245665590064187,
+      "control": 0.1283913322739314,
+      "retention": 0.9074651499592455,
+      "scenario_p": 0.5786530588067906,
+      "change_pp": -4.591350019962803,
+      "expected_responders": {
+        "0.125": 0.5786530588067906,
+        "0.5": 2.3146122352271625,
+        "1.0": 4.629224470454325
+      }
+    },
+    {
+      "t": 0.6,
+      "loss": 0.05,
+      "call": "flat",
+      "utility": 0.44390233961950276,
+      "utility_by_context": {
+        "commuting": 0.4321347726494505,
+        "searching": 0.4875863607281509,
+        "after": 0.4190384243674129
+      },
+      "acoustic_radius_m": 54.390398437943645,
+      "index_radius_m": 54.390398437943645,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.4504676677027549,
+      "index_at_distance": 0.18996546903538394,
+      "response_baseline": 0.5480225610946009,
+      "control": 0.1283913322739314,
+      "retention": 0.09611927107216083,
+      "scenario_p": 0.1687259801072893,
+      "change_pp": -37.92965809873116,
+      "expected_responders": {
+        "0.125": 0.1687259801072893,
+        "0.5": 0.6749039204291571,
+        "1.0": 1.3498078408583143
+      }
+    },
+    {
+      "t": 0.6,
+      "loss": 0.05,
+      "call": "mod",
+      "utility": 0.40344263252430823,
+      "utility_by_context": {
+        "commuting": 0.3901820421950192,
+        "searching": 0.44745189360385873,
+        "after": 0.3809311450348878
+      },
+      "acoustic_radius_m": 104.57445871268577,
+      "index_radius_m": 97.7521276345845,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.6455169638681286,
+      "index_at_distance": 0.24740761007995374,
+      "response_baseline": 0.5482056024836998,
+      "control": 0.1283913322739314,
+      "retention": 0.600241645453129,
+      "scenario_p": 0.38038134060934725,
+      "change_pp": -16.782426187435252,
+      "expected_responders": {
+        "0.125": 0.38038134060934725,
+        "0.5": 1.521525362437389,
+        "1.0": 3.043050724874778
+      }
+    },
+    {
+      "t": 0.6,
+      "loss": 0.05,
+      "call": "tv",
+      "utility": 0.4571650159305505,
+      "utility_by_context": {
+        "commuting": 0.43974248732551235,
+        "searching": 0.5040203786431698,
+        "after": 0.43916392082632677
+      },
+      "acoustic_radius_m": 138.20755349349048,
+      "index_radius_m": 138.20755349349048,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.706078371312997,
+      "index_at_distance": 0.3066546133760472,
+      "response_baseline": 0.6245665590064187,
+      "control": 0.1283913322739314,
+      "retention": 0.8293125477838197,
+      "scenario_p": 0.5398756737026649,
+      "change_pp": -8.46908853037538,
+      "expected_responders": {
+        "0.125": 0.5398756737026649,
+        "0.5": 2.1595026948106595,
+        "1.0": 4.319005389621319
+      }
+    },
+    {
+      "t": 0.6,
+      "loss": 0.1,
+      "call": "flat",
+      "utility": 0.44390233961950276,
+      "utility_by_context": {
+        "commuting": 0.4321347726494505,
+        "searching": 0.4875863607281509,
+        "after": 0.4190384243674129
+      },
+      "acoustic_radius_m": 46.5784989317199,
+      "index_radius_m": 46.5784989317199,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.4504676677027549,
+      "index_at_distance": 0.17996728645457427,
+      "response_baseline": 0.5480225610946009,
+      "control": 0.1283913322739314,
+      "retention": 0.04828146162509381,
+      "scenario_p": 0.1486517413449275,
+      "change_pp": -39.937081974967334,
+      "expected_responders": {
+        "0.125": 0.1486517413449275,
+        "0.5": 0.59460696537971,
+        "1.0": 1.18921393075942
+      }
+    },
+    {
+      "t": 0.6,
+      "loss": 0.1,
+      "call": "mod",
+      "utility": 0.40344263252430823,
+      "utility_by_context": {
+        "commuting": 0.3901820421950192,
+        "searching": 0.44745189360385873,
+        "after": 0.3809311450348878
+      },
+      "acoustic_radius_m": 92.8940704123733,
+      "index_radius_m": 85.2492791097934,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.6455169638681286,
+      "index_at_distance": 0.23438615691785095,
+      "response_baseline": 0.5482056024836998,
+      "control": 0.1283913322739314,
+      "retention": 0.41735472946988916,
+      "scenario_p": 0.30360280344492824,
+      "change_pp": -24.46027990387715,
+      "expected_responders": {
+        "0.125": 0.30360280344492824,
+        "0.5": 1.214411213779713,
+        "1.0": 2.428822427559426
+      }
+    },
+    {
+      "t": 0.6,
+      "loss": 0.1,
+      "call": "tv",
+      "utility": 0.4571650159305505,
+      "utility_by_context": {
+        "commuting": 0.43974248732551235,
+        "searching": 0.5040203786431698,
+        "after": 0.43916392082632677
+      },
+      "acoustic_radius_m": 123.04418647150437,
+      "index_radius_m": 123.04418647150437,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.706078371312997,
+      "index_at_distance": 0.2905148968825711,
+      "response_baseline": 0.6245665590064187,
+      "control": 0.1283913322739314,
+      "retention": 0.6986018645674782,
+      "scenario_p": 0.4750202708214383,
+      "change_pp": -14.954628818498039,
+      "expected_responders": {
+        "0.125": 0.4750202708214383,
+        "0.5": 1.900081083285753,
+        "1.0": 3.800162166571506
+      }
+    },
+    {
+      "t": 0.6,
+      "loss": 0.15,
+      "call": "flat",
+      "utility": 0.44390233961950276,
+      "utility_by_context": {
+        "commuting": 0.4321347726494505,
+        "searching": 0.4875863607281509,
+        "after": 0.4190384243674129
+      },
+      "acoustic_radius_m": 37.8142590165347,
+      "index_radius_m": 37.8142590165347,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.4504676677027549,
+      "index_at_distance": 0.1699691038737646,
+      "response_baseline": 0.5480225610946009,
+      "control": 0.1283913322739314,
+      "retention": 0.02219497339802269,
+      "scenario_p": 0.13770503623458574,
+      "change_pp": -41.031752486001515,
+      "expected_responders": {
+        "0.125": 0.13770503623458574,
+        "0.5": 0.550820144938343,
+        "1.0": 1.101640289876686
+      }
+    },
+    {
+      "t": 0.6,
+      "loss": 0.15,
+      "call": "mod",
+      "utility": 0.40344263252430823,
+      "utility_by_context": {
+        "commuting": 0.3901820421950192,
+        "searching": 0.44745189360385873,
+        "after": 0.3809311450348878
+      },
+      "acoustic_radius_m": 78.8558624065931,
+      "index_radius_m": 69.68049675414659,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.6455169638681286,
+      "index_at_distance": 0.22136470375574807,
+      "response_baseline": 0.5482056024836998,
+      "control": 0.1283913322739314,
+      "retention": 0.24271260228644734,
+      "scenario_p": 0.23028554627353004,
+      "change_pp": -31.792005621016973,
+      "expected_responders": {
+        "0.125": 0.23028554627353004,
+        "0.5": 0.9211421850941202,
+        "1.0": 1.8422843701882403
+      }
+    },
+    {
+      "t": 0.6,
+      "loss": 0.15,
+      "call": "tv",
+      "utility": 0.4571650159305505,
+      "utility_by_context": {
+        "commuting": 0.43974248732551235,
+        "searching": 0.5040203786431698,
+        "after": 0.43916392082632677
+      },
+      "acoustic_radius_m": 100.14537245671225,
+      "index_radius_m": 100.14537245671225,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.706078371312997,
+      "index_at_distance": 0.2743751803890949,
+      "response_baseline": 0.6245665590064187,
+      "control": 0.1283913322739314,
+      "retention": 0.5091055229181891,
+      "scenario_p": 0.38099688053862535,
+      "change_pp": -24.35696784677933,
+      "expected_responders": {
+        "0.125": 0.38099688053862535,
+        "0.5": 1.5239875221545014,
+        "1.0": 3.047975044309003
+      }
+    },
+    {
+      "t": 0.6,
+      "loss": 0.2,
+      "call": "flat",
+      "utility": 0.44390233961950276,
+      "utility_by_context": {
+        "commuting": 0.4321347726494505,
+        "searching": 0.4875863607281509,
+        "after": 0.4190384243674129
+      },
+      "acoustic_radius_m": 27.47903834513719,
+      "index_radius_m": 27.47903834513719,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.4504676677027549,
+      "index_at_distance": 0.15997092129295493,
+      "response_baseline": 0.5480225610946009,
+      "control": 0.1283913322739314,
+      "retention": 0.009216931405852852,
+      "scenario_p": 0.13225904452572526,
+      "change_pp": -41.57635165688757,
+      "expected_responders": {
+        "0.125": 0.13225904452572526,
+        "0.5": 0.529036178102901,
+        "1.0": 1.058072356205802
+      }
+    },
+    {
+      "t": 0.6,
+      "loss": 0.2,
+      "call": "mod",
+      "utility": 0.40344263252430823,
+      "utility_by_context": {
+        "commuting": 0.3901820421950192,
+        "searching": 0.44745189360385873,
+        "after": 0.3809311450348878
+      },
+      "acoustic_radius_m": 60.347998196069966,
+      "index_radius_m": 47.12408850934144,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.6455169638681286,
+      "index_at_distance": 0.20834325059364525,
+      "response_baseline": 0.5482056024836998,
+      "control": 0.1283913322739314,
+      "retention": 0.11610187308262933,
+      "scenario_p": 0.1771325553921026,
+      "change_pp": -37.10730470915971,
+      "expected_responders": {
+        "0.125": 0.1771325553921026,
+        "0.5": 0.7085302215684104,
+        "1.0": 1.4170604431368208
+      }
+    },
+    {
+      "t": 0.6,
+      "loss": 0.2,
+      "call": "tv",
+      "utility": 0.4571650159305505,
+      "utility_by_context": {
+        "commuting": 0.43974248732551235,
+        "searching": 0.5040203786431698,
+        "after": 0.43916392082632677
+      },
+      "acoustic_radius_m": null,
+      "index_radius_m": null,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.706078371312997,
+      "index_at_distance": 0.25823546389561874,
+      "response_baseline": 0.6245665590064187,
+      "control": 0.1283913322739314,
+      "retention": 0.2982630348080295,
+      "scenario_p": 0.27638206119572517,
+      "change_pp": -34.81844978106935,
+      "expected_responders": {
+        "0.125": 0.27638206119572517,
+        "0.5": 1.1055282447829007,
+        "1.0": 2.2110564895658014
+      }
+    },
+    {
+      "t": 0.7,
+      "loss": 0,
+      "call": "flat",
+      "utility": 0.44390233961950276,
+      "utility_by_context": {
+        "commuting": 0.4321347726494505,
+        "searching": 0.4875863607281509,
+        "after": 0.4190384243674129
+      },
+      "acoustic_radius_m": 39.14195061680915,
+      "index_radius_m": 39.14195061680915,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.4504676677027549,
+      "index_at_distance": 0.19996365161619364,
+      "response_baseline": 0.5480225610946009,
+      "control": 0.1283913322739314,
+      "retention": 0.02494723121620803,
+      "scenario_p": 0.13885996956486213,
+      "change_pp": -40.91625915297388,
+      "expected_responders": {
+        "0.125": 0.13885996956486213,
+        "0.5": 0.5554398782594485,
+        "1.0": 1.110879756518897
+      }
+    },
+    {
+      "t": 0.7,
+      "loss": 0,
+      "call": "mod",
+      "utility": 0.40344263252430823,
+      "utility_by_context": {
+        "commuting": 0.3901820421950192,
+        "searching": 0.44745189360385873,
+        "after": 0.3809311450348878
+      },
+      "acoustic_radius_m": 81.0603882148603,
+      "index_radius_m": 81.0603882148603,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.6455169638681286,
+      "index_at_distance": 0.26042906324205656,
+      "response_baseline": 0.5482056024836998,
+      "control": 0.1283913322739314,
+      "retention": 0.26538809102942007,
+      "scenario_p": 0.23980504003181097,
+      "change_pp": -30.84005624518888,
+      "expected_responders": {
+        "0.125": 0.23980504003181097,
+        "0.5": 0.9592201601272439,
+        "1.0": 1.9184403202544877
+      }
+    },
+    {
+      "t": 0.7,
+      "loss": 0,
+      "call": "tv",
+      "utility": 0.4571650159305505,
+      "utility_by_context": {
+        "commuting": 0.43974248732551235,
+        "searching": 0.5040203786431698,
+        "after": 0.43916392082632677
+      },
+      "acoustic_radius_m": 104.30324508936378,
+      "index_radius_m": 104.30324508936378,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.706078371312997,
+      "index_at_distance": 0.3227943298695234,
+      "response_baseline": 0.6245665590064187,
+      "control": 0.1283913322739314,
+      "retention": 0.5389563403098597,
+      "scenario_p": 0.3958081166260876,
+      "change_pp": -22.875844238033103,
+      "expected_responders": {
+        "0.125": 0.3958081166260876,
+        "0.5": 1.5832324665043505,
+        "1.0": 3.166464933008701
+      }
+    },
+    {
+      "t": 0.7,
+      "loss": 0.05,
+      "call": "flat",
+      "utility": 0.44390233961950276,
+      "utility_by_context": {
+        "commuting": 0.4321347726494505,
+        "searching": 0.4875863607281509,
+        "after": 0.4190384243674129
+      },
+      "acoustic_radius_m": 30.657178966629008,
+      "index_radius_m": 30.657178966629008,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.4504676677027549,
+      "index_at_distance": 0.18996546903538394,
+      "response_baseline": 0.5480225610946009,
+      "control": 0.1283913322739314,
+      "retention": 0.011982521225212426,
+      "scenario_p": 0.13341957238003704,
+      "change_pp": -41.46029887145639,
+      "expected_responders": {
+        "0.125": 0.13341957238003704,
+        "0.5": 0.5336782895201482,
+        "1.0": 1.0673565790402963
+      }
+    },
+    {
+      "t": 0.7,
+      "loss": 0.05,
+      "call": "mod",
+      "utility": 0.40344263252430823,
+      "utility_by_context": {
+        "commuting": 0.3901820421950192,
+        "searching": 0.44745189360385873,
+        "after": 0.3809311450348878
+      },
+      "acoustic_radius_m": 66.34217672559741,
+      "index_radius_m": 66.34217672559741,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.6455169638681286,
+      "index_at_distance": 0.24740761007995374,
+      "response_baseline": 0.5482056024836998,
+      "control": 0.1283913322739314,
+      "retention": 0.14620620577750162,
+      "scenario_p": 0.18977078385255247,
+      "change_pp": -35.84348186311473,
+      "expected_responders": {
+        "0.125": 0.18977078385255247,
+        "0.5": 0.7590831354102099,
+        "1.0": 1.5181662708204198
+      }
+    },
+    {
+      "t": 0.7,
+      "loss": 0.05,
+      "call": "tv",
+      "utility": 0.4571650159305505,
+      "utility_by_context": {
+        "commuting": 0.43974248732551235,
+        "searching": 0.5040203786431698,
+        "after": 0.43916392082632677
+      },
+      "acoustic_radius_m": 64.39566010204085,
+      "index_radius_m": 64.39566010204085,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.706078371312997,
+      "index_at_distance": 0.3066546133760472,
+      "response_baseline": 0.6245665590064187,
+      "control": 0.1283913322739314,
+      "retention": 0.35654748695519817,
+      "scenario_p": 0.3053013624548254,
+      "change_pp": -31.926519655159325,
+      "expected_responders": {
+        "0.125": 0.3053013624548254,
+        "0.5": 1.2212054498193017,
+        "1.0": 2.4424108996386034
+      }
+    },
+    {
+      "t": 0.7,
+      "loss": 0.1,
+      "call": "flat",
+      "utility": 0.44390233961950276,
+      "utility_by_context": {
+        "commuting": 0.4321347726494505,
+        "searching": 0.4875863607281509,
+        "after": 0.4190384243674129
+      },
+      "acoustic_radius_m": 20.2625952616103,
+      "index_radius_m": 20.2625952616103,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.4504676677027549,
+      "index_at_distance": 0.17996728645457427,
+      "response_baseline": 0.5480225610946009,
+      "control": 0.1283913322739314,
+      "retention": 0.0052938776908785555,
+      "scenario_p": 0.1306128086745811,
+      "change_pp": -41.74097524200198,
+      "expected_responders": {
+        "0.125": 0.1306128086745811,
+        "0.5": 0.5224512346983244,
+        "1.0": 1.0449024693966489
+      }
+    },
+    {
+      "t": 0.7,
+      "loss": 0.1,
+      "call": "mod",
+      "utility": 0.40344263252430823,
+      "utility_by_context": {
+        "commuting": 0.3901820421950192,
+        "searching": 0.44745189360385873,
+        "after": 0.3809311450348878
+      },
+      "acoustic_radius_m": 45.09430966697333,
+      "index_radius_m": 45.09430966697333,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.6455169638681286,
+      "index_at_distance": 0.23438615691785095,
+      "response_baseline": 0.5482056024836998,
+      "control": 0.1283913322739314,
+      "retention": 0.06989413415211325,
+      "scenario_p": 0.15773388719494447,
+      "change_pp": -39.04717152887553,
+      "expected_responders": {
+        "0.125": 0.15773388719494447,
+        "0.5": 0.6309355487797779,
+        "1.0": 1.2618710975595557
+      }
+    },
+    {
+      "t": 0.7,
+      "loss": 0.1,
+      "call": "tv",
+      "utility": 0.4571650159305505,
+      "utility_by_context": {
+        "commuting": 0.43974248732551235,
+        "searching": 0.5040203786431698,
+        "after": 0.43916392082632677
+      },
+      "acoustic_radius_m": null,
+      "index_radius_m": null,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.706078371312997,
+      "index_at_distance": 0.2905148968825711,
+      "response_baseline": 0.6245665590064187,
+      "control": 0.1283913322739314,
+      "retention": 0.19559986333231688,
+      "scenario_p": 0.22544313881168726,
+      "change_pp": -39.912342019473144,
+      "expected_responders": {
+        "0.125": 0.22544313881168726,
+        "0.5": 0.901772555246749,
+        "1.0": 1.803545110493498
+      }
+    },
+    {
+      "t": 0.7,
+      "loss": 0.15,
+      "call": "flat",
+      "utility": 0.44390233961950276,
+      "utility_by_context": {
+        "commuting": 0.4321347726494505,
+        "searching": 0.4875863607281509,
+        "after": 0.4190384243674129
+      },
+      "acoustic_radius_m": null,
+      "index_radius_m": null,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.4504676677027549,
+      "index_at_distance": 0.1699691038737646,
+      "response_baseline": 0.5480225610946009,
+      "control": 0.1283913322739314,
+      "retention": 0.0021220403767890396,
+      "scenario_p": 0.12928180668485045,
+      "change_pp": -41.87407544097505,
+      "expected_responders": {
+        "0.125": 0.12928180668485045,
+        "0.5": 0.5171272267394018,
+        "1.0": 1.0342544534788036
+      }
+    },
+    {
+      "t": 0.7,
+      "loss": 0.15,
+      "call": "mod",
+      "utility": 0.40344263252430823,
+      "utility_by_context": {
+        "commuting": 0.3901820421950192,
+        "searching": 0.44745189360385873,
+        "after": 0.3809311450348878
+      },
+      "acoustic_radius_m": null,
+      "index_radius_m": null,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.6455169638681286,
+      "index_at_distance": 0.22136470375574807,
+      "response_baseline": 0.5482056024836998,
+      "control": 0.1283913322739314,
+      "retention": 0.029151239590351676,
+      "scenario_p": 0.140629438648265,
+      "change_pp": -40.75761638354348,
+      "expected_responders": {
+        "0.125": 0.140629438648265,
+        "0.5": 0.56251775459306,
+        "1.0": 1.12503550918612
+      }
+    },
+    {
+      "t": 0.7,
+      "loss": 0.15,
+      "call": "tv",
+      "utility": 0.4571650159305505,
+      "utility_by_context": {
+        "commuting": 0.43974248732551235,
+        "searching": 0.5040203786431698,
+        "after": 0.43916392082632677
+      },
+      "acoustic_radius_m": null,
+      "index_radius_m": null,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.706078371312997,
+      "index_at_distance": 0.2743751803890949,
+      "response_baseline": 0.6245665590064187,
+      "control": 0.1283913322739314,
+      "retention": 0.0885570241490401,
+      "scenario_p": 0.17233113380983572,
+      "change_pp": -45.223542519658295,
+      "expected_responders": {
+        "0.125": 0.17233113380983572,
+        "0.5": 0.6893245352393429,
+        "1.0": 1.3786490704786858
+      }
+    },
+    {
+      "t": 0.7,
+      "loss": 0.2,
+      "call": "flat",
+      "utility": 0.44390233961950276,
+      "utility_by_context": {
+        "commuting": 0.4321347726494505,
+        "searching": 0.4875863607281509,
+        "after": 0.4190384243674129
+      },
+      "acoustic_radius_m": null,
+      "index_radius_m": null,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.4504676677027549,
+      "index_at_distance": 0.15997092129295493,
+      "response_baseline": 0.5480225610946009,
+      "control": 0.1283913322739314,
+      "retention": 0.0007583090370856262,
+      "scenario_p": 0.12870954242698945,
+      "change_pp": -41.931301866761146,
+      "expected_responders": {
+        "0.125": 0.12870954242698945,
+        "0.5": 0.5148381697079578,
+        "1.0": 1.0296763394159156
+      }
+    },
+    {
+      "t": 0.7,
+      "loss": 0.2,
+      "call": "mod",
+      "utility": 0.40344263252430823,
+      "utility_by_context": {
+        "commuting": 0.3901820421950192,
+        "searching": 0.44745189360385873,
+        "after": 0.3809311450348878
+      },
+      "acoustic_radius_m": null,
+      "index_radius_m": null,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.6455169638681286,
+      "index_at_distance": 0.20834325059364525,
+      "response_baseline": 0.5482056024836998,
+      "control": 0.1283913322739314,
+      "retention": 0.010601713739595352,
+      "scenario_p": 0.1328420829904925,
+      "change_pp": -41.536351949320725,
+      "expected_responders": {
+        "0.125": 0.1328420829904925,
+        "0.5": 0.53136833196197,
+        "1.0": 1.06273666392394
+      }
+    },
+    {
+      "t": 0.7,
+      "loss": 0.2,
+      "call": "tv",
+      "utility": 0.4571650159305505,
+      "utility_by_context": {
+        "commuting": 0.43974248732551235,
+        "searching": 0.5040203786431698,
+        "after": 0.43916392082632677
+      },
+      "acoustic_radius_m": null,
+      "index_radius_m": null,
+      "exceeds_upper_domain": false,
+      "fidelity": 0.706078371312997,
+      "index_at_distance": 0.25823546389561874,
+      "response_baseline": 0.6245665590064187,
+      "control": 0.1283913322739314,
+      "retention": 0.03351118739981359,
+      "scenario_p": 0.14501875328010877,
+      "change_pp": -47.95478057263099,
+      "expected_responders": {
+        "0.125": 0.14501875328010877,
+        "0.5": 0.5800750131204351,
+        "1.0": 1.1601500262408702
+      }
+    }
+  ],
+  "sensitivity": {
+    "utility_contact": {
+      "flat": {
+        "utility": 0.44390233961950276,
+        "utility_by_context": {
+          "commuting": 0.4321347726494505,
+          "searching": 0.4875863607281509,
+          "after": 0.4190384243674129
+        },
+        "acoustic_radius_m": 86.0628669239318,
+        "index_radius_m": 70.15433307067829,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.4504676677027549,
+        "index_at_distance": 0.19996365161619364,
+        "response_baseline": 0.5480225610946009,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.5480225610946009,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.5480225610946009,
+          "0.5": 2.1920902443784036,
+          "1.0": 4.384180488756807
+        }
+      },
+      "mod": {
+        "utility": 0.40344263252430823,
+        "utility_by_context": {
+          "commuting": 0.3901820421950192,
+          "searching": 0.44745189360385873,
+          "after": 0.3809311450348878
+        },
+        "acoustic_radius_m": 146.94342182725862,
+        "index_radius_m": 108.43574058039978,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.6455169638681286,
+        "index_at_distance": 0.26042906324205656,
+        "response_baseline": 0.5482056024836998,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.5482056024836998,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.5482056024836998,
+          "0.5": 2.192822409934799,
+          "1.0": 4.385644819869598
+        }
+      },
+      "tv": {
+        "utility": 0.4571650159305505,
+        "utility_by_context": {
+          "commuting": 0.43974248732551235,
+          "searching": 0.5040203786431698,
+          "after": 0.43916392082632677
+        },
+        "acoustic_radius_m": 181.94879355819702,
+        "index_radius_m": 167.51214716584425,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.706078371312997,
+        "index_at_distance": 0.3227943298695234,
+        "response_baseline": 0.6245665590064187,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.6245665590064187,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.6245665590064187,
+          "0.5": 2.4982662360256747,
+          "1.0": 4.996532472051349
+        }
+      }
+    },
+    "utility_orientation": {
+      "flat": {
+        "utility": 0.4203455016621216,
+        "utility_by_context": {
+          "commuting": 0.4138867429978697,
+          "searching": 0.45348307907399205,
+          "after": 0.39702859531560214
+        },
+        "acoustic_radius_m": 86.0628669239318,
+        "index_radius_m": 62.74742029387643,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.4504676677027549,
+        "index_at_distance": 0.1893520577630804,
+        "response_baseline": 0.5480225610946009,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.5480225610946009,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.5480225610946009,
+          "0.5": 2.1920902443784036,
+          "1.0": 4.384180488756807
+        }
+      },
+      "mod": {
+        "utility": 0.39176569398082395,
+        "utility_by_context": {
+          "commuting": 0.3833248894261606,
+          "searching": 0.42446276719327114,
+          "after": 0.3724924582580495
+        },
+        "acoustic_radius_m": 146.94342182725862,
+        "index_radius_m": 102.4309759893928,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.6455169638681286,
+        "index_at_distance": 0.25289140132619187,
+        "response_baseline": 0.5482056024836998,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.5482056024836998,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.5482056024836998,
+          "0.5": 2.192822409934799,
+          "1.0": 4.385644819869598
+        }
+      },
+      "tv": {
+        "utility": 0.3966488022472433,
+        "utility_by_context": {
+          "commuting": 0.3873061043498628,
+          "searching": 0.42721980807072135,
+          "after": 0.38124816730384237
+        },
+        "acoustic_radius_m": 181.94879355819702,
+        "index_radius_m": 138.71739728795657,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.706078371312997,
+        "index_at_distance": 0.2800651402739846,
+        "response_baseline": 0.6245665590064187,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.6245665590064187,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.6245665590064187,
+          "0.5": 2.4982662360256747,
+          "1.0": 4.996532472051349
+        }
+      }
+    },
+    "utility_recruitment": {
+      "flat": {
+        "utility": 0.36464350421002356,
+        "utility_by_context": {
+          "commuting": 0.3547168033946345,
+          "searching": 0.4022087881802948,
+          "after": 0.3429144698247454
+        },
+        "acoustic_radius_m": 86.0628669239318,
+        "index_radius_m": 42.367246914621845,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.4504676677027549,
+        "index_at_distance": 0.164260108884449,
+        "response_baseline": 0.5480225610946009,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.5480225610946009,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.5480225610946009,
+          "0.5": 2.1920902443784036,
+          "1.0": 4.384180488756807
+        }
+      },
+      "mod": {
+        "utility": 0.3760862605145545,
+        "utility_by_context": {
+          "commuting": 0.36288689143337227,
+          "searching": 0.42038646918217526,
+          "after": 0.3531571233175337
+        },
+        "acoustic_radius_m": 146.94342182725862,
+        "index_radius_m": 93.55119969509893,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.6455169638681286,
+        "index_at_distance": 0.2427700610398733,
+        "response_baseline": 0.5482056024836998,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.5482056024836998,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.5482056024836998,
+          "0.5": 2.192822409934799,
+          "1.0": 4.385644819869598
+        }
+      },
+      "tv": {
+        "utility": 0.3985698351138723,
+        "utility_by_context": {
+          "commuting": 0.38496776643299135,
+          "searching": 0.43988433222044016,
+          "after": 0.3795193788418634
+        },
+        "acoustic_radius_m": 181.94879355819702,
+        "index_radius_m": 139.89921062544573,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.706078371312997,
+        "index_at_distance": 0.28142154003169273,
+        "response_baseline": 0.6245665590064187,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.6245665590064187,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.6245665590064187,
+          "0.5": 2.4982662360256747,
+          "1.0": 4.996532472051349
+        }
+      }
+    },
+    "ref_50": {
+      "flat": {
+        "utility": 0.45772242571465616,
+        "utility_by_context": {
+          "commuting": 0.4476774384008103,
+          "searching": 0.49926719685809257,
+          "after": 0.43200639437991734
+        },
+        "acoustic_radius_m": 86.0628669239318,
+        "index_radius_m": 74.27397793205822,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.4504676677027549,
+        "index_at_distance": 0.20618915356692866,
+        "response_baseline": 0.5480225610946009,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.5480225610946009,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.5480225610946009,
+          "0.5": 2.1920902443784036,
+          "1.0": 4.384180488756807
+        }
+      },
+      "mod": {
+        "utility": 0.4211666978561134,
+        "utility_by_context": {
+          "commuting": 0.40941911640855555,
+          "searching": 0.4630518266660705,
+          "after": 0.3981655283925825
+        },
+        "acoustic_radius_m": 146.94342182725862,
+        "index_radius_m": 116.79109899686156,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.6455169638681286,
+        "index_at_distance": 0.2718702480824438,
+        "response_baseline": 0.5482056024836998,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.5482056024836998,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.5482056024836998,
+          "0.5": 2.192822409934799,
+          "1.0": 4.385644819869598
+        }
+      },
+      "tv": {
+        "utility": 0.4620403067322185,
+        "utility_by_context": {
+          "commuting": 0.44667763073110656,
+          "searching": 0.5065338879735092,
+          "after": 0.44281302486841956
+        },
+        "acoustic_radius_m": 181.94879355819702,
+        "index_radius_m": 169.3257910270437,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.706078371312997,
+        "index_at_distance": 0.3262366672584424,
+        "response_baseline": 0.6245665590064187,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.6245665590064187,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.6245665590064187,
+          "0.5": 2.4982662360256747,
+          "1.0": 4.996532472051349
+        }
+      }
+    },
+    "ref_100": {
+      "flat": {
+        "utility": 0.4368716961037737,
+        "utility_by_context": {
+          "commuting": 0.4238371168404319,
+          "searching": 0.4819744952412558,
+          "after": 0.4127978429063542
+        },
+        "acoustic_radius_m": 86.0628669239318,
+        "index_radius_m": 67.99812501588033,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.4504676677027549,
+        "index_at_distance": 0.19679657402921366,
+        "response_baseline": 0.5480225610946009,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.5480225610946009,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.5480225610946009,
+          "0.5": 2.1920902443784036,
+          "1.0": 4.384180488756807
+        }
+      },
+      "mod": {
+        "utility": 0.39395926946040905,
+        "utility_by_context": {
+          "commuting": 0.3795702574273397,
+          "searching": 0.43936311062769107,
+          "after": 0.37201315328798656
+        },
+        "acoustic_radius_m": 146.94342182725862,
+        "index_radius_m": 103.59417008921851,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.6455169638681286,
+        "index_at_distance": 0.2543073915097892,
+        "response_baseline": 0.5482056024836998,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.5482056024836998,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.5482056024836998,
+          "0.5": 2.192822409934799,
+          "1.0": 4.385644819869598
+        }
+      },
+      "tv": {
+        "utility": 0.45735813899186406,
+        "utility_by_context": {
+          "commuting": 0.4385827752828282,
+          "searching": 0.5055869764722764,
+          "after": 0.44034988390385466
+        },
+        "acoustic_radius_m": 181.94879355819702,
+        "index_radius_m": 167.5849854568367,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.706078371312997,
+        "index_at_distance": 0.32293068988611867,
+        "response_baseline": 0.6245665590064187,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.6245665590064187,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.6245665590064187,
+          "0.5": 2.4982662360256747,
+          "1.0": 4.996532472051349
+        }
+      }
+    },
+    "context_commuting": {
+      "flat": {
+        "utility": 0.4321347726494505,
+        "utility_by_context": {
+          "commuting": 0.4321347726494505,
+          "searching": 0.4875863607281509,
+          "after": 0.4190384243674129
+        },
+        "acoustic_radius_m": 86.0628669239318,
+        "index_radius_m": 66.52036538951833,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.4504676677027549,
+        "index_at_distance": 0.19466274316865823,
+        "response_baseline": 0.527161242874104,
+        "control": 0.1170334944842093,
+        "retention": 1.0,
+        "scenario_p": 0.527161242874104,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.527161242874104,
+          "0.5": 2.108644971496416,
+          "1.0": 4.217289942992832
+        }
+      },
+      "mod": {
+        "utility": 0.3901820421950192,
+        "utility_by_context": {
+          "commuting": 0.3901820421950192,
+          "searching": 0.44745189360385873,
+          "after": 0.3809311450348878
+        },
+        "acoustic_radius_m": 146.94342182725862,
+        "index_radius_m": 101.58025314349598,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.6455169638681286,
+        "index_at_distance": 0.25186912723359484,
+        "response_baseline": 0.5258086698606148,
+        "control": 0.1170334944842093,
+        "retention": 1.0,
+        "scenario_p": 0.5258086698606148,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.5258086698606148,
+          "0.5": 2.1032346794424592,
+          "1.0": 4.2064693588849185
+        }
+      },
+      "tv": {
+        "utility": 0.43974248732551235,
+        "utility_by_context": {
+          "commuting": 0.43974248732551235,
+          "searching": 0.5040203786431698,
+          "after": 0.43916392082632677
+        },
+        "acoustic_radius_m": 181.94879355819702,
+        "index_radius_m": 160.5639621471501,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.706078371312997,
+        "index_at_distance": 0.31049265924792396,
+        "response_baseline": 0.5975200029119023,
+        "control": 0.1170334944842093,
+        "retention": 1.0,
+        "scenario_p": 0.5975200029119023,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.5975200029119023,
+          "0.5": 2.3900800116476093,
+          "1.0": 4.780160023295219
+        }
+      }
+    },
+    "context_searching": {
+      "flat": {
+        "utility": 0.4875863607281509,
+        "utility_by_context": {
+          "commuting": 0.4321347726494505,
+          "searching": 0.4875863607281509,
+          "after": 0.4190384243674129
+        },
+        "acoustic_radius_m": 86.0628669239318,
+        "index_radius_m": 82.71390513323506,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.4504676677027549,
+        "index_at_distance": 0.21964189072088428,
+        "response_baseline": 0.6080805829716207,
+        "control": 0.1564848483436907,
+        "retention": 1.0,
+        "scenario_p": 0.6080805829716207,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.6080805829716207,
+          "0.5": 2.432322331886483,
+          "1.0": 4.864644663772966
+        }
+      },
+      "mod": {
+        "utility": 0.44745189360385873,
+        "utility_by_context": {
+          "commuting": 0.3901820421950192,
+          "searching": 0.44745189360385873,
+          "after": 0.3809311450348878
+        },
+        "acoustic_radius_m": 146.94342182725862,
+        "index_radius_m": 127.89827991240742,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.6455169638681286,
+        "index_at_distance": 0.2888377878362078,
+        "response_baseline": 0.6105270336714854,
+        "control": 0.1564848483436907,
+        "retention": 1.0,
+        "scenario_p": 0.6105270336714854,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.6105270336714854,
+          "0.5": 2.4421081346859417,
+          "1.0": 4.884216269371883
+        }
+      },
+      "tv": {
+        "utility": 0.5040203786431698,
+        "utility_by_context": {
+          "commuting": 0.43974248732551235,
+          "searching": 0.5040203786431698,
+          "after": 0.43916392082632677
+        },
+        "acoustic_radius_m": 181.94879355819702,
+        "index_radius_m": 181.94879355819702,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.706078371312997,
+        "index_at_distance": 0.3558778880609294,
+        "response_baseline": 0.6895301509276481,
+        "control": 0.1564848483436907,
+        "retention": 1.0,
+        "scenario_p": 0.6895301509276481,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.6895301509276481,
+          "0.5": 2.7581206037105925,
+          "1.0": 5.516241207421185
+        }
+      }
+    },
+    "context_after": {
+      "flat": {
+        "utility": 0.4190384243674129,
+        "utility_by_context": {
+          "commuting": 0.4321347726494505,
+          "searching": 0.4875863607281509,
+          "after": 0.4190384243674129
+        },
+        "acoustic_radius_m": 86.0628669239318,
+        "index_radius_m": 62.32018422296679,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.4504676677027549,
+        "index_at_distance": 0.18876326170262575,
+        "response_baseline": 0.5222942514558659,
+        "control": 0.11924427243173918,
+        "retention": 1.0,
+        "scenario_p": 0.5222942514558659,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.5222942514558659,
+          "0.5": 2.0891770058234638,
+          "1.0": 4.1783540116469275
+        }
+      },
+      "mod": {
+        "utility": 0.3809311450348878,
+        "utility_by_context": {
+          "commuting": 0.3901820421950192,
+          "searching": 0.44745189360385873,
+          "after": 0.3809311450348878
+        },
+        "acoustic_radius_m": 146.94342182725862,
+        "index_radius_m": 96.41068235611554,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.6455169638681286,
+        "index_at_distance": 0.24589751618573052,
+        "response_baseline": 0.5228607756882742,
+        "control": 0.11924427243173918,
+        "retention": 1.0,
+        "scenario_p": 0.5228607756882742,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.5228607756882742,
+          "0.5": 2.0914431027530966,
+          "1.0": 4.182886205506193
+        }
+      },
+      "tv": {
+        "utility": 0.43916392082632677,
+        "utility_by_context": {
+          "commuting": 0.43974248732551235,
+          "searching": 0.5040203786431698,
+          "after": 0.43916392082632677
+        },
+        "acoustic_radius_m": 181.94879355819702,
+        "index_radius_m": 160.31918211954607,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.706078371312997,
+        "index_at_distance": 0.31008414595648276,
+        "response_baseline": 0.6048279382602201,
+        "control": 0.11924427243173918,
+        "retention": 1.0,
+        "scenario_p": 0.6048279382602201,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.6048279382602201,
+          "0.5": 2.4193117530408803,
+          "1.0": 4.838623506081761
+        }
+      }
+    },
+    "criterion_0.2": {
+      "flat": {
+        "utility": 0.44390233961950276,
+        "utility_by_context": {
+          "commuting": 0.4321347726494505,
+          "searching": 0.4875863607281509,
+          "after": 0.4190384243674129
+        },
+        "acoustic_radius_m": 86.0628669239318,
+        "index_radius_m": 86.0628669239318,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.4504676677027549,
+        "index_at_distance": 0.19996365161619364,
+        "response_baseline": 0.5480225610946009,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.5480225610946009,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.5480225610946009,
+          "0.5": 2.1920902443784036,
+          "1.0": 4.384180488756807
+        }
+      },
+      "mod": {
+        "utility": 0.40344263252430823,
+        "utility_by_context": {
+          "commuting": 0.3901820421950192,
+          "searching": 0.44745189360385873,
+          "after": 0.3809311450348878
+        },
+        "acoustic_radius_m": 146.94342182725862,
+        "index_radius_m": 146.94342182725862,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.6455169638681286,
+        "index_at_distance": 0.26042906324205656,
+        "response_baseline": 0.5482056024836998,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.5482056024836998,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.5482056024836998,
+          "0.5": 2.192822409934799,
+          "1.0": 4.385644819869598
+        }
+      },
+      "tv": {
+        "utility": 0.4571650159305505,
+        "utility_by_context": {
+          "commuting": 0.43974248732551235,
+          "searching": 0.5040203786431698,
+          "after": 0.43916392082632677
+        },
+        "acoustic_radius_m": 181.94879355819702,
+        "index_radius_m": 181.94879355819702,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.706078371312997,
+        "index_at_distance": 0.3227943298695234,
+        "response_baseline": 0.6245665590064187,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.6245665590064187,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.6245665590064187,
+          "0.5": 2.4982662360256747,
+          "1.0": 4.996532472051349
+        }
+      }
+    },
+    "criterion_0.3": {
+      "flat": {
+        "utility": 0.44390233961950276,
+        "utility_by_context": {
+          "commuting": 0.4321347726494505,
+          "searching": 0.4875863607281509,
+          "after": 0.4190384243674129
+        },
+        "acoustic_radius_m": 86.0628669239318,
+        "index_radius_m": 44.544146526779976,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.4504676677027549,
+        "index_at_distance": 0.19996365161619364,
+        "response_baseline": 0.5480225610946009,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.5480225610946009,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.5480225610946009,
+          "0.5": 2.1920902443784036,
+          "1.0": 4.384180488756807
+        }
+      },
+      "mod": {
+        "utility": 0.40344263252430823,
+        "utility_by_context": {
+          "commuting": 0.3901820421950192,
+          "searching": 0.44745189360385873,
+          "after": 0.3809311450348878
+        },
+        "acoustic_radius_m": 146.94342182725862,
+        "index_radius_m": 63.330521466442136,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.6455169638681286,
+        "index_at_distance": 0.26042906324205656,
+        "response_baseline": 0.5482056024836998,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.5482056024836998,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.5482056024836998,
+          "0.5": 2.192822409934799,
+          "1.0": 4.385644819869598
+        }
+      },
+      "tv": {
+        "utility": 0.4571650159305505,
+        "utility_by_context": {
+          "commuting": 0.43974248732551235,
+          "searching": 0.5040203786431698,
+          "after": 0.43916392082632677
+        },
+        "acoustic_radius_m": 181.94879355819702,
+        "index_radius_m": 127.89042554125388,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.706078371312997,
+        "index_at_distance": 0.3227943298695234,
+        "response_baseline": 0.6245665590064187,
+        "control": 0.1283913322739314,
+        "retention": 1.0,
+        "scenario_p": 0.6245665590064187,
+        "change_pp": 0.0,
+        "expected_responders": {
+          "0.125": 0.6245665590064187,
+          "0.5": 2.4982662360256747,
+          "1.0": 4.996532472051349
+        }
+      }
+    },
+    "width_0.025": {
+      "flat": {
+        "utility": 0.44390233961950276,
+        "utility_by_context": {
+          "commuting": 0.4321347726494505,
+          "searching": 0.4875863607281509,
+          "after": 0.4190384243674129
+        },
+        "acoustic_radius_m": 55.86682988687338,
+        "index_radius_m": 38.24359228780681,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.4504676677027549,
+        "index_at_distance": 0.15997092129295493,
+        "response_baseline": 0.5480225610946009,
+        "control": 0.1283913322739314,
+        "retention": 0.007659930978172897,
+        "scenario_p": 0.1316056785229836,
+        "change_pp": -41.64168825716173,
+        "expected_responders": {
+          "0.125": 0.1316056785229836,
+          "0.5": 0.5264227140919344,
+          "1.0": 1.0528454281838688
+        }
+      },
+      "mod": {
+        "utility": 0.40344263252430823,
+        "utility_by_context": {
+          "commuting": 0.3901820421950192,
+          "searching": 0.44745189360385873,
+          "after": 0.3809311450348878
+        },
+        "acoustic_radius_m": 106.711628263273,
+        "index_radius_m": 47.12408850934144,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.6455169638681286,
+        "index_at_distance": 0.20834325059364525,
+        "response_baseline": 0.5482056024836998,
+        "control": 0.1283913322739314,
+        "retention": 0.6964396083949344,
+        "scenario_p": 0.4207666182174276,
+        "change_pp": -12.743898426627215,
+        "expected_responders": {
+          "0.125": 0.4207666182174276,
+          "0.5": 1.6830664728697105,
+          "1.0": 3.366132945739421
+        }
+      },
+      "tv": {
+        "utility": 0.4571650159305505,
+        "utility_by_context": {
+          "commuting": 0.43974248732551235,
+          "searching": 0.5040203786431698,
+          "after": 0.43916392082632677
+        },
+        "acoustic_radius_m": 140.76215950585095,
+        "index_radius_m": 114.33501279046638,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.706078371312997,
+        "index_at_distance": 0.25823546389561874,
+        "response_baseline": 0.6245665590064187,
+        "control": 0.1283913322739314,
+        "retention": 0.9626788122279125,
+        "scenario_p": 0.6060487102016774,
+        "change_pp": -1.8517848804741277,
+        "expected_responders": {
+          "0.125": 0.6060487102016774,
+          "0.5": 2.4241948408067095,
+          "1.0": 4.848389681613419
+        }
+      }
+    },
+    "width_0.1": {
+      "flat": {
+        "utility": 0.44390233961950276,
+        "utility_by_context": {
+          "commuting": 0.4321347726494505,
+          "searching": 0.4875863607281509,
+          "after": 0.4190384243674129
+        },
+        "acoustic_radius_m": 55.86682988687338,
+        "index_radius_m": 38.24359228780681,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.4504676677027549,
+        "index_at_distance": 0.15997092129295493,
+        "response_baseline": 0.5480225610946009,
+        "control": 0.1283913322739314,
+        "retention": 0.39255732191145526,
+        "scenario_p": 0.29312064365018653,
+        "change_pp": -25.490191744441436,
+        "expected_responders": {
+          "0.125": 0.29312064365018653,
+          "0.5": 1.1724825746007461,
+          "1.0": 2.3449651492014922
+        }
+      },
+      "mod": {
+        "utility": 0.40344263252430823,
+        "utility_by_context": {
+          "commuting": 0.3901820421950192,
+          "searching": 0.44745189360385873,
+          "after": 0.3809311450348878
+        },
+        "acoustic_radius_m": 106.711628263273,
+        "index_radius_m": 47.12408850934144,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.6455169638681286,
+        "index_at_distance": 0.20834325059364525,
+        "response_baseline": 0.5482056024836998,
+        "control": 0.1283913322739314,
+        "retention": 0.6797214472398736,
+        "scenario_p": 0.4137480955928665,
+        "change_pp": -13.445750689083324,
+        "expected_responders": {
+          "0.125": 0.4137480955928665,
+          "0.5": 1.654992382371466,
+          "1.0": 3.309984764742932
+        }
+      },
+      "tv": {
+        "utility": 0.4571650159305505,
+        "utility_by_context": {
+          "commuting": 0.43974248732551235,
+          "searching": 0.5040203786431698,
+          "after": 0.43916392082632677
+        },
+        "acoustic_radius_m": 140.76215950585095,
+        "index_radius_m": 114.33501279046638,
+        "exceeds_upper_domain": false,
+        "fidelity": 0.706078371312997,
+        "index_at_distance": 0.25823546389561874,
+        "response_baseline": 0.6245665590064187,
+        "control": 0.1283913322739314,
+        "retention": 0.7804407472055478,
+        "scenario_p": 0.5156266969699159,
+        "change_pp": -10.893986203650275,
+        "expected_responders": {
+          "0.125": 0.5156266969699159,
+          "0.5": 2.0625067878796637,
+          "1.0": 4.125013575759327
+        }
+      }
+    }
+  },
+  "radius_note": "None: criterion not reached from 4 m onward; not a zero hearing radius. 256 if right-censored.",
+  "counts_note": "Fraction is conditional on a responding group, not independent per-bird probability."
+}
