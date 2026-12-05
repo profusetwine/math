@@ -1,0 +1,133 @@
+"""Problem 2: distance-level fits, inverse ranges and conditional uncertainty."""
+from hashlib import sha256
+from itertools import product
+import json
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from scipy.optimize import least_squares
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'results/Q2'
+OUT.mkdir(exist_ok=True)
+D = np.array([4, 8, 16, 32, 64, 128, 256])
+TYPES = ['flat', 'mod', 'tv']
+METRICS = ['spectrogram', 'spectrum', 'envelope']
+MODELS = ['exponential', 'stretched', 'hill']
+THRESHOLDS = [.5, .7]
+
+
+def predict(name, d, params):
+    a, scale = params[:2]
+    shape = params[2] if len(params) == 3 else 1.
+    z = (np.asarray(d) / scale) ** shape
+    return a / (1 + z) if name == 'hill' else a * np.exp(-z)
+
+
+def fit(name, d, y):
+    initial, lower, upper = [0.85, 150.], [0.01, 1.], [1., 3000.]
+    if name != 'exponential':
+        initial += [1.5]; lower += [0.15]; upper += [10.]
+    return least_squares(lambda p: predict(name, d, p) - y, initial,
+                         bounds=(lower, upper), x_scale='jac', max_nfev=500).x
+
+
+def inverse(name, params, threshold):
+    a, scale = params[:2]
+    if threshold >= a:
+        return 0.  # below the measurement domain
+    shape = params[2] if len(params) == 3 else 1.
+    z = a/threshold - 1 if name == 'hill' else np.log(a/threshold)
+    return float(scale * z ** (1/shape))
+
+
+def load(i):
+    path = ROOT / f'processed/Data{i:02d}_clean.csv'
+    hashes[path.name] = sha256(path.read_bytes()).hexdigest()
+    return pd.read_csv(path)
+
+
+hashes, summary, validation = {}, {}, {}
+for j, kind in enumerate(TYPES):
+    means, counts = [], []
+    for m in range(3):
+        values = load(3 + 3*m + j)
+        assert list(values) == [f'{d}m' for d in D] and values.stack().dropna().between(-1, 1).all()
+        means.append(values.mean().to_numpy()); counts.append(values.count().tolist())
+    curves = np.array(means); y = curves.mean(axis=0)
+    summary[kind] = dict(component_means=curves.tolist(), counts=counts, fidelity=y.tolist())
+    validation[kind] = {}
+    for name in MODELS:
+        params = fit(name, D, y)
+        errors = []
+        for i, distance in enumerate(D):
+            keep = D != distance
+            p = fit(name, D[keep], y[keep]); errors.append(float(predict(name, distance, p)-y[i]))
+        residuals = y-predict(name, D, params)
+        n, k = len(y), len(params) + 1  # count residual variance for Gaussian AICc
+        aicc = n*np.log(np.mean(residuals**2)) + 2*k + 2*k*(k+1)/(n-k-1)
+        validation[kind][name] = dict(aicc=float(aicc),params=params.tolist(), residuals=residuals.tolist(),
+                                      heldout_errors=errors, rmse=float(np.mean(residuals**2)**.5),
+                                      ranges=[inverse(name, params, t) for t in THRESHOLDS])
+
+# Compare interpolation independently of extrapolation beyond either endpoint.
+scores = {name: float(np.mean([np.square(validation[k][name]['heldout_errors'][1:-1])
+                               for k in TYPES])**.5) for name in MODELS}
+best = min(scores, key=scores.get)
+print('Interior CV RMSE:', scores, 'selected:', best)
+
+# Seven distance-level residuals per type: shared sign flips preserve same-distance
+# co-movement across types. This is conditional on independent distance errors.
+signs = np.array(list(product([-1, 1], repeat=len(D))))
+boot = np.empty((len(signs), len(TYPES), len(THRESHOLDS)))
+for j, kind in enumerate(TYPES):
+    result = summary[kind]; y = np.array(result['fidelity']); curves = np.array(result['component_means'])
+    params = np.array(validation[kind][best]['params']); fitted = predict(best, D, params)
+    jac = np.column_stack([(predict(best, D, params + step)-predict(best, D, params-step))/(2*delta)
+                           for step, delta in zip(np.diag(params*1e-5), params*1e-5)])
+    leverage = np.diag(jac @ np.linalg.pinv(jac)); residual = (y-fitted)/np.sqrt(1-leverage)
+    for i, direction in enumerate(signs):
+        p = fit(best, D, fitted + direction*residual)
+        boot[i,j] = [inverse(best, p, t) for t in THRESHOLDS]
+    result['conditional_95'] = np.quantile(boot[:,j,:], [.025,.975], axis=0).T.tolist()
+    result['unbracketed_boot_counts'] = ((boot[:,j,:]<D.min()) | (boot[:,j,:]>D.max())).sum(axis=0).tolist()
+    result['threshold_sweep'] = {str(t): inverse(best, params,t) for t in [.45,.5,.55,.6,.65,.7,.75]}
+    result['omit_distance'] = {}
+    for d in D:
+        keep = D!=d; p = fit(best,D[keep],y[keep]); result['omit_distance'][str(d)] = [inverse(best,p,t) for t in THRESHOLDS]
+    result['weight_sweep'] = []
+    for s in range(11):
+        for a in range(11-s):
+            w = np.array([s,a,10-s-a])/10; p = fit(best,D,w@curves)
+            result['weight_sweep'].append(dict(weights=w.tolist(),ranges=[inverse(best,p,t) for t in THRESHOLDS]))
+
+play = load(2); natural = play[play.Type=='call']; playback_context = {}
+for kind, trials in natural.groupby('CallType'):
+    yhat = predict(best,trials.Distance.to_numpy(),validation[kind][best]['params'])
+    assert trials.Distance.between(D.min(),D.max()).all()
+    playback_context[kind] = dict(n=len(trials),distance_span=[int(trials.Distance.min()),int(trials.Distance.max())],
+                                  at_or_above=[int((yhat>=t).sum()) for t in THRESHOLDS])
+# 0 and crossings outside [4,256] are computational diagnostics only.
+ranking = np.all((boot>=4)&(boot<=256),axis=1)
+order_fraction = []
+for j in range(2):
+    selected = boot[ranking[:,j],:,j]; order_fraction.append(dict(valid=len(selected),
+       ordered=int(np.sum((selected[:,2]>selected[:,1]) & (selected[:,1]>selected[:,0])))))
+frozen = dict(distances_m=D.tolist(),reference_m=1,metric_order=METRICS,source_sha256=hashes,
+              thresholds=THRESHOLDS,selected_model=best,interior_cv_rmse=scores,model_fits=validation,
+              summaries=summary,playback=playback_context,conditional_order=order_fraction,
+              domain_note='A computed range below 4 or above 256 m is outside the measurement domain; zero encodes threshold above fitted intercept.')
+(OUT/'frozen_numbers.json').write_text(json.dumps(frozen,indent=2,allow_nan=False)+'\n',encoding='utf8')
+
+fig, axes = plt.subplots(1,3,figsize=(7.2,2.65),sharey=True,layout='constrained'); grid=np.geomspace(4,256,250)
+for ax,kind,title in zip(axes,TYPES,['Flat','Modulated','Two-voice']):
+    for level in THRESHOLDS: ax.axhline(level,color='0.65',linestyle=':',linewidth=.8)
+    for curve,style,color,label in zip(summary[kind]['component_means'],['--','-.',':'],['#326B93','#79552E','#46764F'],['Spectrogram','Spectrum','Envelope']):
+        ax.plot(D,curve,style,color=color,lw=1.15,label=label)
+    ax.plot(grid,predict(best,grid,validation[kind][best]['params']),color='#191919',lw=1.6,label='Fitted fidelity')
+    ax.plot(D,summary[kind]['fidelity'],'o',color='#191919',ms=3,label='Observed mean')
+    ax.set(xscale='log',ylim=(0,1),title=title,xticks=[4,16,64,256],xticklabels=['4','16','64','256'],xlabel='Distance (m)'); ax.minorticks_off(); ax.spines[['right','top']].set_visible(False)
+axes[0].set_ylabel('Correlation / fidelity');fig.legend(*axes[0].get_legend_handles_labels(),loc='outside lower center',ncol=5,fontsize=8,frameon=False)
+fig.savefig(ROOT/'paper/figures/q2_decay.pdf',metadata={'CreationDate':None}); plt.close(fig)

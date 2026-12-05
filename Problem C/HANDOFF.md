@@ -2,6 +2,12 @@
 
 更新：2026-12-05。问题一八项任务已完成并压缩；以下路径相对于 `Problem C/`。
 
+## 问题二已完成；下一步是问题三
+
+- Overleaf 第 5 节（5.1–5.3）；本地 `paper/sections/q2_propagation.tex`、`paper/figures/q2_decay.pdf`、`code/q2_propagation.py`、`results/Q2/frozen_numbers.json`。正文图 3、表 5；附录图表因新增结果自动顺延。下方关于问题一旧图号、页码的记录为历史快照。
+- 七个距离分别汇总三类相关的算术均值，基准等权。按五个内点的逐距离留出误差选择共同 Hill 曲线，AICc 支持更简单的指数模型，故并列核验模型敏感性。阈值 0.50/0.60/0.70 为题面情景假设。0.50 的 flat/mod/tv 交点为 86/147/182 m，0.70 为 39/81/104 m。区间为条件残差重采样区间；未声称种群识别率或外部校准。
+- 问题三在传播实测域 4–256 m 内按自然叫声类型和试次距离调用所选曲线；139 个自然回放距离均在域内。对照声无保真度估计。脚本同时保留阈值、权重、逐距离删除和换模型结果；0 编码只表示阈值达到或超过曲线上限，不能当作实测 0 m。
+
 ## 当前版与恢复点
 
 - 精简前 Git 版本 `a130458` 已核对存在于 GitHub；完整 Overleaf 项目 ZIP、主文件和旧 PDF 另存于 `D:\Computer_Homework\Shuxuejianmo-backups\`。ZIP 为 `overleaf-before-Q1-compression-a130458.zip`（已校验完整性及主文件内容）。
