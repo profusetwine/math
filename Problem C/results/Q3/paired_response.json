@@ -1,0 +1,41 @@
+{
+  "source": "Data02_clean.csv",
+  "sha256": "c8b8a20313ee973854066381de89938b3c1b74fa47fc6846947cffe8c43a035a",
+  "outcome": "Group showed at least one of head raising, vocalizing, approaching.",
+  "full": {
+    "n_pairs": 139,
+    "both": 16,
+    "call_only": 74,
+    "control_only": 2,
+    "neither": 47,
+    "call_responses": 90,
+    "control_responses": 18,
+    "call_rate": 0.6474820143884892,
+    "control_rate": 0.12949640287769784,
+    "risk_difference": 0.5179856115107914,
+    "exact_mcnemar_two_sided_p": 7.747704489416678e-20
+  },
+  "paired_risk_difference_ci95": {
+    "method": "paired percentile bootstrap",
+    "draws": 100000,
+    "seed": 20261205,
+    "bounds": [
+      0.4316546762589928,
+      0.60431654676259
+    ]
+  },
+  "same_recorded_distance": {
+    "n_pairs": 49,
+    "both": 6,
+    "call_only": 27,
+    "control_only": 2,
+    "neither": 14,
+    "call_responses": 33,
+    "control_responses": 8,
+    "call_rate": 0.673469387755102,
+    "control_rate": 0.16326530612244897,
+    "risk_difference": 0.5102040816326531,
+    "exact_mcnemar_two_sided_p": 1.6242265701293945e-06
+  },
+  "interpretation": "Unadjusted comparison; inference treats distinct experiment pairs as independent."
+}
