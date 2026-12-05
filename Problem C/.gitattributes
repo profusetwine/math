@@ -1,0 +1,2 @@
+# Preserve the exact bytes hashed in results/Q1/frozen_numbers.json.
+processed/Data01_clean.csv -text
