@@ -4,7 +4,7 @@
 A trial counted as a response if the group raised its heads, vocalised or approached. Each of the 139 experiments included both stimuli. Groups responded in 90 natural-call trials (64.7\%) and 18 controls (12.9\%). Of the 76 pairs in which the outcomes differed, 74 favoured the natural call and two favoured the control (two-sided exact McNemar test, $p<0.001$). The response-rate difference was 51.8 percentage points (95\% percentile interval 43.2 to 60.4, resampling whole experiments). Playback distance could change within a pair; among the 49 pairs tested at the same distance, the difference was still 51.0 points (33 versus 8 responses).
 
 \subsection{Factors Associated with Overall Response}
-We fitted a population-averaged logistic model to all 278 trials using generalised estimating equations (GEE). For stimulus $s$ (control, flat, modulated or two-voice), let $A_s$ indicate a natural call and let $p$ be the probability of any group response. The model was
+We fitted a population-averaged logistic model to all 278 trials using generalised estimating equations (GEE) \cite{liang1986gee}. For stimulus $s$ (control, flat, modulated or two-voice), let $A_s$ indicate a natural call and let $p$ be the probability of any group response. The model was
 \begin{equation}
  \log\frac{p}{1-p}=\alpha_s+\boldsymbol{x}^{\mathsf T}\boldsymbol{\beta}
        +A_s\boldsymbol{x}^{\mathsf T}\boldsymbol{\delta},\qquad
