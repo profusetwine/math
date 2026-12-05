@@ -9,6 +9,13 @@ Flat calls tended to peak near three times their first fundamental frequency. In
 \label{fig:q1-frequency-structure}
 \end{figure}
 
+For the pairwise rank comparisons, $N_{A>B}$ and $N_{A<B}$ count cross-group call pairs in each direction. Ties contribute zero to the numerator of Cliff's delta:
+\begin{equation}
+\widehat{\delta}_{AB}=\frac{N_{A>B}-N_{A<B}}{n_A n_B}.
+\label{eq:q1-cliffs-delta}
+\end{equation}
+Both random forests used 200 trees, at least three samples per leaf and seed 42. The logistic regressions used no class weights.
+
 \begin{table}[!htbp]
 \centering\small
 \caption{\textbf{Where the two logistic models made mistakes.} Rows are observed call types; columns are predictions.}

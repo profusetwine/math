@@ -8,7 +8,7 @@ We classified calls by $L_2$-regularised multinomial logistic regression ($C=1$)
  \widehat Y=\arg\max_k s_k .
  \label{eq:q1-softmax}
 \end{equation}
-The acoustic model used Duration, F01, Fpeak, Q25, Q50 and Q75. We compared it with a random forest, with and without the peak-to-fundamental ratio and interquartile bandwidth. To test how much information came from annotation, we added two indicators to the logistic model: whether F02 and PulseRate had been recorded. Each of the 16 recording dates was held out once; scaling and fitting used training dates only. Table~\ref{tab:q1-class-performance} pools held-out predictions; macro-F1 weights the classes equally.
+The acoustic model used Duration, F01, Fpeak, Q25, Q50 and Q75. We compared it with a random forest, with and without the peak-to-fundamental ratio and interquartile bandwidth. To test how much information came from annotation, we added two indicators to the logistic model: whether F02 and PulseRate had been recorded. Each of the 16 recording dates was held out once, with scaling and fitting confined to training dates. Individual penguins could recur across dates. Table~\ref{tab:q1-class-performance} pools held-out predictions; macro-F1 weights the classes equally.
 
 \begin{table}[!htbp]
 \centering\small
@@ -25,4 +25,4 @@ Recording-pattern rule & 102 & 94.4\% & 0.952 \\ \hline
 \end{tabular}
 \end{table}
 
-The acoustic-only logistic model identified just 2 of 24 two-voice calls (Appendix Table~\ref{tab:q1-class-confusion}). Omitting one predictor at a time and refitting reduced macro-F1 most for Fpeak (0.021) and F01 (0.019). By contrast, removing the F02 or PulseRate indicator from the augmented model reduced macro-F1 by 0.400 or 0.257. A rule predicting two-voice when F02 was recorded, modulated when only PulseRate was recorded, and flat otherwise achieved 94.4\% accuracy. This reflects how calls were annotated, not how reliably they can be recognised from sound alone.
+The acoustic-only logistic model identified just 2 of 24 two-voice calls (Appendix Table~\ref{tab:q1-class-confusion}). Adding $F_{\mathrm{peak}}/F_{01}$ and $Q_{75}-Q_{25}$ to the forest raised the total correct from 43 to 48 of 108, but two-voice calls correctly identified fell from 4 to 3 of 24. Omitting Fpeak or F01 reduced acoustic-only logistic macro-F1 by just 0.021 or 0.019, the largest drops among its six predictors. Removing the F02 or PulseRate indicator from the augmented model reduced macro-F1 by 0.400 or 0.257. A rule predicting two-voice when F02 was recorded, modulated when only PulseRate was recorded, and flat otherwise achieved 94.4\% accuracy. All six errors were modulated calls with unrecorded PulseRate, classified as flat. For a new recording, this rule requires annotations obtained independently of the class label; the acoustic-only results apply when those annotations are unavailable.

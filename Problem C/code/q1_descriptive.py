@@ -37,7 +37,7 @@ rows=json.loads(frozen.read_text(encoding='utf-8'))['stats']
 by_key = {(r['feature'], r['call_type']): r for r in rows}
 sizes = {t: by_key['Duration', t]['total'] for t in labels}
 tex = [r'\subsubsection{Descriptive Statistics and Visualisation}', r'\label{sec:q1-descriptive}', '',
-       r'Flat calls had higher and less variable peak frequencies than the other types (Table~\ref{tab:q1-descriptive}; Figure~\ref{fig:q1-shared}c). F02 and PulseRate are shown only where measured (Figure~\ref{fig:q1-partial}); an unrecorded value is not zero.', '',
+       r'Mean durations differed by less than 0.05~s across types. Flat calls had higher and less variable peak frequencies (Table~\ref{tab:q1-descriptive}; Figure~\ref{fig:q1-shared}c). Pulse rates overlapped for modulated and two-voice calls; missing values in Figure~\ref{fig:q1-partial} indicate unmeasured features.', '',
        r'\begin{table}[!htbp]', r'\centering', r'\caption{\textbf{Acoustic features by call type.} Values are means $\pm$ sample standard deviations.}',
        r'\label{tab:q1-descriptive}', r'\small', r'\begin{tabular}{@{}lccc@{}}', r'\hline',
        'Feature & ' + ' & '.join(f'{labels[t]} ($n={sizes[t]}$)' for t in labels) + r' \\', r'\hline']
