@@ -1,0 +1,31 @@
+\section{Problem 3: Behavioural Responses to Playback at Sea}
+\label{sec:q3}
+\subsection{Paired Comparison of Overall Response}
+A trial counted as a response if the group raised its heads, vocalised or approached. Each of the 139 experiments included both stimuli. Groups responded in 90 natural-call trials (64.7\%) and 18 controls (12.9\%). Of the 76 pairs in which the outcomes differed, 74 favoured the natural call and two favoured the control (two-sided exact McNemar test, $p<0.001$). The response-rate difference was 51.8 percentage points (95\% percentile interval 43.2 to 60.4, resampling whole experiments). Playback distance could change within a pair; among the 49 pairs tested at the same distance, the difference was still 51.0 points (33 versus 8 responses).
+
+\subsection{Factors Associated with Overall Response}
+We fitted a population-averaged logistic model to all 278 trials using generalised estimating equations (GEE). For stimulus $s$ (control, flat, modulated or two-voice), let $A_s$ indicate a natural call and let $p$ be the probability of any group response. The model was
+\begin{equation}
+ \log\frac{p}{1-p}=\alpha_s+\boldsymbol{x}^{\mathsf T}\boldsymbol{\beta}
+       +A_s\boldsymbol{x}^{\mathsf T}\boldsymbol{\delta},\qquad
+ \boldsymbol{x}=\bigl(I_{\rm searching}, I_{\rm after},(d-80)/50,\log_2(N/8)\bigr)^{\mathsf T}.
+ \label{eq:q3-overall}
+\end{equation}
+Here $d$ is playback distance in metres, $N$ is observed group size, and commuting is the reference context. The three natural types have distinct intercepts but share covariate effects; controls have their own effects. We used working independence with robust standard errors clustered by experiment.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{\textbf{Adjusted odds of any group response.} Each entry is an odds ratio with a 95\% pair-clustered interval; 1 denotes unchanged odds.}
+\label{tab:q3-overall}
+\begin{tabular}{@{}lrr@{}}\hline
+Contrast & Natural calls & Controls \\ \hline
+Searching vs.\ commuting     & 4.75 [0.94, 23.87] & 1.32 [0.29, 6.05] \\
+After feeding vs.\ commuting & 0.69 [0.28, 1.70]  & 2.28 [0.73, 7.18] \\
+Distance increases by 50~m   & 0.87 [0.50, 1.52]  & 0.92 [0.48, 1.79] \\
+Observed group size doubles  & 0.59 [0.42, 0.84]  & 0.94 [0.66, 1.36] \\ \hline
+\end{tabular}
+\end{table}
+
+Doubling group size was associated with 41\% lower odds of response to a natural call (Table~\ref{tab:q3-overall}); the corresponding control estimate was near one. The distance intervals allowed both decreases and increases. Among natural calls, a joint test did not distinguish the three types on \emph{overall} response ($p=0.740$). This leaves open whether the behaviours making up those responses differed.
+
+Searching groups responded in 36 of 38 natural-call trials but only 5 of 38 controls. The joint test of whether the natural-call versus control contrast varied by context gave $p=0.035$ with experiment-level clustering and $p=0.140$ when clustering by the 12 recording dates. The natural-call group-size interval remained below one in the date check (0.43 to 0.81). We therefore interpret the context pattern cautiously and the group-size result as a group-level association, not a change in individual responsiveness.
