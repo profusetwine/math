@@ -1,0 +1,28 @@
+{
+  "data_sha256": "c8b8a20313ee973854066381de89938b3c1b74fa47fc6846947cffe8c43a035a",
+  "n": 139,
+  "n_far": 13,
+  "approach_counts": {
+    "flat": {
+      "sum": 4,
+      "size": 48
+    },
+    "mod": {
+      "sum": 8,
+      "size": 33
+    },
+    "tv": {
+      "sum": 11,
+      "size": 58
+    }
+  },
+  "planning_independent_n_per_type": 84,
+  "cv": "Nested 5 by 5 whole experiments; RMSE per natural playback against its observed group contact utility. Not validation of hearing or noise response.",
+  "score_rmse": {
+    "training_natural_mean": 0.4095092106216816,
+    "reference80": 0.3830835321860385,
+    "actual_distance": 0.3817523601535743
+  },
+  "observed_mean": 0.5,
+  "predicted_mean": 0.4479105155780569
+}

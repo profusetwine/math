@@ -44,22 +44,23 @@ def radius(s, cutoff):
     return float(r)
 
 
-def result(s,t=.5,loss=0.,ref=80,u='contact',mix=mix,k=.25,h=.05,d=100):
+def result(s,t=.5,loss=0.,ref=80,u='contact',mix=mix,k=.25,h=.05,d=100,N=8):
     assert 0<=loss<1 and t>=.5 and np.isclose(sum(mix),1)
-    scores = probs(s,ref) @ utilities[u]
+    scores = probs(s,ref,N) @ utilities[u]
     U = float(mix @ scores)
     r = radius(s,max(t,k/U)/(1-loss))
     # This link attenuates only the contrast above the matched control background.
     F = fidelity(s,d)
     retention = expit((F-t/(1-loss))/h)/expit((F-.5)/h)
-    p = float(1-mix@probs(s,d)[:,0]); background = float(1-mix@probs('control',d)[:,0]); noisy = background+(p-background)*retention
+    p = float(1-mix@probs(s,d,N)[:,0]); background = float(1-mix@probs('control',d,N)[:,0]); noisy = background+(p-background)*retention
     assert 0 <= background <= p <= 1 and background-1e-12 <= noisy <= p+1e-12
     if t==.5 and loss==0: assert np.isclose(noisy,p)
     return dict(utility=U,utility_by_context=dict(zip(contexts,scores)), acoustic_radius_m=radius(s,t/(1-loss)),
                 index_radius_m=r, exceeds_upper_domain=bool((1-loss)*fidelity(s,hi)>=max(t,k/U)),
                 fidelity=F,index_at_distance=(1-loss)*F*U, response_baseline=p, control=background,
                 retention=float(retention), scenario_p=float(noisy), change_pp=100*(noisy-p),
-                expected_responders={str(alpha):8*alpha*noisy for alpha in [.125,.5,1.]})
+                equally_independent=N*(1-(1-noisy)**(1/N)),
+                expected_responders={str(alpha):N*alpha*noisy for alpha in [1/N,.5,1.]})
 
 
 for s in ['control',*types]:
@@ -75,6 +76,7 @@ sens={name:{s:result(s,**args) for s in types} for name,args in [
     *[(f'utility_{u}',dict(u=u)) for u in utilities], *[(f'ref_{d}',dict(ref=d)) for d in [50,100]],
     *[(f'context_{c}',dict(mix=np.eye(3)[i])) for i,c in enumerate(contexts)],
     *[(f'criterion_{k}',dict(k=k)) for k in [.20,.30]],
+    *[(f'size_{N}',dict(N=N)) for N in [2,20]], ('equal_context',dict(mix=np.ones(3)/3)),
     *[(f'width_{h}',dict(h=h,loss=.2)) for h in [.025,.10]] ]}
 out=dict(inputs={p.relative_to(root).as_posix():sha256(p.read_bytes()).hexdigest() for p in files},
          contexts=dict(zip(contexts,mix)), group_size=8, weights=utilities, ref_m=80, criterion=.25,

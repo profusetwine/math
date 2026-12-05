@@ -9,6 +9,8 @@ An audible signal need not elicit a visible response, and an approach need not i
 \end{equation}
 The weights for no response, head raising alone, calling alone, head raising with calling, and any approach are $(0,0.25,0.75,1,0.75)$. Head raising indicates orientation; calling provides a possible reply; their combination earns full contact credit. We credit approach without assuming that movement is more informative than a reply: the pooled approach category does not identify which bird called. Scores are assigned once per outcome, not summed across birds. The baseline uses eight penguins and the observed context mix (65 commuting, 38 searching, 36 after feeding, out of 139). Both $U_k$ and $I_k$ lie in $[0,1]$; $\delta$ is an assumed fractional loss of correlation, not an observed noise level.
 
+Can the behavioural term predict the score assigned to an actual playback? In nested five-fold validation holding out whole experiments, the reference-distance model had a per-trial root-mean-square error of 0.383 on natural calls, versus 0.410 for the training-fold mean and 0.382 when using actual distance. Its mean prediction was 0.448 against an observed 0.500. This supports using the reference for comparison, but also reveals underprediction. It checks the behaviour score, not perception or the response to added noise.
+
 \subsection{Effective Radius and Expected Responders}
 We require both an acoustic criterion, $(1-\delta)F_k(d)\ge\tau$, and a minimum contact score $I_k(d;\delta)\ge\kappa$. We set $\tau=0.50$ and $\kappa=0.25$ for a baseline decision, not a biological threshold. The radius is the farthest admissible distance in 4--256~m. Since the Hill curve decreases, we invert it at $\max(\tau,\kappa/U_k)/(1-\delta)$ using Equation~\ref{eq:q2-range}. We report no crossing if the criteria already fail at 4~m; a criterion met at 256~m would give a lower bound, not an extrapolation.
 
@@ -27,6 +29,8 @@ Two-voice & 0.457 & 182 & 168 & 0.62 & 2.50 & 5.00 \\ \hline
 
 For group response probability $p$, the expected count is $N\alpha p$, where $\alpha$ is the mean fraction participating \emph{given a group response}; thus $1/N\le\alpha\le1$. Table~\ref{tab:q4-baseline} spans one bird to the whole group; it does not identify which assumption is true. Using 50 rather than 80~m as the behavioural reference gives contact radii of 74, 117 and 169~m (flat, modulated, two-voice); at 100~m they are 68, 104 and 168~m. With only searching groups they are 83, 128 and 182~m, compared with 62, 96 and 160~m after feeding. Prioritising recruitment by assigning $(0,0.25,0.50,0.75,1)$ gives 42, 94 and 140~m. Two-voice retains the longest radius in these comparisons, but the absolute distances depend on the objective.
 
+For comparison, if all eight birds responded independently with the same probability, the implied expected count would be $8[1-(1-p)^{1/8}]$: 0.76, 0.76 and 0.92 birds per playback at 100~m. The group data cannot select this assumption over coordinated responses. The radii also depend on our decision standard: lowering $\kappa$ to 0.20 recovers the acoustic radii in Table~\ref{tab:q4-baseline}; raising it to 0.30 gives 45, 63 and 128~m.
+
 \subsection{Raising the Criterion or Reducing Fidelity}
 The trial data contain no controlled noise treatments. To project a group response at distance $d$, let $p_k$ and $p_0$ be the fitted probabilities of any response to the natural and control stimuli at that distance, standardised to the same group size and contexts. As a scenario assumption, only the excess above control is attenuated. With $G(z)=1/(1+e^{-z})$ we use
 \begin{equation}
@@ -34,27 +38,39 @@ The trial data contain no controlled noise treatments. To project a group respon
  \frac{G\big((F_k(d)-\tau/(1-\delta))/h\big)}{G\big((F_k(d)-0.50)/h\big)},\qquad h=0.05 .
  \label{eq:q4-response}
 \end{equation}
-The width is in original-correlation units, not decibels. At baseline $p_k^*=p_k$; under severe masking the prediction tends to the control rate, not to zero. This assumption does not estimate a causal effect of a ship or imply that a group below threshold cannot respond.
+The width is in original-correlation units, not decibels. At baseline $p_k^*=p_k$; under severe masking the prediction tends to the control rate, not zero. Here a higher $\tau$ represents a hypothetical increase in the birds' recognition requirement. Merely changing an analyst's reporting criterion changes the reported radius, not the birds' response probability. No vessel effect is estimated from these trials.
 
 \begin{table}[!htbp]
 \centering\small
-\caption{\textbf{How far does contact extend, and will the group respond at 100~m?} Each entry is contact radius in metres / projected group response in percent. A dash means that the criteria are not met anywhere in the measured domain.}
+\caption{\textbf{Projected probability of any group response at 100~m (\%).} All scenarios use groups of eight and the same context weights. Only the excess response above control is attenuated.}
 \label{tab:q4-scenarios}
 \begin{tabular}{@{}lrrr@{}}\hline
 Scenario $(\tau,\delta)$ & Flat & Modulated & Two-voice \\ \hline
-Baseline $(0.50,0)$ & 70 / 55 & 108 / 55 & 168 / 62 \\
-Higher criterion $(0.60,0)$ & 62 / 20 & 108 / 44 & 150 / 58 \\
-Higher criterion $(0.70,0)$ & 39 / 14 & 81 / 24 & 104 / 40 \\
-Fidelity loss $(0.50,5\%)$ & 63 / 41 & 98 / 53 & 158 / 62 \\
-Fidelity loss $(0.50,10\%)$ & 56 / 30 & 85 / 51 & 147 / 61 \\
-Fidelity loss $(0.50,20\%)$ & 38 / 17 & 47 / 39 & 114 / 55 \\
-Combined $(0.70,20\%)$ & --- / 13 & --- / 13 & --- / 15 \\ \hline
+Baseline $(0.50,0)$ & 55 & 55 & 62 \\
+Higher criterion $(0.60,0)$ & 20 & 44 & 58 \\
+Higher criterion $(0.70,0)$ & 14 & 24 & 40 \\
+Fidelity loss $(0.50,5\%)$ & 41 & 53 & 62 \\
+Fidelity loss $(0.50,10\%)$ & 30 & 51 & 61 \\
+Fidelity loss $(0.50,15\%)$ & 22 & 46 & 59 \\
+Fidelity loss $(0.50,20\%)$ & 17 & 39 & 55 \\
+Combined $(0.70,20\%)$ & 13 & 13 & 15 \\ \hline
 \end{tabular}
 \end{table}
 
-At 100~m a 20\% fidelity loss reduces the projected response by 37, 15 and 8 percentage points respectively. At that loss, changing $h$ from 0.025 to 0.10 gives flat-call probabilities of 13\% and 29\%; the size of the loss is not identified by the experiments. Raising $\tau$ to 0.60 leaves the modulated contact radius at 108~m because the contact-score requirement was already stricter. Even when the combined scenario fails both management criteria as a joint test, a behavioural response remains possible.
+At 100~m a 20\% fidelity loss reduces the projected response by 37, 15 and 8 percentage points respectively (Table~\ref{tab:q4-scenarios}). At that loss, changing $h$ from 0.025 to 0.10 gives flat-call probabilities of 13\% and 29\%; the size of the loss is not identified by the experiments. A 20\% loss at $\tau=0.50$ raises the acoustic requirement to $0.50/0.80=0.625$ on the original scale. It also reduces the contact score, whereas changing $\tau$ alone does not.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/q4_joint_radius.pdf}
+\caption{\textbf{Contact radius (m) under joint changes in fidelity and criterion.} Darker cells indicate longer reach. NR means neither a qualifying distance nor a radius can be reported in 4--256~m; it does not mean that no bird hears or responds.}
+\label{fig:q4-joint}
+\end{figure}
+
+Raising $\tau$ to 0.60 alone leaves the modulated contact radius at 108~m: the contact-score requirement was already stricter. Two-voice calls retain the greatest reach across all losses at $\tau=0.50$, but not under every joint scenario (Figure~\ref{fig:q4-joint}). At $\tau=0.70$ and 10\% loss, the effective acoustic criterion is 0.778, above the two-voice fitted upper level of 0.745. Flat and modulated calls still qualify to 20 and 45~m. This reversal concerns the decision criterion, not the disappearance of a signal.
 
 \subsection{What to Measure and What to Protect}
 To test the masking hypothesis, cross call type with received noise and distance. Within each date and foraging context, randomise playback order and pair a natural stimulus with its control at the same range. Reuse tracks across conditions, add independent exemplars, and reserve tracks and dates for validation. Record calibrated sound at receiver height, wind, sea state and vessel traffic; measure airborne noise for these surface calls rather than treating underwater noise as equivalent. Synchronised video with individual tracks can supply the number responding, identify missed responses and distinguish approach from sustained recruitment. Oversample the sparse approach and long-distance conditions without selectively retaining positive trials.
 
-Use the scenario ranking to choose monitoring sites, not legal exclusion distances. In mapped surface-foraging and search areas with frequent vessel passages, trial a quiet period or route diversion against a matched, unchanged area. Compare received noise, group responses at comparable distances, individual participation and foraging activity before and during the trial; record weather and prey conditions. Retain the measure only if exposure falls without shifting disturbance to another foraging site. Without vessel-specific levels, a propagation map or an experimental noise contrast, these radii do not establish a safe vessel speed, buffer width or demographic benefit.
+Only 13 natural playbacks occurred at 150~m or farther. Add playback distances and propagation measurements between 128 and 256~m, and check whether camera observers miss distant head raises. Flat and modulated calls elicited 4/48 and 8/33 approaches. A two-sided two-proportion normal approximation at 5\% significance and 80\% power gives about 84 independent playbacks per type for that pilot difference. This is a planning benchmark: allow for track/date clustering, uncertain effect size and incomplete observations before setting the field target.
+
+Use the scenario ranking to choose monitoring sites, not legal exclusion distances. In mapped surface-foraging and search areas with frequent vessel passages, trial a quiet period or route diversion against a matched, unchanged area. Compare received noise in the call band, group responses at comparable distances, individual participation and foraging activity before and during the trial; record weather and prey conditions. Monitor approach as well as vocal replies: continued calling alone does not show that recruitment is intact. Retain the measure only if exposure falls without shifting disturbance to another foraging site. Without vessel-specific levels, a propagation map or an experimental noise contrast, these radii do not establish a safe vessel speed, buffer width or demographic benefit.
