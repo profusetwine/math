@@ -2,6 +2,8 @@
 
 更新：2026-12-05。问题一八项任务已完成并压缩；以下路径相对于 `Problem C/`。
 
+**附录（2026-12-05）**：目录只收录一个无编号 `Appendices`，后续按材料在其内部细分。Overleaf `mcmthesis.tex` 的模板备忘录及 MATLAB、Python 示例列表已移出成稿。`paper/sections/q1_appendix.tex` 保留频率结构图（图 8）、Cliff 效应量公式（11）和分类混淆矩阵（表 12）。三者同在印刷页 23（PDF 第 24 页），正文引用已核对。整稿 24 个物理页。
+
 **第 10 节（2026-12-05）**：Overleaf `mcmthesis.tex` 的空 `Summary` 已替换为 `paper/sections/references.tex`。目录和正文均显示 `10 References`（印刷页 23，PDF 第 24 页），复用 `ref.bib` 及现有 IEEE 样式。本次只整理格式，尚未补录文献。
 
 **第 9 节（2026-12-05）**：`paper/sections/conclusions.tex` 已同步到 Overleaf 的 `mcmthesis.tex`。初稿 `0f9ac24`。对照 YS03 第 13、23、31–32 页及 YL02 物理页 25 后改为五段，区分总体响应与行为组合（8 只通勤、80 m 下平直型与双声型的抬头加鸣叫且未靠近概率为 25.2% 与 12.5%），并用预测保真度低于 0.50 的 25 次回放（18 次回叫、2 次靠近）解释保护试点的观察指标。正文完整位于印刷页 22（PDF 第 23 页）。整稿 26 个物理页，4 个编译警告，无未解析引用。
