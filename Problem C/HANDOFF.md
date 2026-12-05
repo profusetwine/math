@@ -2,6 +2,8 @@
 
 更新：2026-12-05。问题一八项任务已完成并压缩；以下路径相对于 `Problem C/`。
 
+**首页摘要与关键词（2026-12-06）**：`paper/sections/summary.tex` 已同步到 Overleaf `mcmthesis.tex`。四段英文区分叫声标注、传播保真度、配对回放的实测反应与接触半径情景。五个关键词与摘要同在 PDF 首页，目录仍从下一页开始，整稿 24 个物理页。页首赛事抬头、论文题名、队号与选题字段仍为模板占位，提交前需另行确认。
+
 **附录（2026-12-05）**：目录只收录一个无编号 `Appendices`，后续按材料在其内部细分。Overleaf `mcmthesis.tex` 的模板备忘录及 MATLAB、Python 示例列表已移出成稿。`paper/sections/q1_appendix.tex` 保留频率结构图（图 8）、Cliff 效应量公式（11）和分类混淆矩阵（表 12）。三者同在印刷页 23（PDF 第 24 页），正文引用已核对。整稿 24 个物理页。
 
 **第 10 节（2026-12-05）**：Overleaf `mcmthesis.tex` 的空 `Summary` 已替换为 `paper/sections/references.tex`。目录和正文均显示 `10 References`（印刷页 23，PDF 第 24 页），复用 `ref.bib` 及现有 IEEE 样式。本次只整理格式，尚未补录文献。
