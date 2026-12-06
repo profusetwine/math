@@ -1,0 +1,4 @@
+# Problem 1 freeze changes
+
+- 2026-12-06. The front-matter and Problem 1 review identified clustering by recording date and three unusually long calls from one site. `python code/q1_acoustic_sensitivity.py` reproduces `sensitivity/frozen_numbers.json` from the same Data01 bytes as Table 2. It repeats the seven primary tests on False Bay calls and permutes type labels within recording dates 49,999 times for all calls. The six shared measures use the same permutations. Pulse rate uses the measured subset. Ties count as extreme, Monte Carlo p-values include the observed configuration, and Holm adjustment spans the seven outcomes. Table 2 continues to report the original primary tests.
+- 2026-12-06. `python code/q1_communication.py` now records how many paired Data02 trials differed in group size as well as distance in `communication_evidence.json`. Its counts of responses and behavioural combinations provide the numerators and denominators for Section 4.3.

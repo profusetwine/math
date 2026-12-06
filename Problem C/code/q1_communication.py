@@ -34,7 +34,7 @@ assert not x.duplicated(['expID', 'Type']).any() and set(x.Type) == {'call', 'co
 calls = x[x.Type == 'call'].set_index('expID')
 controls = x[x.Type == 'control'].set_index('expID')
 assert len(calls) == 139 and set(calls.index) == set(controls.index) and set(calls.CallType) == set(types)
-assert x.Distance.notna().all()
+assert x[['Distance', 'Npenguins']].notna().all().all()
 play = {}
 for t, g in calls.groupby('CallType'):
     paired = controls.loc[g.index]
@@ -50,6 +50,7 @@ for t, g in calls.groupby('CallType'):
 
 result = dict(source_sha256=inputs, reference_distance_m=1, propagation=prop, playback=play,
               unit='Propagation: available correlations at each distance, not independent birds. Playback: one trial per stimulus per expID, group-level outcomes; controls assigned by paired natural call.',
-              distance_mismatch_pairs=int((calls.Distance != controls.loc[calls.index].Distance).sum()))
+              distance_mismatch_pairs=int((calls.Distance != controls.loc[calls.index].Distance).sum()),
+              group_size_mismatch_pairs=int((calls.Npenguins != controls.loc[calls.index].Npenguins).sum()))
 (root / 'results/Q1/communication_evidence.json').write_text(
     json.dumps(result, indent=2, allow_nan=False) + '\n', encoding='utf-8')

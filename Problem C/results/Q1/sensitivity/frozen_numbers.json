@@ -1,0 +1,120 @@
+{
+  "source": "Data01_clean.csv",
+  "sha256": "9275230f1b90453193d5d5f731e55a229ea49cc8b259318ce2bf0ee754ae1d5b",
+  "n_calls": 108,
+  "n_dates": 16,
+  "n_by_site": {
+    "FalseBay": 105,
+    "Seapoint": 3
+  },
+  "seapoint_dates": [
+    "2021/7/24"
+  ],
+  "seapoint_types": {
+    "tv": 3
+  },
+  "seapoint_durations_s": [
+    0.6148,
+    0.6407,
+    0.6506
+  ],
+  "seapoint_are_longest": true,
+  "two_voice_mean_duration_s": {
+    "all": 0.41467916666666665,
+    "FalseBay": 0.38315238095238097
+  },
+  "false_bay_call_level": [
+    {
+      "feature": "Duration",
+      "test": "Kruskal-Wallis H",
+      "statistic": 2.14627875204703,
+      "p": 0.3419333732272321,
+      "p_holm_7": 1.0
+    },
+    {
+      "feature": "F01",
+      "test": "Kruskal-Wallis H",
+      "statistic": 8.96471022287816,
+      "p": 0.011306753109714036,
+      "p_holm_7": 0.06784051865828422
+    },
+    {
+      "feature": "Fpeak",
+      "test": "Kruskal-Wallis H",
+      "statistic": 11.505127443832713,
+      "p": 0.0031746314823778796,
+      "p_holm_7": 0.02222242037664516
+    },
+    {
+      "feature": "Q25",
+      "test": "Kruskal-Wallis H",
+      "statistic": 2.603922591377966,
+      "p": 0.27199780143211216,
+      "p_holm_7": 1.0
+    },
+    {
+      "feature": "Q50",
+      "test": "Kruskal-Wallis H",
+      "statistic": 6.675737516488867,
+      "p": 0.03551256298351293,
+      "p_holm_7": 0.17756281491756465
+    },
+    {
+      "feature": "Q75",
+      "test": "Kruskal-Wallis H",
+      "statistic": 0.2838623740123439,
+      "p": 0.8676809621563211,
+      "p_holm_7": 1.0
+    },
+    {
+      "feature": "PulseRate",
+      "test": "Mann-Whitney U (mod vs tv)",
+      "statistic": 234.0,
+      "p": 0.27616090232835233,
+      "p_holm_7": 1.0
+    }
+  ],
+  "within_date": {
+    "permutations": 49999,
+    "seed": 20261206,
+    "batch_size": 500,
+    "n_pulse": 54,
+    "tests": [
+      {
+        "feature": "Duration",
+        "p": 0.20736,
+        "p_holm_7": 0.82944
+      },
+      {
+        "feature": "F01",
+        "p": 0.00166,
+        "p_holm_7": 0.00996
+      },
+      {
+        "feature": "Fpeak",
+        "p": 0.00036,
+        "p_holm_7": 0.00252
+      },
+      {
+        "feature": "Q25",
+        "p": 0.48156,
+        "p_holm_7": 0.96312
+      },
+      {
+        "feature": "Q50",
+        "p": 0.11122,
+        "p_holm_7": 0.5561
+      },
+      {
+        "feature": "Q75",
+        "p": 0.8417,
+        "p_holm_7": 0.96312
+      },
+      {
+        "feature": "PulseRate",
+        "p": 0.22948,
+        "p_holm_7": 0.82944
+      }
+    ]
+  }
+}

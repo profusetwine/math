@@ -1,10 +1,10 @@
 \section{Problem 4: Communication Effectiveness and Conservation}
 \label{sec:q4}
 \subsection{What Counts as Effective Communication?}
-An audible signal need not elicit a visible response, and an approach need not imply successful recruitment. We therefore define a contact score, not a probability of hearing or a measure of fitness. For call type $k$, let $F_k(d)$ be the fitted fidelity in Equation~\ref{eq:q2-hill}. Let $q_{km}(c,N;d_0)$ be the probability of outcome $m$ in the five-category model of Section~\ref{sec:q3-combinations}. We evaluate behaviour at a common reference distance $d_0=80$~m so that only propagation varies with distance in the index:
+An audible signal need not elicit a visible response, and an approach need not imply successful recruitment. We therefore define a contact score, not a probability of hearing or a measure of fitness. For call type $k$, let $\widehat F_k(d)$ be the fitted fidelity in Equation~\ref{eq:q2-hill}. Let $q_{km}(c,N;d_0)$ be the probability of outcome $m$ in the five-category model of Section~\ref{sec:q3-combinations}. We evaluate behaviour at a common reference distance $d_0=80$~m so that only propagation varies with distance in the index:
 \begin{equation}
  U_k=\sum_c\pi_c\sum_m u_m q_{km}(c,N;d_0),\qquad
- I_k(d;\delta)=(1-\delta)F_k(d)U_k .
+ I_k(d;\delta)=(1-\delta)\widehat F_k(d)U_k .
  \label{eq:q4-index}
 \end{equation}
 The weights for no response, head raising alone, calling alone, head raising with calling, and any approach are $(0,0.25,0.75,1,0.75)$. Head raising indicates orientation; calling provides a possible reply; their combination earns full contact credit. We credit approach without assuming that movement is more informative than a reply: the pooled approach category does not identify which bird called. Scores are assigned once per outcome, not summed across birds. The baseline uses eight penguins and the observed context mix (65 commuting, 38 searching, 36 after feeding, out of 139). Both $U_k$ and $I_k$ lie in $[0,1]$; $\delta$ is an assumed fractional loss of correlation, not an observed noise level.
@@ -12,7 +12,7 @@ The weights for no response, head raising alone, calling alone, head raising wit
 Can the behavioural term predict the score assigned to an actual playback? In nested five-fold validation holding out whole experiments, the reference-distance model had a per-trial root-mean-square error of 0.383 on natural calls, versus 0.410 for the training-fold mean and 0.382 when using actual distance. Its mean prediction was 0.448 against an observed 0.500. This supports using the reference for comparison, but also reveals underprediction. It checks the behaviour score, not perception or the response to added noise.
 
 \subsection{Effective Radius and Expected Responders}
-We require both an acoustic criterion, $(1-\delta)F_k(d)\ge\tau$, and a minimum contact score $I_k(d;\delta)\ge\kappa$. We set $\tau=0.50$ and $\kappa=0.25$ for a baseline decision, not a biological threshold. The radius is the farthest admissible distance in 4--256~m. Since the Hill curve decreases, we invert it at $\max(\tau,\kappa/U_k)/(1-\delta)$ using Equation~\ref{eq:q2-range}. We report no crossing if the criteria already fail at 4~m; a criterion met at 256~m would give a lower bound, not an extrapolation.
+We require both an acoustic criterion, $(1-\delta)\widehat F_k(d)\ge\tau$, and a minimum contact score $I_k(d;\delta)\ge\kappa$. We set $\tau=0.50$ and $\kappa=0.25$ for a baseline decision, not a biological threshold. The radius is the farthest admissible distance in 4--256~m. Since the Hill curve decreases, we invert it at $\max(\tau,\kappa/U_k)/(1-\delta)$ using Equation~\ref{eq:q2-range}. We report no crossing if the criteria already fail at 4~m; a criterion met at 256~m would give a lower bound, not an extrapolation.
 
 \begin{table}[!htbp]
 \centering\small
@@ -32,10 +32,10 @@ For group response probability $p$, the expected count is $N\alpha p$, where $\a
 For comparison, if all eight birds responded independently with the same probability, the implied expected count would be $8[1-(1-p)^{1/8}]$: 0.76, 0.76 and 0.92 birds per playback at 100~m. The group data cannot select this assumption over coordinated responses. The radii also depend on our decision standard: lowering $\kappa$ to 0.20 recovers the acoustic radii in Table~\ref{tab:q4-baseline}; raising it to 0.30 gives 45, 63 and 128~m.
 
 \subsection{Raising the Criterion or Reducing Fidelity}
-The trial data contain no controlled noise treatments. To project a group response at distance $d$, let $p_k$ and $p_0$ be the fitted probabilities of any response to the natural and control stimuli at that distance, standardised to the same group size and contexts. As a scenario assumption, only the excess above control is attenuated. With $G(z)=1/(1+e^{-z})$ we use
+At distance $d$, let $p_k$ and $p_0$ be fitted probabilities of any response to call type $k$ and the wave control at a common group size and context mix. The trials had no controlled noise treatment. We model attenuation of the excess above control using $G(z)=1/(1+e^{-z})$ in
 \begin{equation}
  p_k^*=p_0+(p_k-p_0)\,
- \frac{G\big((F_k(d)-\tau/(1-\delta))/h\big)}{G\big((F_k(d)-0.50)/h\big)},\qquad h=0.05 .
+ \frac{G\big((\widehat F_k(d)-\tau/(1-\delta))/h\big)}{G\big((\widehat F_k(d)-0.50)/h\big)},\qquad h=0.05 .
  \label{eq:q4-response}
 \end{equation}
 The width is in original-correlation units, not decibels. At baseline $p_k^*=p_k$; under severe masking the prediction tends to the control rate, not zero. Here a higher $\tau$ represents a hypothetical increase in the birds' recognition requirement. Merely changing an analyst's reporting criterion changes the reported radius, not the birds' response probability. No vessel effect is estimated from these trials.

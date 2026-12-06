@@ -377,5 +377,6 @@
     }
   },
   "unit": "Propagation: available correlations at each distance, not independent birds. Playback: one trial per stimulus per expID, group-level outcomes; controls assigned by paired natural call.",
-  "distance_mismatch_pairs": 90
+  "distance_mismatch_pairs": 90,
+  "group_size_mismatch_pairs": 2
 }

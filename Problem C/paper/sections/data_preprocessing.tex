@@ -3,40 +3,19 @@
 The call recordings, playback trials and propagation measurements come from the archived field dataset \cite{thiebault2026data}. We retain the original call, paired experiment and recording distance as the units of comparison in their respective analyses.
 
 \subsection{Call Acoustics (Data01)}
-Data01 contains 108 sea-surface calls: 44 flat, 40 modulated, and
-24 two-voice calls. Six features were available for every call:
-duration, first fundamental frequency, peak frequency, and the three
-spectral quartile frequencies. The second fundamental frequency was
-recorded only for two-voice calls. Pulse rate was available for 34
-modulated and 20 two-voice calls, but for no flat calls. We therefore
-used the six complete features for comparisons across all three types
-and summarised the remaining features only where observed. Missing
-values were not replaced with zero, and no calls were discarded.
+Data01 contains 108 sea-surface calls from 16 recording dates (44 flat, 40 modulated and 24 two-voice). Of these, 105 came from False Bay. The three calls from Seapoint were recorded on the same day, were all two-voice calls and were the longest in the dataset (0.6148--0.6506~s).
+
+Duration, first fundamental frequency, peak frequency and the three spectral quartiles were available for all 108 calls. The second fundamental frequency was recorded only for two-voice calls. Pulse rate was available for 34 modulated and 20 two-voice calls and for no flat calls. We retained all calls and used observed values for each feature without imputation.
+
+Individual penguin identities were unavailable. The date-based check in Section~\ref{sec:q1-differences} assumes call-type labels are exchangeable within a recording date and preserves each date's type counts.
 
 \subsection{Playback Experiments (Data02)}
-Data02 contains 139 paired experiments, each comprising one natural-call
-playback and one control playback. We paired trials by experiment ID
-but retained the distance and group size recorded for each playback.
-We verified that an overall response was recorded if and only if at
-least one behaviour---head raising, vocalising, or approaching---was
-scored as a response. In these data, a vocal response was scored only
-when the post-playback call count exceeded the pre-playback count.
-We analysed latency only when the corresponding behaviour was scored
-as a response. Four vocal latencies and five approach latencies had
-a response flag of zero; we retained their original values but excluded
-them from the latency analysis. An observed latency of zero was retained as an immediate
-response; trials without a response remained in the response-rate
-denominator.
+In June 2022, each of 139 experiments in False Bay paired two playbacks to the same group in random order. One track repeated the same natural call three times and the control played recorded sea waves. Observers counted calls for 60~s before each playback and scored responses for 60~s from its onset \cite{thiebault2026contact}. Distance differed between playbacks in 90 pairs and group size differed in two. We paired trials by experiment ID and retained each trial's distance and group size.
+
+In every trial, the overall response flag matched the presence of head raising, vocalising or approaching. Every vocal response had more calls in the response window than at baseline. Four vocal latencies and five approach latencies had a zero response flag, so we excluded those values from latency analysis. A zero latency with a positive flag counted as immediate. Trials without a response remained in the response-rate denominator.
 
 \subsection{Sound Propagation (Data03--Data11)}
-The nine propagation files cover three call types and three measures
-of signal similarity: spectrogram, amplitude-spectrum, and
-amplitude-envelope correlation. Each file compares recordings at
-seven distances, from 4 to 256~m, with a 1~m reference. Of the
-18,900 correlation entries, 17,550 were observed and 1,350 were
-missing. Within each call type, the three correlation measures had missing
-values at the same positions. Missingness followed a ten-row block
-pattern, and we preserved the original row order. We retained all observed coefficients and summarised each
-distance using its available measurements. Missing entries were
-neither set to zero nor interpolated, and the absence of a measurement
-at one distance did not exclude observations at other distances.
+\label{sec:data-propagation}
+In December 2021, researchers measured propagation at Brandvlei Dam, about 80~km inland from False Bay, on a day without wind or swell. They held the loudspeaker and microphone 10--20~cm above the water. For each call type, they recorded three exemplars ten times each at the 1~m reference and at each of seven test distances (4--256~m). They excluded recordings that overlapped with splashes, other animals' calls or human-made noise \cite{thiebault2026contact}.
+
+The nine files report spectrogram, amplitude-spectrum and amplitude-envelope correlations for the three call types. Of 18,900 entries, 17,550 were observed. The 1,350 missing entries formed ten-row blocks at matching positions across the three measures within each type. We preserved row order and used all available coefficients at each distance without imputation.

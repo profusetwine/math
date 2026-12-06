@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 from statsmodels.stats.multitest import multipletests
+from q1_acoustic_sensitivity import call_level_tests, SHARED, TYPES
 
 root = Path(__file__).resolve().parents[1]
 out = root/'results/Q1'
@@ -17,20 +18,13 @@ src = root/'processed/Data01_clean.csv'
 hash_ = sha256(src.read_bytes()).hexdigest()
 assert hash_ == json.loads((out/'frozen_numbers.json').read_text())['sha256']
 d = pd.read_csv(src)
-types = ['flat','mod','tv']
-shared = ['Duration','F01','Fpeak','Q25','Q50','Q75']
+types = TYPES
+shared = SHARED
 groups = [d[d.CallType == t] for t in types]
 assert [len(g) for g in groups] == [44,40,24] and d[shared].notna().all().all()
 assert [g.F02.count() for g in groups] == [0,0,24]
 assert [g.PulseRate.count() for g in groups] == [0,34,20]
-primary = []
-for k in shared:
-    h,p = stats.kruskal(*(g[k] for g in groups))
-    primary.append(dict(feature=k,test='Kruskal-Wallis H',statistic=h,p=p))
-a,b = (g.PulseRate.dropna() for g in groups[1:]); u,p = stats.mannwhitneyu(a,b,alternative='two-sided',method='asymptotic')
-primary.append(dict(feature='PulseRate',test='Mann-Whitney U (mod vs tv)',statistic=u,p=p))
-for row,padj in zip(primary,multipletests([r['p'] for r in primary],method='holm')[1]):
-    row['p_holm_7'] = padj
+primary = call_level_tests(groups)
 pairs = []
 for row in primary:
     k = row['feature']
