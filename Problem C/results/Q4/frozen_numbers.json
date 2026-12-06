@@ -2368,5 +2368,5 @@
     }
   },
   "radius_note": "None: criterion not reached from 4 m onward; not a zero hearing radius. 256 if right-censored.",
-  "counts_note": "Fraction is conditional on a responding group, not independent per-bird probability."
+  "counts_note": "expected_responders uses N*alpha*p, with participation alpha conditional on group response. equally_independent inverts the context-averaged group probability under one common individual rate. The within-context independence calculation in Section 7.2 averages the counts obtained from each p_c. Its baseline estimates are in robustness/frozen_numbers.json."
 }

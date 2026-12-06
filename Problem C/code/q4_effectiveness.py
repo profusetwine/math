@@ -82,6 +82,9 @@ out=dict(inputs={p.relative_to(root).as_posix():sha256(p.read_bytes()).hexdigest
          contexts=dict(zip(contexts,mix)), group_size=8, weights=utilities, ref_m=80, criterion=.25,
          measured_domain=[lo,hi], example_distance_m=100, response_width=.05, scenarios=rows, sensitivity=sens,
          radius_note='None: criterion not reached from 4 m onward; not a zero hearing radius. 256 if right-censored.',
-         counts_note='Fraction is conditional on a responding group, not independent per-bird probability.')
+         counts_note=('expected_responders uses N*alpha*p, with participation alpha conditional on group response. '
+                      'equally_independent inverts the context-averaged group probability under one common individual rate. '
+                      'The within-context independence calculation in Section 7.2 averages the counts obtained from each p_c. '
+                      'Its baseline estimates are in robustness/frozen_numbers.json.'))
 target=root/'results/Q4/frozen_numbers.json'
-target.write_text(json.dumps(out,indent=2,allow_nan=False)+'\n',encoding='utf8')
+target.write_text(json.dumps(out,indent=2,allow_nan=False)+'\n',encoding='utf8',newline='\n')

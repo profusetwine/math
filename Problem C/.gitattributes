@@ -6,3 +6,5 @@ results/Q2/frozen_numbers.json text eol=lf
 processed/Data02_clean.csv text eol=lf
 results/Q3/behavior_combinations/frozen_numbers.json text eol=lf
 results/Q3/response_latency/frozen_numbers.json text eol=lf
+# Q4 validation records the digest of the complete scenario grid.
+results/Q4/frozen_numbers.json text eol=lf

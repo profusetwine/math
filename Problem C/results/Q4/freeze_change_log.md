@@ -1,5 +1,7 @@
 # Problem 4 freeze history
 
+- 2026-12-06. Rechecked all 45 scenarios and 45 sensitivity cells. The main freeze now documents how the common-rate independence calculation uses the marginal group probability. The new Section 7.2 example allows individual rates to vary by context. At 100 m it gives 0.759, 0.759 and 0.927 expected birds for flat, modulated and two-voice calls. Regenerate the scenario freeze with `code/q4_effectiveness.py` and then run `code/q4_checks_plot.py` for `robustness/frozen_numbers.json`. The latter records validation by experiment, natural track and field date, joint omissions of propagation distances and whole playback clusters, and the within-context calculation. Figure 7 uses the same 45 cell labels with higher text contrast.
+
 - 2026-12-06. The third-question review added validation and sensitivity fields to the behaviour and latency inputs. Rebuilt the 45 scenarios and 45 sensitivity cells. Only the two input digests changed. The 100 m baseline comes from the five-category model, while Table 9 uses the latency smoother for its 60 s endpoint.
 
 - `a08b6eb`: independent English manuscript and initial Q2/Q3-based scenario grid. Only the guide's page-27 checklist had been consulted.
