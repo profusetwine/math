@@ -6,7 +6,11 @@
 
 在 Overleaf 中选择 **New Project → Upload Project**，上传 `overleaf-source.zip`，以 `mcmthesis.tex` 为主文件，选择 pdfLaTeX 并点击 **Recompile**。归档 PDF 使用 TeX Live 2026。文献由 biblatex/Biber 处理。
 
-## 校验记录
+## 本次导出
+
+本次 PDF 和源码包来自用户修改后的同一 Overleaf 项目。重新编译得到 26 页，日志显示 0 个错误和 0 个警告。编译前后两次源码导出的文件内容一致，主文件与在线编辑器一致。本次修改位于主文件的参考文献输出设置。第 24 页列出文献 [1] 至 [7]，第 5、6、12、18、26 页各有一处工具引文显示为 [0]。
+
+## 上一版校验记录（提交 `d7120ae`）
 
 - 在线终稿连续两次编译通过，Overleaf 日志列出 0 个错误、0 个警告和 0 条排版提示。两次生成的 26 页逐页渲染结果一致。页眉从摘要页 1 连续编号至 26。引言在第 4 页，图 2、表 1 和对应正文同在第 8 页。
 - 上一轮英文修订涉及 36 处表述和 1 处首页题名换行。研究阈值、现场观察与情景预测的表述已经区分。原句、改句和定位见[英文修订对照](../audits/english_prose_revision.html)。
@@ -22,6 +26,6 @@
 
 | 文件 | SHA-256 |
 | --- | --- |
-| `overleaf-source.zip` | `4336bb593f85fcfb7b32741446fc1f063361c6476a5e30839b629e457caf1287` |
-| `paper.pdf` | `1420a910123b37dc7fc4953cb7e17fa770a1c99181faa5b58b59c4930bf6e77b` |
+| `overleaf-source.zip` | `2ae6d526dd3f04eb7264cf1141ac6a3a44c09c81f254b6e3a0bca07daf950156` |
+| `paper.pdf` | `a7bb7f600f1fc3618757c08c909eb5f8960b875a8b1ed6b1cf27bab0da74031b` |
 | `../processed/Data01_clean.csv` | `9275230f1b90453193d5d5f731e55a229ea49cc8b259318ce2bf0ee754ae1d5b` |
