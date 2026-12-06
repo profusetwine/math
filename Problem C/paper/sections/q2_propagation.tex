@@ -8,7 +8,7 @@ For call type $k$ at distance $d$, let $\bar r_{kj}(d)$ be the mean available co
 \end{equation}
 With perceptual weights unknown, we use $w_j=1/3$. This gives seven fidelity means per type (4--256~m).
 
-Four least-squares fits gave each distance equal weight. Holding out the five interior distances in turn gave pooled RMSEs of 0.0666 (exponential), 0.0520 (stretched exponential), 0.0484 (Hill) and 0.0478 (signal-to-noise). We use the Hill curve,
+We used Codex~\cite{codex2026} to add a signal-to-noise curve to the comparison. All four fits used least squares with equal weight per distance. Holding out the five interior distances in turn gave pooled RMSEs of 0.0666 (exponential), 0.0520 (stretched exponential), 0.0484 (Hill) and 0.0478 (signal-to-noise). We use the Hill curve,
 \begin{equation}
  \widehat F_k(d)=\frac{a_k}{1+(d/L_k)^{p_k}},
  \label{eq:q2-hill}
@@ -25,7 +25,7 @@ for its half-height distance $L_k$, where fidelity equals $a_k/2$. The exponent 
 Fidelity declined first for flat calls and stayed near its initial level longest for two-voice calls. At 128~m, mean fidelity was 0.359 for flat calls, 0.553 for modulated calls and 0.654 for two-voice calls (Figure~\ref{fig:q2-decay}).
 
 \subsection{Recognition Thresholds and Effective Range}
-For the Problem~4 scenarios, we label mean fidelity of at least 0.50 as potential recognition, 0.60 as recognition and 0.70 as reliable recognition. Values below 0.50 meet none of our criteria. These labels describe the recording's similarity to the reference. For a crossing within 4--256~m, the farthest distance meeting $t$ is
+We adopt the cutoffs illustrated in Problem~4 as operational definitions. Potential recognition requires mean fidelity of at least 0.50, recognition 0.60 and reliable recognition 0.70. Each cutoff measures similarity to the reference recording. For a crossing within 4--256~m, the farthest distance meeting $t$ is
 \begin{equation}
  D_k(t)=L_k(a_k/t-1)^{1/p_k},\qquad 0<t<a_k .
  \label{eq:q2-range}

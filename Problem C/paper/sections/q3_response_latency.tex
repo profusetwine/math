@@ -8,20 +8,20 @@ Figure~\ref{fig:q3-first-onset} counts the earliest flagged behaviour, including
 \label{fig:q3-first-onset}
 \end{figure}
 
-For a prediction at distance $d$, group size $N$ and stimulus $s$, the unnormalised weight for trial $i$ at target context $c$ is
+At distance $d$ (m), group size $N$, stimulus $s$ and context $c$, trial $i$ has weight
 \begin{equation}
  K_i(c)=\mathbf{1}(s_i=s)\,0.4^{\mathbf{1}(c_i\ne c)}
  \exp\!\left[-\tfrac12\left\{\left(\frac{d_i-d}{35}\right)^2+
  \left(\frac{\log_2(N_i/N)}{1.5}\right)^2\right\}\right].
  \label{eq:q3-latency-weight}
 \end{equation}
-With $d$ in metres, the final weight is $w_i=\sum_c \pi_c K_i(c)/\sum_j K_j(c)$. Each context contributes its sample share $\pi_c$. For each outcome, $R_i$ indicates an observed onset at time $T_i$. The cumulative probability and median among responders are
+We average over context shares $\pi_c$ using $w_i=\sum_c \pi_c K_i(c)/\sum_j K_j(c)$. For an observed onset ($R_i=1$) at time $T_i$, the cumulative response probability and median among responders follow from
 \begin{equation}
  \widehat F(t)=\sum_{i:R_i=1} w_i\,\mathbf{1}(T_i\le t),\qquad
  \hat m=\inf\{t:\widehat F(t)\ge\hat p/2\},\qquad \hat p=\sum_{i:R_i=1}w_i .
  \label{eq:q3-latency}
 \end{equation}
-Here $\hat p$ estimates the 60~s response probability. The conditional median requires $\hat p>0$.
+The Codex-assisted smoother~\cite{codex2026} gives a median only for positive 60~s response probability $\hat p$.
 
 \begin{table}[!htbp]
 \centering\small
@@ -52,4 +52,4 @@ $r/n$ counts observed responses across group sizes at the exact stimulus and dis
 
 In nested experiment-level validation, mean Brier loss across the four outcomes at 2, 5, 10 and 60~s was 0.1224 with covariates and 0.1230 with stimulus alone. Among the 90 natural responders, each additional 50~m was associated with a mean delay of 0.92~s (track-clustered 95\% interval $-0.06$ to 1.91), adjusting for call type, context and size. A log-time fit assigning 0.5~s to the eight immediate responses gave a geometric mean ratio of 1.33 [1.10, 1.61].
 
-All five modulated playbacks at 100~m took place on one date, and none elicited a response. Table~\ref{tab:q3-latency} marks onset as NR. Nearby trials contribute to the smoothed response estimate of 47\%. The playbacks did not measure hearing. At 150~m each natural type had only two or three trials. For flat calls the median first onset was 4.0~s, with an interval of 2.0--8.5~s.
+None of five modulated playbacks at 100~m elicited a response. All five took place on one date. The 47\% estimate borrows from nearby trials (Table~\ref{tab:q3-latency}). At 150~m each call type had two or three trials. For flat calls, median onset was 4.0~s [2.0, 8.5].
