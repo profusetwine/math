@@ -18,14 +18,14 @@ for its half-height distance $L_k$, where fidelity equals $a_k/2$. The exponent 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/q2_decay.pdf}
-\caption{\textbf{Fidelity over propagation distance.} Dots show equal-weight means and coloured lines connect component means. Open diamonds mark where each Hill curve crosses 0.50 and 0.70.}
+\caption{\textbf{Flat calls lose fidelity over shorter distances than two-voice calls.} Dots show equal-weight means and coloured lines connect component means. Open diamonds mark where each Hill curve crosses 0.50 and 0.70.}
 \label{fig:q2-decay}
 \end{figure}
 
-Flat calls lost fidelity earliest. Two-voice calls held their plateau farthest. At 128~m the means for flat, modulated and two-voice calls were 0.359, 0.553 and 0.654 (Figure~\ref{fig:q2-decay}).
+Fidelity declined first for flat calls and stayed near its initial level longest for two-voice calls. At 128~m, mean fidelity was 0.359 for flat calls, 0.553 for modulated calls and 0.654 for two-voice calls (Figure~\ref{fig:q2-decay}).
 
 \subsection{Recognition Thresholds and Effective Range}
-To align with the Problem~4 scenarios, we chose three mean-fidelity cutoffs. Potential recognition begins at 0.50, recognition at 0.60 and reliable recognition at 0.70. Below 0.50 none of the criteria is met. For a crossing within 4--256~m, the farthest distance meeting $t$ is
+For the Problem~4 scenarios, we label mean fidelity of at least 0.50 as potential recognition, 0.60 as recognition and 0.70 as reliable recognition. Values below 0.50 meet none of our criteria. These labels describe the recording's similarity to the reference. For a crossing within 4--256~m, the farthest distance meeting $t$ is
 \begin{equation}
  D_k(t)=L_k(a_k/t-1)^{1/p_k},\qquad 0<t<a_k .
  \label{eq:q2-range}

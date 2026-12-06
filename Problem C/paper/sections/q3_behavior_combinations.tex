@@ -28,7 +28,7 @@ Two-voice & 39.6 & 9.0 & 24.2 & 12.5 & 14.8 \\ \hline
 \end{tabular*}
 \end{table}
 
-We pooled the four approach outcomes and fitted a ridge-penalised multinomial logistic model with stimulus, context, distance and group size. Smoothing gives small positive estimates for unobserved control outcomes. In five outer experiment folds, with the penalty chosen by five inner folds, log loss was 1.002 with distinct natural types and 1.005 with types pooled. Prediction errors were similar.
+We pooled the four approach outcomes and fitted a ridge-penalised multinomial logistic model with stimulus, context, distance and group size. Smoothing gives small positive estimates for unobserved control outcomes. We chose the penalty in five inner folds and tested on five outer folds grouped by experiment. Log loss was 1.002 when the model distinguished the natural call types and 1.005 when it pooled them.
 
 At the common settings in Table~\ref{tab:q3-combinations}B, flat calls exceeded controls in head raising with calling and no approach by 23.7 percentage points (95\% interval 11.8 to 36.0). For flat versus two-voice calls the difference was 12.7 points (0.4 to 25.0 by experiment, $-0.9$ to 25.2 by track). Vocalisation alone was 13.4 points more likely after two-voice than modulated calls (2.6 to 25.0 by experiment, $-1.7$ to 26.8 by date). Both approach contrasts against flat calls included zero by experiment. These are pointwise intervals from 2,000 bootstrap draws with the penalty fixed. Track and date draws kept whole pairs together.
 

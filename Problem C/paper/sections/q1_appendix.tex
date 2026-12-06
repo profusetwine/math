@@ -36,7 +36,7 @@ Two-voice & 11 & 11 & 2 & 0 & 0 & 24 \\ \hline
 
 \clearpage
 \subsection*{Core code for Problem 4}
-The two Python routines below use the Hill parameters fitted in Problem~2 and the group outcome probabilities fitted in Problem~3 for eight birds. Each probability matrix has three rows (commuting, searching, after feeding) and five columns (no response, head raising alone, calling alone, both, any approach). The contact radius uses behaviour at 80~m. The response projection uses call and wave-control probabilities at 100~m.
+The Python routines combine Hill parameters from Problem~2 with group outcome probabilities from Problem~3 for eight birds. The three matrix rows represent commuting, searching and post-feeding groups. The five columns represent no response, head raising alone, calling alone, both, and any approach. For contact radius we evaluate behaviour at 80~m. For response probability we compare the call with its wave control at 100~m.
 
 \begingroup
 \lstset{language=Python,captionpos=t,basicstyle=\ttfamily\footnotesize,
