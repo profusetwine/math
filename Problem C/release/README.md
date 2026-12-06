@@ -1,6 +1,6 @@
 # 非洲企鹅建模论文 · 2026-12-06 存档
 
-`paper.pdf` 是本次 Overleaf 编译的成稿。`overleaf-source.zip` 是同一工程的原生导出，内含主文件、模板、参考文献和八张正文及附录用图。分析脚本、清洗数据及冻结结果位于仓库的 `code/`、`processed/` 和 `results/`。
+`娄兆伟_6271_熊睿_宋宇超_李晓松_C.pdf` 是本次 Overleaf 编译的成稿。`overleaf-source.zip` 收录同一工程的完整 Overleaf 源码，并沿用原有归档方式，内附同名论文 PDF。分析脚本、清洗数据及冻结结果位于仓库的 `code/`、`processed/` 和 `results/`。
 
 ## 恢复写作
 
@@ -8,7 +8,7 @@
 
 ## 本次导出
 
-PDF 和源码包来自同一 Overleaf 项目。已清除指向已删除第 8 条文献的五处引用。第 24 页的七条科研文献按 [1] 至 [7] 连续编号。两次在线编译生成的 26 页逐页渲染一致，日志显示 0 个错误和 0 个警告，PDF 中未检出 [0]、[8] 或未解析的交叉引用。
+英文独立章节 *Report on Use of AI Tools* 位于代码附录之后的第 27–29 页。目录和书签均指向第 27 页。主文第 1–26 页逐页核对，除总页数和新增目录项外，文字和版式与原 PDF 一致。第 24 页保留 7 条参考文献。两次在线编译的 29 页渲染一致，最终日志为 0 个错误、0 个警告。
 
 ## 上一版校验记录（提交 `d7120ae`）
 
@@ -26,6 +26,6 @@ PDF 和源码包来自同一 Overleaf 项目。已清除指向已删除第 8 条
 
 | 文件 | SHA-256 |
 | --- | --- |
-| `overleaf-source.zip` | `5fcbf640258eb3d45e094fda30e00599c6870bb8a68293f2a3dc4d0863ea01d9` |
-| `paper.pdf` | `8637f9a5f259e4bb1edbc90f68cab9dc48eeeb244de49a401ed8f8b8f179043d` |
+| `overleaf-source.zip` | `db1983d6da124f393f2b920937c1f60ff907ceb70be9de48ab9deb521660cdcf` |
+| `娄兆伟_6271_熊睿_宋宇超_李晓松_C.pdf` | `594348ae1f437a823d0bef48c9e263b5fdf067b84523d5f203d97b65456b7922` |
 | `../processed/Data01_clean.csv` | `9275230f1b90453193d5d5f731e55a229ea49cc8b259318ce2bf0ee754ae1d5b` |

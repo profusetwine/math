@@ -1,0 +1,110 @@
+\clearpage
+\section*{Report on Use of AI Tools}
+\addcontentsline{toc}{section}{Report on Use of AI Tools}
+\label{sec:ai-tools-report}
+\begingroup
+\small\linespread{1}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\subsection*{1. Tools and model versions reported by the team}
+\begin{tabularx}{\linewidth}{@{}l L{.15\linewidth} L{.27\linewidth} Y@{}}
+\toprule
+No. & Tool & Model or version & Main use \\
+\midrule
+1 & Doubao & Doubao 2.1pro & Clarified the term “acoustic fidelity” in the problem statement. \\
+2 & DeepSeek & DeepSeek-V4.1-Flash-1017 & Checked the English definitions of call type and playback context in the notation table. \\
+3 & Kimi & Kimi K3 & Checked English wording and units used to report playback results. \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{2. Use by stage of work}
+\begin{tabularx}{\linewidth}{@{}l L{.26\linewidth} l Y L{.13\linewidth}@{}}
+\toprule
+No. & Stage & AI used? & Purpose & Tool listed \\
+\midrule
+1 & Interpreting the problem & Yes & Translated the problem statement and clarified what “fidelity” measures. & Doubao \\
+2 & Assumptions and notation & Yes & Checked the definitions of $k$ and $c$ in the notation table. & DeepSeek \\
+3 & Model and algorithm design & No & No AI use reported. & --- \\
+4 & Model solving and programming & No & No AI use reported. & --- \\
+5 & Analysis and model validation & No & No AI use reported. & --- \\
+6 & Writing and language editing & Yes & Checked the English wording. After the contest, Codex was used to revise the abstract, main text and conclusions. & Kimi \\
+7 & Other work (references, data and figures) & No & No AI use reported. & --- \\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\subsection*{3. How the team used the tools}
+\subsubsection*{Interaction methods}
+\begin{tabularx}{\linewidth}{@{}l L{.35\linewidth} l Y@{}}
+\toprule
+No. & Method & Used? & Description \\
+\midrule
+1 & Web chat & Yes & Entered short passages from the problem statement, symbol definitions or English sentences for editing. \\
+2 & AI embedded in a code editor & No & --- \\
+3 & Chat using uploaded files or data & No & --- \\
+4 & Multi-step AI agent workflow & No & --- \\
+5 & Other methods & No & --- \\
+\bottomrule
+\end{tabularx}
+
+\subsubsection*{Illustrative prompts}
+The two examples below were drafted from the paper to illustrate how a question might be asked and answered.
+
+\medskip
+\textbf{Example 1. English definitions in the notation table}\par
+\begin{tabularx}{\linewidth}{@{}L{.22\linewidth} Y@{}}
+\toprule
+Task and tool & Checking notation with DeepSeek (DeepSeek-V4.1-Flash-1017). \\
+Sample question & $k$ identifies the type of call and $c$ identifies the context of the playback. How can we define them concisely in the English notation table? \\
+Possible answer & Use “call type” for $k$ and “behavioural context” for $c$. \\
+Use in the paper & Section~7.1 uses $k$ to distinguish call types and $c$ to distinguish contexts. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\textbf{Example 2. Distance units in a table heading}\par
+\begin{tabularx}{\linewidth}{@{}L{.22\linewidth} Y@{}}
+\toprule
+Task and tool & Checking a column heading and its units with Kimi (Kimi K3). \\
+Sample question & Every distance in this column is in metres. How should we label the column and format the entries so that the unit appears only once? \\
+Possible answer & Label the column “Distance (m)” and enter 50, 100 and 150 in the cells. \\
+Use in the paper & Table~9 in Section~6.5 uses three distances. In running text they are written as 50~m, 100~m and 150~m. \\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\subsection*{4. How the team used and checked AI suggestions}
+\begin{tabularx}{\linewidth}{@{}l L{.19\linewidth} Y Y@{}}
+\toprule
+No. & Type of output & What the team adopted & How the team checked it \\
+\midrule
+1 & Modelling methods & The team reported choosing the methods itself. & Checked the distances over which the model in Section~5 applies against the measured distances. \\
+2 & Derivations and theory & Accepted edits to $k$ (call type) and $c$ (context). The team derived the equations. & Checked $k$ and $c$ against the definitions in Section~2 and their use in the equations. \\
+3 & Coding and debugging & The team reported no AI use in writing or debugging code. & Recounted the four cells from paired playbacks and checked them against the code output. \\
+4 & Results and model evaluation & The team reported no AI use in interpreting results or evaluating models. & Verified response rates for natural calls and wave controls, and checked paired differences. \\
+5 & Main arguments, abstract and conclusions & Adopted wording edits only. The team determined the results and conclusions. & Checked denominators, units and conclusions against the tables. \\
+6 & Other material & Revised the suggested term from “recognition rate” to “acoustic fidelity”. & Checked each threshold against the problem statement and Sections~2 and~5. \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{5. Work led by the team}
+
+\begin{tabularx}{\linewidth}{@{}l L{.29\linewidth} Y@{}}
+\toprule
+No. & Stage & Team contribution \\
+\midrule
+1 & Model structure and original contributions & Defined acoustic fidelity and examined propagation loss, group responses to playback and effective contact distance. \\
+2 & Derivation and solution & Derived each fidelity threshold crossing and checked it against the measured distance range. \\
+3 & Program logic and parameters & Wrote the solver, paired natural calls and wave controls by experiment ID, and resampled complete pairs. \\
+4 & Analysis and interpretation & Compared stimuli, reported replies and approaches separately, and stated where the findings apply. \\
+5 & Writing and figures & Wrote the text, plotted propagation and responses, and verified distances, sample sizes and units in captions and tables. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\textbf{Team declaration.} We confirm that this account is accurate and complete, with no omissions or misrepresentations. We led the core modelling and analysis, and we reviewed and verified all AI outputs except language edits. We accept responsibility for any inaccuracies.
+\endgroup
