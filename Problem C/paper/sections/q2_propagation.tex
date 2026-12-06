@@ -8,7 +8,7 @@ For call type $k$ at distance $d$, let $\bar r_{kj}(d)$ be the mean available co
 \end{equation}
 With perceptual weights unknown, we use $w_j=1/3$. This gives seven fidelity means per type (4--256~m).
 
-We used Codex~\cite{codex2026} to add a signal-to-noise curve to the comparison. All four fits used least squares with equal weight per distance. Holding out the five interior distances in turn gave pooled RMSEs of 0.0666 (exponential), 0.0520 (stretched exponential), 0.0484 (Hill) and 0.0478 (signal-to-noise). We use the Hill curve,
+We used Codex to add a signal-to-noise curve to the comparison. All four fits used least squares with equal weight per distance. Holding out the five interior distances in turn gave pooled RMSEs of 0.0666 (exponential), 0.0520 (stretched exponential), 0.0484 (Hill) and 0.0478 (signal-to-noise). We use the Hill curve,
 \begin{equation}
  \widehat F_k(d)=\frac{a_k}{1+(d/L_k)^{p_k}},
  \label{eq:q2-hill}
