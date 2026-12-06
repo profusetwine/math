@@ -4,16 +4,16 @@
 \addcontentsline{toc}{section}{Appendices}
 
 \label{app:q1-support}
-Flat calls tended to peak near three times their first fundamental frequency. In two-voice calls, 12 of 20 measured pulse rates fell within 5 pulses/s of the frequency difference predicted by beating (Figure~\ref{fig:q1-frequency-structure}); the remaining calls caution against treating every pulse as a beat.
+The peak frequency of 31 of 44 flat calls fell in the bin centred on the third harmonic. Of the 24 two-voice calls, 20 had both fundamentals and a pulse rate. In 12 of these 20, the observed rate differed from the predicted beat rate by less than 5 pulses/s (Figure~\ref{fig:q1-frequency-structure}).
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.88\linewidth]{figures/q1_frequency_structure.pdf}
-\caption{\textbf{Frequency structure across and within call types.} (a) Within-type proportions per 0.25-wide bin of $F_{\mathrm{peak}}/F_{01}$. (b) Observed pulse rate against $|F_{02}-F_{01}|$ for paired two-voice measurements; the dashed line denotes equality, not a fitted trend.}
+\caption{\textbf{Frequency structure across and within call types.} (a) Proportions of 44 flat, 40 modulated and 24 two-voice calls in bins of $F_{\mathrm{peak}}/F_{01}$ starting at 0.375 and spaced by 0.25. (b) Each point pairs $|F_{02}-F_{01}|$ with the pulse rate of the same two-voice call. The dashed line shows equality.}
 \label{fig:q1-frequency-structure}
 \end{figure}
 
-For the pairwise rank comparisons, $N_{A>B}$ and $N_{A<B}$ count cross-group call pairs in each direction. Ties contribute zero to the numerator of Cliff's delta:
+For call types $A$ and $B$, $N_{A>B}$ and $N_{A<B}$ count pairs in each direction. Tied pairs count towards the total $n_A n_B$ and contribute zero to the numerator of Cliff's delta \cite{cliff1993} in Equation~\ref{eq:q1-cliffs-delta}.
 \begin{equation}
 \widehat{\delta}_{AB}=\frac{N_{A>B}-N_{A<B}}{n_A n_B}.
 \label{eq:q1-cliffs-delta}
@@ -22,7 +22,7 @@ Both random forests used 200 trees, at least three samples per leaf and seed 42.
 
 \begin{table}[!htbp]
 \centering\small
-\caption{\textbf{Where the two logistic models made mistakes.} Rows are observed call types; columns are predictions.}
+\caption{\textbf{Logistic predictions on held-out recording dates.} Rows give observed types and columns give predictions. Each of the 108 calls was predicted once with its entire date held out. The models correctly classified 37 and 99 calls, respectively.}
 \label{tab:q1-class-confusion}
 \begin{tabular}{@{}lrrr@{\hspace{1.5em}}rrr@{}}\hline
  & \multicolumn{3}{c}{Six acoustic features} & \multicolumn{3}{c}{Six features + indicators} \\ \cline{2-4}\cline{5-7}
