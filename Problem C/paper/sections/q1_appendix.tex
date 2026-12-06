@@ -33,3 +33,50 @@ Two-voice & 11 & 11 & 2 & 0 & 0 & 24 \\ \hline
 \end{tabular}
 \end{table}
 \endgroup
+
+\clearpage
+\subsection*{Core code for Problem 4}
+The two Python routines below use the Hill parameters fitted in Problem~2 and the group outcome probabilities fitted in Problem~3 for eight birds. Each probability matrix has three rows (commuting, searching, after feeding) and five columns (no response, head raising alone, calling alone, both, any approach). The contact radius uses behaviour at 80~m. The response projection uses call and wave-control probabilities at 100~m.
+
+\begingroup
+\lstset{language=Python,captionpos=t,basicstyle=\ttfamily\footnotesize,
+  columns=fullflexible,keepspaces=true,showstringspaces=false,
+  frame=lines,framerule=0.3pt,rulecolor=\color{grey}}
+\begin{lstlisting}[caption={Contact radius under the two criteria (Table~\ref{tab:q4-baseline} and Figure~\ref{fig:q4-joint}).}]
+import numpy as np
+
+context_mix = np.array([65, 38, 36]) / 139
+contact_weights = np.array([0, 0.25, 0.75, 1, 0.75])
+
+def fidelity(distance, params):
+    a, scale, slope = params
+    return a / (1 + (distance / scale)**slope)
+
+def contact_radius(params, q80, tau=0.50, loss=0.0, kappa=0.25):
+    utility = context_mix @ (q80 @ contact_weights)
+    if utility == 0:
+        return None
+    cutoff = max(tau, kappa / utility) / (1 - loss)
+    if fidelity(4, params) < cutoff:
+        return None                 # No qualifying measured distance
+    if fidelity(256, params) >= cutoff:
+        return 256.0                # Lower bound on reach (metres)
+    a, scale, slope = params
+    return scale * (a / cutoff - 1)**(1 / slope)
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Projected group response at 100~m with a matched wave control (Table~\ref{tab:q4-scenarios}).}]
+from scipy.special import expit
+
+def response_at_100m(params, q_call, q_wave, tau=0.50, loss=0.0):
+    p_call = 1 - context_mix @ q_call[:, 0]
+    p_wave = 1 - context_mix @ q_wave[:, 0]
+    f = fidelity(100, params)
+    width = 0.05
+    baseline = expit((f - 0.50) / width)
+    retention = expit((f - tau / (1 - loss)) / width) / baseline
+    return p_wave + (p_call - p_wave) * retention
+\end{lstlisting}
+\endgroup
+
+For flat calls, $U=0.444$ gives a baseline contact radius of 70~m. At $\tau=0.50$ and 20\% fidelity loss, the radius falls to 38~m and the projected group response at 100~m falls from 54.8\% to 17.4\%.
