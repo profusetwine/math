@@ -139,7 +139,7 @@
   "fit": "Multinomial logit with L2 coefficient penalty and unpenalised intercepts; all four stimulus indicators.",
   "grouped_cv": {
     "folds": 5,
-    "metric": "out-of-fold mean log loss",
+    "metric": "five-fold tuning loss on the full data",
     "C": 0.3,
     "full": {
       "0.1": 1.0196090163353908,
@@ -158,6 +158,69 @@
       "10.0": 1.0075268224019363,
       "30.0": 1.0086484201671237,
       "100.0": 1.009024451357197
+    }
+  },
+  "nested_cv": {
+    "method": "Five outer experiment folds, five inner experiment folds for C; mean outer loss per trial.",
+    "full": {
+      "log_loss": 1.0019406567640148,
+      "folds": [
+        {
+          "n": 56,
+          "C": 0.3,
+          "loss": 0.8892795733002964
+        },
+        {
+          "n": 56,
+          "C": 0.3,
+          "loss": 1.0482743043029061
+        },
+        {
+          "n": 56,
+          "C": 0.3,
+          "loss": 1.0793133216332562
+        },
+        {
+          "n": 56,
+          "C": 0.3,
+          "loss": 1.1012107809541185
+        },
+        {
+          "n": 54,
+          "C": 0.3,
+          "loss": 0.8875395498097001
+        }
+      ]
+    },
+    "pooled_natural": {
+      "log_loss": 1.0047549716593445,
+      "folds": [
+        {
+          "n": 56,
+          "C": 0.3,
+          "loss": 0.8647407844183831
+        },
+        {
+          "n": 56,
+          "C": 0.3,
+          "loss": 1.021938046308819
+        },
+        {
+          "n": 56,
+          "C": 1.0,
+          "loss": 1.1520084670997146
+        },
+        {
+          "n": 56,
+          "C": 0.3,
+          "loss": 1.0984774124170325
+        },
+        {
+          "n": 54,
+          "C": 0.3,
+          "loss": 0.8822344138451219
+        }
+      ]
     }
   },
   "coefficients": [
@@ -411,6 +474,49 @@
         "delta": -0.011131300147500578,
         "lo": -0.11561971072551548,
         "hi": 0.10117402927214574
+      }
+    }
+  },
+  "cluster_sensitivity": {
+    "seed": 20261206,
+    "draws": 2000,
+    "method": "Sample clusters with replacement, carrying whole pairs; require all stimuli and outcomes. Fixed C, pointwise intervals.",
+    "by_unit": {
+      "PlaybackTrack": {
+        "clusters": 28,
+        "valid": 1999,
+        "ci95": {
+          "flat_minus_control_HV": [
+            0.10174202167686983,
+            0.3617232168702753
+          ],
+          "flat_minus_tv_HV": [
+            -0.008510718038332808,
+            0.25161219101958643
+          ],
+          "tv_minus_mod_V": [
+            0.024024328779082216,
+            0.23182432177797752
+          ]
+        }
+      },
+      "Date": {
+        "clusters": 12,
+        "valid": 2000,
+        "ci95": {
+          "flat_minus_control_HV": [
+            0.10191733024412815,
+            0.35929529597756815
+          ],
+          "flat_minus_tv_HV": [
+            0.018130164794130925,
+            0.25124605279045453
+          ],
+          "tv_minus_mod_V": [
+            -0.017345961567897562,
+            0.26833242136998975
+          ]
+        }
       }
     }
   }

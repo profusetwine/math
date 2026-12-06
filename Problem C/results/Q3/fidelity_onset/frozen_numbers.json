@@ -248,6 +248,10 @@
     "unadjusted_trial_p": 0.01095712205429537
   },
   "immediate_first": 9,
+  "last_first_onset_s": {
+    "call": 17.6,
+    "control": 47.8
+  },
   "curves": {
     "CallType": {
       "control": {

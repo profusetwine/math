@@ -50,7 +50,9 @@ counts = x.groupby(['Context','Type']).ResponseYesNo.agg(['sum','size']).reset_i
 result = dict(source=source.name, sha256=sha256(source.read_bytes()).hexdigest(), n=len(x), formula=formula,
               reference='Control, commuting, 80 m, 8 penguins; d per 50 m, g per doubling of group size.',
               estimation='Binomial logit GEE; independence working correlation, robust sandwich covariance.',
-              observed_context_counts=counts, fits=fits)
+              observed_context_counts=counts,
+              median_size_natural=x.loc[x.natural.eq(1)].groupby('Context').Npenguins.median().to_dict(),
+              fits=fits)
 calls = x.loc[x.natural.eq(1)]
 assert calls.PlaybackTrack.notna().all() and calls.groupby('PlaybackTrack').CallType.nunique().eq(1).all()
 track = smf.gee('ResponseYesNo ~ C(CallType) + search + after + d + g', 'PlaybackTrack', calls,

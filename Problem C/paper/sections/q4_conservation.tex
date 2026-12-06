@@ -32,7 +32,7 @@ For group response probability $p$, the expected count is $N\alpha p$, where $\a
 For comparison, if all eight birds responded independently with the same probability, the implied expected count would be $8[1-(1-p)^{1/8}]$: 0.76, 0.76 and 0.92 birds per playback at 100~m. The group data cannot select this assumption over coordinated responses. The radii also depend on our decision standard: lowering $\kappa$ to 0.20 recovers the acoustic radii in Table~\ref{tab:q4-baseline}; raising it to 0.30 gives 45, 63 and 128~m.
 
 \subsection{Raising the Criterion or Reducing Fidelity}
-At distance $d$, let $p_k$ and $p_0$ be fitted probabilities of any response to call type $k$ and the wave control at a common group size and context mix. The trials had no controlled noise treatment. We model attenuation of the excess above control using $G(z)=1/(1+e^{-z})$ in
+At distance $d$, let $p_k$ and $p_0$ be one minus the probability of no response in the five-category model for calls and controls, at the same group size and standardised to the same context mix. For modulated calls at 100~m this gives 54.8\%. The timing model in Table~\ref{tab:q3-latency} gives 47\% by smoothing nearby observations. With no controlled noise treatment, we project attenuation of the excess above control using $G(z)=1/(1+e^{-z})$ in
 \begin{equation}
  p_k^*=p_0+(p_k-p_0)\,
  \frac{G\big((\widehat F_k(d)-\tau/(1-\delta))/h\big)}{G\big((\widehat F_k(d)-0.50)/h\big)},\qquad h=0.05 .

@@ -534,5 +534,19 @@
         "aic": 85.90817962601422
       }
     }
+  },
+  "duration_window_s": 60,
+  "window_check": "Sensitivity only: limit each observed group duration to 60 s minus the flagged onset.",
+  "window_capped_durations": {
+    "HeadsUp": {
+      "exceeds_window": 3,
+      "seconds_over_window": 6,
+      "paired_mean_difference": 8.920863309352518
+    },
+    "Approach": {
+      "exceeds_window": 7,
+      "seconds_over_window": 72,
+      "paired_mean_difference": 5.7913669064748206
+    }
   }
 }

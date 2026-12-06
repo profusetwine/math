@@ -43,6 +43,11 @@
       "size": 38
     }
   ],
+  "median_size_natural": {
+    "after": 6.0,
+    "commuting": 15.0,
+    "searching": 2.0
+  },
   "fits": {
     "expID": {
       "clusters": 139,

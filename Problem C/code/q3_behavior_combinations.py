@@ -43,7 +43,9 @@ z = np.column_stack([x.CallType.eq(s) for s in stim] + [x.Context.eq('searching'
                     (x.Distance-80)/50, np.log2(x.Npenguins/8)])
 reference = np.column_stack((np.eye(4), np.zeros((4, 4))))
 row_ids = x.reset_index().pivot(index='expID', columns='Type', values='index').loc[pairs.index, ['call', 'control']].to_numpy()
-folds = list(GroupKFold(n_splits=5, shuffle=True, random_state=seed).split(z, y, x.expID))
+cv = GroupKFold(n_splits=5, shuffle=True, random_state=seed)
+groups = x.expID.to_numpy()
+rows_all = np.arange(len(y))
 
 
 def fit(design, labels, C):
@@ -52,18 +54,31 @@ def fit(design, labels, C):
     return m
 
 
-def tune(design):
+def tune(design, rows):
+    folds = list(cv.split(rows, groups=groups[rows]))
     scores = {}
     for C in [0.1, 0.3, 1., 3., 10., 30., 100.]:
-        pred = np.zeros((len(y), 5))
+        pred = np.zeros((len(rows), 5))
         for train, held in folds:
-            pred[held] = fit(design[train], y[train], C).predict_proba(design[held])
-        scores[C] = float(log_loss(y, pred, labels=range(5)))
+            tr = rows[train]
+            pred[held] = fit(design[tr], y[tr], C).predict_proba(design[rows[held]])
+        scores[C] = float(log_loss(y[rows], pred, labels=range(5)))
     return min(scores, key=scores.get), scores
 
 
-C, scores = tune(z)
-_, pooled = tune(np.column_stack((z[:, 0], 1-z[:, 0], z[:, 4:])))
+pooled_design = np.column_stack((z[:, 0], 1-z[:, 0], z[:, 4:]))
+C, scores = tune(z, rows_all)
+_, pooled = tune(pooled_design, rows_all)
+nested_cv = {}
+for name, design in [('full', z), ('pooled_natural', pooled_design)]:
+    pred = np.zeros((len(y), 5))
+    details = []
+    for train, held in cv.split(rows_all, groups=groups):
+        assert not np.intersect1d(groups[train], groups[held]).size
+        chosen, _ = tune(design, train)
+        pred[held] = fit(design[train], y[train], chosen).predict_proba(design[held])
+        details.append(dict(n=len(held), C=chosen, loss=float(log_loss(y[held], pred[held], labels=range(5)))))
+    nested_cv[name] = dict(log_loss=float(log_loss(y, pred, labels=range(5))), folds=details)
 model = fit(z, y, C)
 estimate = model.predict_proba(reference)
 draws = []
@@ -78,6 +93,25 @@ for i, j in combinations(range(4), 2):
     contrasts[f'{stim[j]} minus {stim[i]}'] = {k: dict(delta=v, lo=l, hi=h) for k, v, l, h in
         zip(five, estimate[j]-estimate[i], low, high)}
 
+# Resample intact pairs sharing the natural track (or field date), including their controls.
+cluster_seed = 20261206
+cluster_intervals = {}
+for unit in ['PlaybackTrack', 'Date']:
+    labels = x[unit].to_numpy()[row_ids[:, 0]]
+    blocks = [row_ids[labels == key].ravel() for key in np.unique(labels)]
+    rng = np.random.default_rng(cluster_seed)
+    diffs = []
+    for _ in range(2000):
+        rows = np.concatenate([blocks[j] for j in rng.integers(len(blocks), size=len(blocks))])
+        if len(np.unique(y[rows])) < len(five) or not z[rows, :4].any(axis=0).all():
+            continue
+        pred = fit(z[rows], y[rows], C).predict_proba(reference)
+        diffs.append([pred[1, 3]-pred[0, 3], pred[1, 3]-pred[3, 3], pred[3, 2]-pred[2, 2]])
+    names = ['flat_minus_control_HV', 'flat_minus_tv_HV', 'tv_minus_mod_V']
+    intervals = np.quantile(diffs, [.025, .975], axis=0).T
+    cluster_intervals[unit] = dict(clusters=len(blocks), valid=len(diffs),
+                                  ci95={k: v.tolist() for k, v in zip(names, intervals)})
+
 natural = counts.loc[stim[1:]].sum()
 out = dict(source=source.name, sha256=sha256(source.read_bytes()).hexdigest(), seed=seed, n_pairs=n,
     observed_counts=counts.to_dict('index'), observed_probabilities=rates.to_dict('index'),
@@ -87,11 +121,15 @@ out = dict(source=source.name, sha256=sha256(source.read_bytes()).hexdigest(), s
     paired_permutation=test, outcomes=five, reference='commuting, 80 m, 8 penguins; probabilities per trial',
     features=stim + ['searching', 'after', '(Distance-80)/50', 'log2(Npenguins/8)'],
     fit='Multinomial logit with L2 coefficient penalty and unpenalised intercepts; all four stimulus indicators.',
-    grouped_cv=dict(folds=5, metric='out-of-fold mean log loss', C=C, full=scores, pooled_natural=pooled),
+    grouped_cv=dict(folds=5, metric='five-fold tuning loss on the full data', C=C, full=scores, pooled_natural=pooled),
+    nested_cv=dict(method='Five outer experiment folds, five inner experiment folds for C; mean outer loss per trial.',
+                   **nested_cv),
     coefficients=model.coef_.tolist(), intercepts=model.intercept_.tolist(),
     fitted={s:dict(zip(five, p)) for s,p in zip(stim, estimate)},
     bootstrap='2000 whole-experiment resamples; pointwise percentile intervals, chosen C held fixed.',
-    contrasts=contrasts)
+    contrasts=contrasts, cluster_sensitivity=dict(seed=cluster_seed, draws=2000,
+        method='Sample clusters with replacement, carrying whole pairs; require all stimuli and outcomes. Fixed C, pointwise intervals.',
+        by_unit=cluster_intervals))
 target = ROOT / 'results/Q3/behavior_combinations/frozen_numbers.json'
 target.parent.mkdir(parents=True, exist_ok=True)
-target.write_text(json.dumps(out, indent=2, allow_nan=False) + '\n', encoding='utf8')
+target.write_text(json.dumps(out, indent=2, allow_nan=False) + '\n', encoding='utf8', newline='\n')

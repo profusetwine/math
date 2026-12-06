@@ -53,6 +53,26 @@
   },
   "median_definition": "Context-standardised joint subdistribution divided by its endpoint probability, then inverted at 0.5. NR suppresses the time if no events at that exact type and distance, regardless of group size.",
   "bootstrap": "2000 whole-pair percentile resamples, fixed smoothness, median size and target context mix; latency intervals exclude resamples with no weighted event.",
+  "distance_among_responders": {
+    "n": 90,
+    "immediate": 8,
+    "tracks": 26,
+    "method": "Per 50 m, adjusted for call type, context and log2 size; track-cluster t intervals. first_s is a mean difference in seconds; log_first is a geometric mean ratio, replacing zero by 0.5 s only in this check.",
+    "first_s": {
+      "estimate": 0.9237366517594734,
+      "ci95": [
+        -0.0580286212098452,
+        1.9055019247287919
+      ]
+    },
+    "log_first": {
+      "estimate": 1.3318729296883713,
+      "ci95": [
+        1.1008853954233453,
+        1.6113262181614627
+      ]
+    }
+  },
   "predictions": [
     {
       "stimulus": "control",

@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import statsmodels.formula.api as smf
 from sklearn.model_selection import GroupKFold
 from threadpoolctl import threadpool_limits
 
@@ -118,6 +119,21 @@ def run():
 
 with threadpool_limits(limits=1):
     h, scores, predictions = run()
+
+# Two conditional distance summaries on the same natural responders and covariates.
+responders = x.loc[(stim != 'control') & np.isfinite(times[:,0])].copy()
+responders['first_s'] = times[responders.index, 0]
+responders['d50'] = (responders.Distance-80)/50
+responders['g'] = np.log2(responders.Npenguins/median)
+responders['log_first'] = np.log(responders.first_s.replace(0, .5))
+distance_checks = {}
+for outcome in ['first_s', 'log_first']:
+    fit = smf.ols(outcome+' ~ d50 + g + C(Context) + C(CallType)', responders).fit(
+        cov_type='cluster', cov_kwds={'groups':responders.PlaybackTrack}, use_t=True)
+    vals = np.r_[fit.params['d50'], fit.conf_int().loc['d50']]
+    if outcome == 'log_first':
+        vals = np.exp(vals)
+    distance_checks[outcome] = dict(estimate=float(vals[0]), ci95=vals[1:].tolist())
 notes = {s:{'n':int(mask.sum()), 'first':int(np.isfinite(times[mask,0]).sum()),
             'by_10s':int((times[mask,0]<=10).sum()),
             'responder_median_s':{b:float(np.median(v)) if len(v) else None for b,k in zip(beh,times.T)
@@ -131,7 +147,10 @@ out = dict(source=source.name,sha256=sha256(source.read_bytes()).hexdigest(),n_p
     mod_100_dates=mod_100.Date.value_counts().to_dict(),
     median_definition='Context-standardised joint subdistribution divided by its endpoint probability, then inverted at 0.5. NR suppresses the time if no events at that exact type and distance, regardless of group size.',
     bootstrap='2000 whole-pair percentile resamples, fixed smoothness, median size and target context mix; latency intervals exclude resamples with no weighted event.',
-    predictions=predictions)
+    distance_among_responders=dict(n=len(responders), immediate=int(responders.first_s.eq(0).sum()),
+        tracks=int(responders.PlaybackTrack.nunique()),
+        method='Per 50 m, adjusted for call type, context and log2 size; track-cluster t intervals. first_s is a mean difference in seconds; log_first is a geometric mean ratio, replacing zero by 0.5 s only in this check.',
+        **distance_checks), predictions=predictions)
 folder=root/'results/Q3/response_latency'
 folder.mkdir(parents=True,exist_ok=True)
-(folder/'frozen_numbers.json').write_text(json.dumps(out,indent=2,allow_nan=False)+'\n',encoding='utf8')
+(folder/'frozen_numbers.json').write_text(json.dumps(out,indent=2,allow_nan=False)+'\n',encoding='utf8',newline='\n')

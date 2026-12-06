@@ -70,6 +70,7 @@ def nested(groups):
 
 
 def draw_curves():
+    end = 60  # seconds of observation from playback onset
     series = {}
     panels = [('Stimulus', x, 'CallType', [('control','Control'), ('flat','Flat'), ('mod','Modulated'), ('tv','Two-voice')]),
               ('Context (natural calls)', n, 'Context', [('commuting','Commuting'), ('after','After feeding'), ('searching','Searching')])]
@@ -85,14 +86,14 @@ def draw_curves():
             prob = count.cumsum()/len(rows)
             assert count.sum() == rows.ResponseYesNo.sum()
             series[key][value] = dict(n=len(rows), events=int(count.sum()), onsets_s=onset.tolist(), events_at_onset=count.tolist())
-            ax.step(np.r_[0,onset,50], np.r_[0,100*prob,100*prob[-1]], where='post', lw=1.65,
+            ax.step(np.r_[0,onset,end], np.r_[0,100*prob,100*prob[-1]], where='post', lw=1.65,
                     color=color, ls=ls, label=f'{label} ({count.sum()}/{len(rows)})')
-        ax.set(xlim=(-.5,50), ylim=(0,102), xticks=[0,10,20,30,40,50], yticks=[0,25,50,75,100], xlabel='Time since playback (s)')
+        ax.set(xlim=(-.5,end), ylim=(0,102), xticks=range(0,end+1,10), yticks=[0,25,50,75,100], xlabel='Time since playback (s)')
         ax.set_title(f'{letter}. {title}', loc='left', fontsize=10, fontweight='bold')
         ax.grid(axis='y', color='.88', lw=.6)
         ax.legend(loc='upper center', bbox_to_anchor=(.5,-.31), ncol=2, frameon=False, fontsize=8, columnspacing=.9, handlelength=2.1)
     axes[0].set_ylabel('Trials with a response (%)')
-    assert x['first'].max() <= 50
+    assert x['first'].dropna().between(0,end).all()
     fig.savefig(root/'paper/figures/q3_first_onset.pdf', metadata={'CreationDate':None,'ModDate':None})
     plt.close(fig)
     return series
@@ -118,7 +119,8 @@ out = dict(source_sha256={src.name:digest,'Q2/frozen_numbers.json':sha256(q2file
            C_grid=grid, held_out=scores, behaviour_per_0p10_fidelity=slopes,
            behaviour_model='Binary logit adjusted for context and log2 group size; track-clustered pointwise Wald intervals; Holm across three behaviours.',
            latency_excess_calls=dict(n=len(v),spearman_rho=float(rho),unadjusted_trial_p=float(p)),
-           immediate_first=int(x['first'].eq(0).sum()), curves=draw_curves())
+           immediate_first=int(x['first'].eq(0).sum()),
+           last_first_onset_s=x.groupby('Type')['first'].max().to_dict(), curves=draw_curves())
 target = root/'results/Q3/fidelity_onset/frozen_numbers.json'
 target.parent.mkdir(parents=True,exist_ok=True)
 target.write_text(json.dumps(out,indent=2,allow_nan=False)+'\n',encoding='utf8')

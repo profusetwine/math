@@ -71,6 +71,19 @@ for unit in ['PlaybackTrack', 'Date']:
         results[name] = describe(m, subset, unit)
     conditional[unit] = results
 
+window_check = {}
+for behaviour in ['HeadsUp', 'Approach']:
+    flag = x[behaviour+'YesNo'].eq(1)
+    onset = x[behaviour+'Latency'].where(flag, 0)
+    assert onset.between(0, 60).all()
+    duration = x[behaviour+'Duration']
+    within_window = duration.clip(upper=60-onset)
+    paired = x.assign(within_window=within_window).pivot(index='expID', columns='Type', values='within_window')
+    window_check[behaviour] = dict(
+        exceeds_window=int((duration > within_window).sum()),
+        seconds_over_window=int((duration - within_window).sum()),
+        paired_mean_difference=float((paired.call - paired.control).mean()))
+
 out = dict(source=source.name, sha256=sha256(source.read_bytes()).hexdigest(), n_pairs=len(pairs),
            per_trial='Natural minus control, pointwise percentile intervals, 10000 resamples of whole experiments.',
            seed=seed, summaries=outputs, raw_positive_without_vocal_response=int((x.VocalNcalls.gt(0)&x.VocalYesNo.eq(0)).sum()),
@@ -78,7 +91,9 @@ out = dict(source=source.name, sha256=sha256(source.read_bytes()).hexdigest(), n
            vocal_model='Zero-truncated NB2 for positive excess calls; zero-truncated Poisson comparison.',
            head_model='Log-linear model for recorded positive durations; refit excluding records at 60 s.',
            approach='Observed durations only; no positive control and upper-tail lengths not identified.',
-           conditional=conditional)
+           conditional=conditional, duration_window_s=60,
+           window_check='Sensitivity only: limit each observed group duration to 60 s minus the flagged onset.',
+           window_capped_durations=window_check)
 target = root / 'results/Q3/response_intensity/frozen_numbers.json'
 target.parent.mkdir(parents=True, exist_ok=True)
 target.write_text(json.dumps(out, indent=2, allow_nan=False)+'\n', encoding='utf8')
