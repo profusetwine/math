@@ -1,2 +1,4 @@
 # Preserve the exact bytes hashed in results/Q1/frozen_numbers.json.
 processed/Data01_clean.csv -text
+# Q3 and Q4 record the SHA-256 of this generated Q2 input.
+results/Q2/frozen_numbers.json text eol=lf

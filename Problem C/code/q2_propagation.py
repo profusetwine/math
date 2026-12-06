@@ -8,7 +8,7 @@ import matplotlib.patheffects as pe
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from scipy.optimize import least_squares
+from scipy.optimize import isotonic_regression, least_squares
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'results/Q2'
@@ -40,12 +40,30 @@ def fit(name, d, y):
 def inverse(name, params, threshold):
     a, scale = params[:2]
     if threshold >= a:
-        return 0.  # below the measurement domain
+        return 0.  # internal marker for no positive crossing
     shape = params[2] if len(params) == 3 else 1.
     if name == 'snr':
         return float(scale * ((a/threshold)**2 - 1)**(1/(2*shape)))
     z = a/threshold - 1 if name == 'hill' else np.log(a/threshold)
     return float(scale * z ** (1/shape))
+
+
+def measured_range(crossing):
+    """Farthest qualifying distance supported by the measured domain."""
+    return min(crossing, float(D[-1])) if crossing >= D[0] else None
+
+
+def isotonic_ranges(y, threshold):
+    """Interpolate the last qualifying interval on the metre and log-distance scales."""
+    eligible = np.flatnonzero(y >= threshold)
+    if not len(eligible):
+        return dict(linear_m=None, log2_m=None)
+    i = eligible[-1]
+    if i == len(D) - 1:
+        return dict(linear_m=float(D[-1]), log2_m=float(D[-1]))
+    fraction = (y[i] - threshold) / (y[i] - y[i + 1])
+    return dict(linear_m=float(D[i] + fraction * (D[i + 1] - D[i])),
+                log2_m=float(D[i] * (D[i + 1] / D[i]) ** fraction))
 
 
 def load(i):
@@ -56,13 +74,22 @@ def load(i):
 
 hashes, summary, validation = {}, {}, {}
 for j, kind in enumerate(TYPES):
-    means, counts = [], []
+    means, counts, block_means = [], [], []
     for m in range(3):
         values = load(3 + 3*m + j)
         assert list(values) == [f'{d}m' for d in D] and values.stack().dropna().between(-1, 1).all()
         means.append(values.mean().to_numpy()); counts.append(values.count().tolist())
+        assert len(values) == 300
+        block_means.append(values.groupby(np.arange(300) // 100).mean().to_numpy())
     curves = np.array(means); y = curves.mean(axis=0)
     summary[kind] = dict(component_means=curves.tolist(), counts=counts, fidelity=y.tolist())
+    blocks = np.mean(block_means, axis=0)
+    assert blocks.shape == (3, len(D)) and np.isfinite(blocks).all()
+    block_fits = [fit('hill', D, block) for block in blocks]
+    summary[kind]['row_block_ranges_m'] = [
+        [measured_range(inverse('hill', p, t)) for t in THRESHOLDS] for p in block_fits]
+    monotone = isotonic_regression(y, increasing=False).x
+    summary[kind]['isotonic_ranges_m'] = {str(t): isotonic_ranges(monotone, t) for t in THRESHOLDS}
     validation[kind] = {}
     for name in MODELS:
         params = fit(name, D, y)
@@ -99,7 +126,8 @@ for j, kind in enumerate(TYPES):
         boot[i,j] = [inverse(best, p, t) for t in THRESHOLDS]
     result['conditional_95'] = np.quantile(boot[:,j,:], [.025,.975], axis=0).T.tolist()
     result['unbracketed_boot_counts'] = ((boot[:,j,:]<D.min()) | (boot[:,j,:]>D.max())).sum(axis=0).tolist()
-    result['threshold_sweep'] = {str(t): inverse(best, params,t) for t in [.3,.45,.5,.55,.6,.65,.7,.75]}
+    result['threshold_sweep'] = {str(t): measured_range(inverse(best, params, t))
+                                 for t in [.3,.45,.5,.55,.6,.65,.7,.75]}
     if best == 'hill':
         a, _, p = params
         result['threshold_elasticity'] = {str(t): float(-a/(p*(a-t))) for t in THRESHOLDS if t < a}
@@ -110,7 +138,8 @@ for j, kind in enumerate(TYPES):
     for s in range(11):
         for a in range(11-s):
             w = np.array([s,a,10-s-a])/10; p = fit(best,D,w@curves)
-            result['weight_sweep'].append(dict(weights=w.tolist(),ranges=[inverse(best,p,t) for t in THRESHOLDS]))
+            ranges = [measured_range(inverse(best, p, t)) for t in THRESHOLDS]
+            result['weight_sweep'].append(dict(weights=w.tolist(), ranges=ranges))
 
 play = load(2); natural = play[play.Type=='call'].copy(); playback_context = {}
 for kind, trials in natural.groupby('CallType'):
@@ -118,6 +147,7 @@ for kind, trials in natural.groupby('CallType'):
     assert trials.Distance.between(D.min(),D.max()).all()
     natural.loc[trials.index, 'fitted_fidelity'] = yhat
     playback_context[kind] = dict(n=len(trials),distance_span=[int(trials.Distance.min()),int(trials.Distance.max())],
+                                  at_200m=int(trials.Distance.eq(200).sum()),
                                   at_or_above=[int((yhat>=t).sum()) for t in THRESHOLDS])
 assert natural.fitted_fidelity.notna().all()
 groups = {'below_0.50': natural.fitted_fidelity < THRESHOLDS[0],
@@ -131,22 +161,23 @@ order_fraction = []
 for j in range(2):
     selected = boot[ranking[:,j],:,j]; order_fraction.append(dict(valid=len(selected),
        ordered=int(np.sum((selected[:,2]>selected[:,1]) & (selected[:,1]>selected[:,0])))))
-# Only rank a weight triple if every type has an in-domain crossing.
+# A type below criterion even at 4 m cannot outrank a qualifying type.
 weights = np.array([row['weights'] for row in summary[TYPES[0]]['weight_sweep']])
-weighted_ranges = np.array([[row['ranges'] for row in summary[k]['weight_sweep']] for k in TYPES])
+weighted_ranges = np.array([[row['ranges'] for row in summary[k]['weight_sweep']] for k in TYPES], dtype=float)
 weight_leaders = {}
 for i, t in enumerate(THRESHOLDS):
-    ranges = weighted_ranges[:, :, i]
-    valid = ((ranges >= D.min()) & (ranges <= D.max())).all(axis=0)
+    ranges = np.nan_to_num(weighted_ranges[:, :, i], nan=-1.)
+    longest = ranges.max(axis=0)
     leaders = np.asarray(TYPES)[ranges.argmax(axis=0)].astype(object)
-    leaders[(ranges == ranges.max(axis=0)).sum(axis=0) > 1] = 'tie'
-    leaders[~valid] = 'outside'
+    leaders[np.isclose(ranges, longest, rtol=1e-8, atol=1e-8).sum(axis=0) > 1] = 'tie'
+    leaders[longest < D[0]] = 'none'
     weight_leaders[str(t)] = leaders.tolist()
 frozen = dict(weight_sweep_leaders=weight_leaders, distances_m=D.tolist(),reference_m=1,metric_order=METRICS,source_sha256=hashes,
               thresholds=THRESHOLDS,selected_model=best,interior_cv_rmse=scores,model_fits=validation,
               summaries=summary,playback=playback_context,playback_behaviour=behaviour,conditional_order=order_fraction,
-              domain_note='A computed range below 4 or above 256 m is outside the measurement domain; zero encodes threshold above fitted intercept.')
-(OUT/'frozen_numbers.json').write_text(json.dumps(frozen,indent=2,allow_nan=False)+'\n',encoding='utf8')
+              domain_note='Threshold, weight, row-block and isotonic sweeps report reach within 4-256 m. Null means below criterion throughout. A capped 256 m is a lower bound on the unconstrained reach. Model fits and omitted-distance checks give algebraic crossings.',
+              row_block_note='Same consecutive 100-row positions in each component file, in original order. The files contain no exemplar or individual IDs. The three estimates describe sensitivity to row block.')
+(OUT/'frozen_numbers.json').write_text(json.dumps(frozen,indent=2,allow_nan=False)+'\n',encoding='utf8',newline='\n')
 
 fig, axes = plt.subplots(1,3,figsize=(7.2,2.72),sharey=True,layout='constrained'); grid=np.geomspace(4,256,250)
 for ax,kind,title in zip(axes,TYPES,['Flat','Modulated','Two-voice']):
@@ -178,12 +209,12 @@ xy = weights @ vertices
 leaders = np.array(weight_leaders['0.7'])
 styles = [('tv', 'Two-voice leads', 'o', '#216389'), ('mod', 'Modulated leads', '^', '#A34915'),
           ('flat', 'Flat leads', 's', '#4D743D'), ('tie', 'Tied longest range', 'D', '#755487'),
-          ('outside', 'Crossing outside domain', 'o', '#6A6A6A')]
+          ('none', 'No type reaches threshold', 'o', '#585858')]
 for category, label, marker, color in styles:
     subset = xy[leaders == category]
     if len(subset):
         ax.scatter(*subset.T, s=22, marker=marker, edgecolors=color, linewidths=.85,
-                   facecolors='white' if category == 'outside' else color,
+                   facecolors='white' if category == 'none' else color,
                    label=f'{label} ({len(subset)})')
 for (x, y), label, dy in zip(vertices, METRICS, [-9, -9, 7]):
     ax.annotate(label.capitalize(), (x, y), xytext=(0, dy), textcoords='offset points',
